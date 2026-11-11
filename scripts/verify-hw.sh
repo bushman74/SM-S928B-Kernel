@@ -155,11 +155,18 @@ if [ -s "$TMP/kcfg" ]; then
   done
   if [ -z "$onlist" ]; then ok "all 7 protections off in /proc/config.gz (this is our kernel)"
   else bad "protection(s) STILL ON:$onlist — this is STOCK / not our kernel (wrong boot.img flashed)"; fi
-  # Full whole-config parity if the baseline + checker are placed next to this script.
-  base="$(dirname "$0")/config-S928BXXU5DZDP.stock"
-  if [ -r "$base" ] && [ -f "$(dirname "$0")/check-config-parity.sh" ]; then
+  # Full whole-config parity, if the baseline and the checker are both reachable. The baseline
+  # lives in docs/baseline/ in the repo; a copy dropped next to this script also works, which is
+  # the case when this file is run on-device from a copied directory. (Looking only next to the
+  # script, as this used to, meant the check silently never ran: the file is in docs/baseline/.)
+  base=""
+  _d="$(dirname "$0")"
+  for _cand in "$_d/../docs/baseline/config-S928BXXU5DZDP.stock" "$_d/config-S928BXXU5DZDP.stock"; do
+    if [ -r "$_cand" ]; then base="$_cand"; break; fi
+  done
+  if [ -n "$base" ] && [ -f "$(dirname "$0")/check-config-parity.sh" ]; then
     if sh "$(dirname "$0")/check-config-parity.sh" "$TMP/kcfg" "$base" >/dev/null 2>&1; then
-      ok "whole-config parity: running kernel differs from stock only by protections"
+      ok "whole-config parity: running kernel differs from stock only by the protections (or reported REVIEW — see the manual run)"
     else
       warn "whole-config parity reported a non-protection difference (run check-config-parity.sh manually)"
     fi
