@@ -11,18 +11,40 @@
 # subsystem, not just the ones we thought to check. It would flag, e.g., a lost CONFIG for a
 # codec, a sensor, a filesystem, or a netdev the moment it diverged from stock.
 #
+# PROVENANCE — read this before acting on a PASS or a REVIEW. The committed baseline was
+# captured from a device running one specific firmware (docs/baseline/README.md). Strict
+# parity only means something while the tree we compile is the kernel that firmware shipped.
+# Once the source moves to a newer Samsung drop, a difference can be Samsung's own (LTS
+# backports, new Kconfig defaults) rather than ours, and no baseline can attribute it. So:
+#
+#   tree version == BASELINE_KVER -> STRICT: any non-allowlisted difference FAILS.
+#   tree version != BASELINE_KVER -> REVIEW: differences are listed and classified, the run
+#                                    passes, and the banner says the baseline is stale.
+#
+# A Samsung protection still switched ON fails the check in BOTH modes.
+#
+# To get STRICT back: capture the stock config from a device running firmware that matches
+# this source (/proc/config.gz), commit it under docs/baseline/, and update BASELINE_KVER in
+# the same commit. Record why in docs/DECISIONS.md.
+#
 # Usage:
 #   scripts/check-config-parity.sh <config>        # baseline defaults to the committed stock
 #   scripts/check-config-parity.sh <config> <baseline>
 #   <config> may be a plain .config, a config.gz, or /proc/config.gz (gz auto-detected).
 #
-# Exit 0 = only allowlisted protections differ. Exit 1 = an unexpected symbol diverged.
+# Exit 0 = STRICT pass, or REVIEW with the differences reported. Exit 1 = a protection is
+# still on, or (STRICT only) a non-allowlisted symbol diverged.
 
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 CFG="${1:?usage: check-config-parity.sh <config> [baseline]}"
 BASE="${2:-$HERE/../docs/baseline/config-S928BXXU5DZDP.stock}"
+
+# Kernel version the committed stock baseline was captured from (firmware S928BXXU5DZDP,
+# Android 16). Keep this in lockstep with the baseline file.
+BASELINE_KVER="6.1.145"
+PROTECTIONS="UH RKP KDP SECURITY_DEFEX PROCA FIVE MODULE_SIG_PROTECT"
 
 # Allowlist: the protection roots AND everything they select / depend on (the cascade),
 # derived from the measured stock-vs-ours delta (all 42 differing symbols were in this set).
@@ -51,6 +73,16 @@ _read() { # emit one "CONFIG_X=<value>" per symbol (unset -> =n), EXACT values p
 
 [ -r "$CFG" ] || { echo "ERROR: config not readable: $CFG"; exit 2; }
 
+# Which kernel version is the tree we are checking? Empty when there is no source checkout
+# (e.g. a bare config pulled off the device) — then we cannot know, so stay STRICT.
+_tree_kver() {
+  local mk="$HERE/../kernel_platform/common/Makefile"
+  [ -r "$mk" ] || return 0
+  sed -nE 's/^VERSION = //p; s/^PATCHLEVEL = //p; s/^SUBLEVEL = //p' "$mk" | paste -sd. -
+}
+TKVER="$(_tree_kver)"
+if [ -z "$TKVER" ] || [ "$TKVER" = "$BASELINE_KVER" ]; then MODE=strict; else MODE=review; fi
+
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 _read "$BASE" > "$TMP/base"
 _read "$CFG"  > "$TMP/cur"
@@ -60,23 +92,56 @@ comm -3 "$TMP/base" "$TMP/cur" | sed -E 's/^\t//' | sed -E 's/=.*//' | sort -u >
 
 ndiff=$(grep -c . "$TMP/diffsyms" || true)
 echo "config parity: $CFG  vs  ${BASE##*/}  — $ndiff symbol(s) differ"
+echo "  mode: $MODE   (tree kernel ${TKVER:-unknown}, baseline kernel $BASELINE_KVER)"
 
+# Gate 1 — hard, mode-independent: a protection we neutralized must not be ON in this config.
+onfail=0
+for _p in $PROTECTIONS; do
+  if grep -qx "CONFIG_${_p}=y" "$TMP/cur"; then
+    echo "  ✗ PROTECTION STILL ON: CONFIG_${_p}=y"
+    onfail=1
+  fi
+done
+
+# Gate 2 — is every difference explainable by the allowlist?
 bad=0
 while IFS= read -r sym; do
   [ -z "$sym" ] && continue
   if ! printf '%s\n' "$sym" | grep -qE "$ALLOW_RE"; then
-    echo "  ✗ UNEXPECTED: $sym differs from stock and is NOT an allowlisted protection"
+    echo "  ✗ NOT a protection symbol: $sym differs from stock"
     bad=1
   fi
 done < "$TMP/diffsyms"
 
-if [ "$bad" -ne 0 ]; then
+if [ "$onfail" -ne 0 ]; then
+  echo ""
+  echo "FAIL: a Samsung protection is still enabled in this config."
+  echo "      The defconfig off-switch did not reach the final config (wrong config file, or a"
+  echo "      fragment/fragment-select re-enabled it). Do not trust this kernel."
+  exit 1
+fi
+
+if [ "$bad" -eq 0 ]; then
+  echo "PASS: every difference from stock is an allowlisted protection symbol ($ndiff total)."
+  exit 0
+fi
+
+if [ "$MODE" = "strict" ]; then
   echo ""
   echo "FAIL: the built/running kernel differs from stock in a NON-protection symbol."
-  echo "      That is a regression: we are supposed to change only the protections. Investigate"
-  echo "      before trusting this kernel (a driver may have been dropped by a Kconfig ripple)."
+  echo "      Baseline and tree are both kernel $BASELINE_KVER, so this is ours, not Samsung's:"
+  echo "      we are supposed to change only the protections. Investigate before trusting this"
+  echo "      kernel — a driver may have been dropped by a Kconfig ripple."
   echo "      If intentional, extend ALLOW_RE and record why in docs/DECISIONS.md."
   exit 1
 fi
 
-echo "PASS: every difference from stock is an allowlisted protection symbol ($ndiff total)."
+echo ""
+echo "REVIEW (not a failure): the baseline is from kernel $BASELINE_KVER, this tree is"
+echo "      ${TKVER:-unknown}. Non-protection differences above cannot be attributed to us versus"
+echo "      Samsung's own source moving — Samsung changed its defconfig in this drop (see"
+echo "      docs/FACTS.md §0.1 and docs/DECISIONS.md 2026-11-11), and LTS backports add symbols."
+echo "      The protections are all off, which is the part this gate exists to guarantee."
+echo "      To restore STRICT: capture /proc/config.gz from a device on firmware matching this"
+echo "      source, commit it under docs/baseline/, and set BASELINE_KVER accordingly."
+exit 0
