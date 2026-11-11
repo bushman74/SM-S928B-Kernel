@@ -525,6 +525,75 @@ void ssr_reason_call_back(char reason[], int len)
 }
 EXPORT_SYMBOL_GPL(ssr_reason_call_back);
 
+#if IS_ENABLED(CONFIG_SSC_SMP2P_EVENT_DEBUG)
+void sns_save_smp2p_info(struct sns_smp2p_values *smp2p_values)
+{
+	struct adsp_data *data = adsp_get_struct_data();
+	struct sns_smp2p_info *smp2p_info;
+	uint32_t index;
+
+	if (smp2p_values->is_awaking_event)
+		smp2p_info = &data->smp2p_info[SNS_AWAKING_EVENT_IDX];
+	else
+		smp2p_info = &data->smp2p_info[SNS_SMP2P_EVENT_IDX];
+
+	if (++(smp2p_info->smp2p_info_idx) >= SNS_SMP2P_INFO_MAX_IDX)
+		smp2p_info->smp2p_info_idx = 0;
+	index = smp2p_info->smp2p_info_idx;
+	smp2p_info->smp2p_values[index].val = smp2p_values->val;
+	smp2p_info->smp2p_values[index].sns_reserved_id = smp2p_values->sns_reserved_id;
+	smp2p_info->smp2p_values[index].msg_id = smp2p_values->msg_id;
+	smp2p_info->smp2p_values[index].connect_id = smp2p_values->connect_id;
+	smp2p_info->smp2p_values[index].is_fac = smp2p_values->is_fac;
+	smp2p_info->smp2p_values[index].is_sns_reserved_id = smp2p_values->is_sns_reserved_id;
+	smp2p_info->smp2p_values[index].is_awaking_event = smp2p_values->is_awaking_event;
+	ktime_get_real_ts64(&(smp2p_info->smp2p_values[index].ts));
+}
+EXPORT_SYMBOL_GPL(sns_save_smp2p_info);
+
+void print_smp2p_values(struct sns_smp2p_info *smp2p_info, int idx)
+{
+	struct tm tm;
+
+	time64_to_tm(smp2p_info->smp2p_values[idx].ts.tv_sec, 0, &tm);
+	pr_cont("([%ld%02d%02d %02d:%02d:%02d]:(%d,%d,%d,%d,%d,%d,%d),",
+		tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday,
+		tm.tm_hour, tm.tm_min, tm.tm_sec,
+		smp2p_info->smp2p_values[idx].val,
+		smp2p_info->smp2p_values[idx].sns_reserved_id,
+		smp2p_info->smp2p_values[idx].msg_id,
+		smp2p_info->smp2p_values[idx].connect_id,
+		smp2p_info->smp2p_values[idx].is_fac,
+		smp2p_info->smp2p_values[idx].is_sns_reserved_id,
+		smp2p_info->smp2p_values[idx].is_awaking_event);
+}
+
+void print_smp2p_info_events(void)
+{
+	struct adsp_data *data = adsp_get_struct_data();
+	struct timespec64 ts;
+	struct tm tm;
+	int i, j;
+
+	ktime_get_real_ts64(&ts);
+	time64_to_tm(ts.tv_sec, 0, &tm);
+	pr_info("%s, cur ts: %ld%02d%02d %02d:%02d:%02d\n", __func__,
+		tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday,
+		tm.tm_hour, tm.tm_min, tm.tm_sec);
+	for (i = 0 ; i < 2; i++) {
+		struct sns_smp2p_info *smp2p_info = &data->smp2p_info[i];
+		int index = smp2p_info->smp2p_info_idx;
+
+		pr_info("%s, type:%d\n", __func__, i);
+		for (j = 0; j < index ; j++) {
+			print_smp2p_values(smp2p_info, j);
+			if (j != 0 && j % 10 == 0)
+				pr_info("\n");
+		}
+	}
+}
+#endif
+
 static ssize_t ssr_msg_show(struct device *dev,
 	struct device_attribute *attr, char *buf)
 {
@@ -1148,6 +1217,9 @@ void sensor_dump_work_func(struct work_struct *work)
 
 	adsp_unicast(NULL, 0, MSG_REG_SNS, 0, MSG_TYPE_OPTION_DEFINE);
 	print_ssr_history();
+#if IS_ENABLED(CONFIG_SSC_SMP2P_EVENT_DEBUG)
+  	print_smp2p_info_events();
+#endif
 }
 
 #define MAX_DUMP_CNT 128

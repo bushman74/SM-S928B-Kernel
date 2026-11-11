@@ -175,7 +175,7 @@ static inline void ____logger_level_text(struct pmsg_logger *logger,
 		/* FIXME: print without a module and a function name */
 		printk(KERN_INFO "%s\n", buffer);
 
-		sec_boot_stat_add(buffer);
+		sec_boot_stat_add(buffer, count);
 	}
 
 	__pmsg_logger(buffer, count - 1);

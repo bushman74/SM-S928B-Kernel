@@ -277,7 +277,7 @@ static int msm_pinmux_set_mux(struct pinctrl_dev *pctldev,
 	 */
 	if (d && i != gpio_func &&
 	    !test_and_set_bit(d->hwirq, pctrl->disabled_for_mux))
-		disable_irq(irq);
+		disable_irq_nosync(irq);
 
 	raw_spin_lock_irqsave(&pctrl->lock, flags);
 
@@ -1458,6 +1458,25 @@ static void msm_dirconn_cfg_reg(struct irq_data *d, u32 offset)
 	raw_spin_unlock_irqrestore(&pctrl->lock, flags);
 }
 
+static void msm_gpio_irq_init_valid_mask(struct gpio_chip *gc,
+					 unsigned long *valid_mask,
+					 unsigned int ngpios)
+{
+	struct msm_pinctrl *pctrl = gpiochip_get_data(gc);
+	const struct msm_pingroup *g;
+	int i;
+
+	bitmap_fill(valid_mask, ngpios);
+
+	for (i = 0; i < ngpios; i++) {
+		g = &pctrl->soc->groups[i];
+
+		if (g->intr_detection_width != 1 &&
+		    g->intr_detection_width != 2)
+			clear_bit(i, valid_mask);
+	}
+}
+
 static int msm_gpio_irq_set_type(struct irq_data *d, unsigned int type)
 {
 	struct gpio_chip *gc = irq_data_get_irq_chip_data(d);
@@ -1910,6 +1929,7 @@ static int msm_gpio_init(struct msm_pinctrl *pctrl)
 	girq->default_type = IRQ_TYPE_NONE;
 	girq->handler = handle_bad_irq;
 	girq->parents[0] = pctrl->irq;
+	girq->init_valid_mask = msm_gpio_irq_init_valid_mask;
 
 	ret = gpiochip_add_data(&pctrl->chip, pctrl);
 	if (ret) {
@@ -2010,27 +2030,10 @@ static int pinctrl_hibernation_notifier(struct notifier_block *nb,
 								unsigned long event, void *dummy)
 {
 	struct msm_pinctrl *pctrl = msm_pinctrl_data;
-	const struct msm_pinctrl_soc_data *soc = pctrl->soc;
 
 	if (event == PM_HIBERNATION_PREPARE) {
-		pctrl->gpio_regs = kcalloc(soc->ngroups,
-			sizeof(*pctrl->gpio_regs), GFP_KERNEL);
-		if (pctrl->gpio_regs == NULL)
-			return -ENOMEM;
-		if (soc->ntiles) {
-			pctrl->msm_tile_regs = kcalloc(soc->ntiles,
-				sizeof(*pctrl->msm_tile_regs), GFP_KERNEL);
-			if (pctrl->msm_tile_regs == NULL) {
-				kfree(pctrl->gpio_regs);
-				return -ENOMEM;
-			}
-		}
 		pctrl->hibernation = true;
 	} else if (event == PM_POST_HIBERNATION) {
-		kfree(pctrl->gpio_regs);
-		kfree(pctrl->msm_tile_regs);
-		pctrl->gpio_regs = NULL;
-		pctrl->msm_tile_regs = NULL;
 		pctrl->hibernation = false;
 	}
 	return NOTIFY_OK;
@@ -2049,8 +2052,23 @@ static int msm_pinctrl_hibernation_suspend(void)
 	void __iomem *tile_addr = NULL;
 	u32 i, j;
 
-	if (likely(!pctrl->hibernation))
+	if (likely(!pctrl->hibernation) && (pm_suspend_target_state != PM_SUSPEND_MEM ||
+						!IS_ENABLED(CONFIG_DEEPSLEEP)))
 		return 0;
+
+	pctrl->gpio_regs = kcalloc(soc->ngroups,
+		sizeof(*pctrl->gpio_regs), GFP_KERNEL);
+	if (!pctrl->gpio_regs)
+		return -ENOMEM;
+
+	if (soc->ntiles) {
+		pctrl->msm_tile_regs = kcalloc(soc->ntiles,
+			sizeof(*pctrl->msm_tile_regs), GFP_KERNEL);
+		if (!pctrl->msm_tile_regs) {
+			kfree(pctrl->gpio_regs);
+			return -ENOMEM;
+		}
+	}
 
     /* Save direction conn registers for hmss */
 
@@ -2156,6 +2174,11 @@ static void msm_pinctrl_hibernation_resume(void)
 			msm_writel_io(pctrl->gpio_regs[i].io_reg,
 					pctrl, pgroup);
 	}
+
+	kfree(pctrl->gpio_regs);
+	kfree(pctrl->msm_tile_regs);
+	pctrl->gpio_regs = NULL;
+	pctrl->msm_tile_regs = NULL;
 }
 
 static struct syscore_ops msm_pinctrl_pm_ops = {

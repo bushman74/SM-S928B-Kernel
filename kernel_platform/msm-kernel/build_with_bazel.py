@@ -305,6 +305,7 @@ class BazelBuilder:
             self.run_targets(targets_to_build)
 
     def change_file_permission(self):
+        # NOTE: ES1 Pre-Release - assign u+w attribute to
         file_permission = {
             os.path.join(self.workspace, "common", "android", "abi_gki_aarch64_qcom"): stat.S_IREAD | stat.S_IWRITE,
             os.path.join(self.workspace, "msm-kernel", "modules.vendor_blocklist.msm.*"): stat.S_IREAD | stat.S_IWRITE,

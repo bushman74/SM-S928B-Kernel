@@ -55,6 +55,8 @@
 #endif
 #define MSG_COMMON_INFO_MAX BD_SENSOR_MAX
 
+#define SMP2P_WAKELOCK_DURATION_MAX	50000	//50s
+
 #define ACCEL_FACTORY_CAL_PATH "/efs/FactoryApp/accel_factory_cal"
 #define SUB_ACCEL_FACTORY_CAL_PATH "/efs/FactoryApp/sub_accel_factory_cal"
 #define SW_OFFSET_FILE_PATH "/efs/FactoryApp/baro_sw_offset"
@@ -249,4 +251,23 @@ enum {
 	BD_SEM_ACTIVITY_CAL, // Activity vehicle
 	BD_SENSOR_MAX
 };
+
+#ifdef __KERNEL__
+#if IS_ENABLED(CONFIG_SSC_SMP2P_EVENT_DEBUG)
+struct sns_smp2p_values {
+	struct timespec64 ts;
+	u32 val;
+	int sns_reserved_id;
+	int msg_id;
+	int connect_id;
+	bool is_fac;
+	bool is_sns_reserved_id;
+	bool is_awaking_event;
+	bool is_log_enable;
+};
+
+void sns_save_smp2p_info(struct sns_smp2p_values *smp2p_values);
+#endif
+#endif
+
 #endif

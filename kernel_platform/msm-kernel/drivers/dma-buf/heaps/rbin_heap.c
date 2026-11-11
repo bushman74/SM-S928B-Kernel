@@ -69,6 +69,7 @@ static struct dma_heap *rbin_uncached_dma_heap;
 
 static const unsigned int orders[] = {10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0};
 #define NUM_ORDERS ARRAY_SIZE(orders)
+#define BIT_MASK_64 ~0ULL
 
 static int order_to_index(unsigned int order)
 {
@@ -348,7 +349,7 @@ got_pg:
 		dma_unmap_sgtable(dma_heap_get_dev(heap), table, DMA_BIDIRECTIONAL, 0);
 	}
 
-	buffer->vmperm = mem_buf_vmperm_alloc(table, qcom_sg_release, &buffer->kref);
+	buffer->vmperm = mem_buf_vmperm_alloc(table, qcom_sg_release, (void *)buffer);
 
 	if (IS_ERR(buffer->vmperm)) {
 		ret = PTR_ERR(buffer->vmperm);
@@ -687,7 +688,7 @@ int add_rbin_heap(struct platform_heap *heap_data)
 		goto destroy_pools;
 	}
 
-	dma_coerce_mask_and_coherent(dma_heap_get_dev(rbin_uncached_dma_heap), DMA_BIT_MASK(64));
+	dma_coerce_mask_and_coherent(dma_heap_get_dev(rbin_uncached_dma_heap), BIT_MASK_64);
 	mb(); /* make sure we only set allocate after dma_mask is set */
 	rbin_cached_heap_ops.allocate = rbin_cached_heap_allocate;
 	rbin_uncached_heap_ops.allocate = rbin_uncached_heap_allocate;

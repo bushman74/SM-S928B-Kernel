@@ -44,6 +44,7 @@
 
 #define UNKNOWN_INDEX      0
 #define DEVICE_INFO_LENGTH 10
+#define SNS_SMP2P_INFO_MAX_IDX	200
 
 enum {
 	D_FACTOR,
@@ -76,6 +77,19 @@ enum {
 struct sensor_fold_state {
 	int64_t ts;
 	int state; // 0: unfold, 1: close(fold)
+};
+#endif
+
+#if IS_ENABLED(CONFIG_SSC_SMP2P_EVENT_DEBUG)
+enum {
+	SNS_SMP2P_EVENT_IDX,
+	SNS_AWAKING_EVENT_IDX,
+	SNS_SMP2P_MAX_IDX,
+};
+
+struct sns_smp2p_info {
+	uint32_t smp2p_info_idx;
+	struct sns_smp2p_values smp2p_values[SNS_SMP2P_INFO_MAX_IDX];
 };
 #endif
 
@@ -171,6 +185,9 @@ struct adsp_data {
 	char press_device_name[DEVICE_INFO_LENGTH];
 #if IS_ENABLED(CONFIG_SUPPORT_SENSOR_FOLD)
 	struct sensor_fold_state fold_state;
+#endif
+#if IS_ENABLED(CONFIG_SSC_SMP2P_EVENT_DEBUG)
+	struct sns_smp2p_info smp2p_info[SNS_SMP2P_MAX_IDX];
 #endif
 	uint32_t support_algo;
 	bool restrict_mode;

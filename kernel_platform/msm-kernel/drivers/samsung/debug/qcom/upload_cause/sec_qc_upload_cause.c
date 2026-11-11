@@ -396,9 +396,7 @@ static int __qc_upldc_ioremap_qcom_upload_cause(struct builder *bd)
 		return -ENOMEM;
 	}
 
-	dev_err(dev, "upload_cause addr : 0x%p(0x%llx)\n",
-			qcom_upload_cause,
-			(unsigned long long)virt_to_phys(qcom_upload_cause));
+	dev_err(dev, "upload_cause addr : 0x%pK\n", qcom_upload_cause);
 
 	__qc_upldc_write_cause(UPLOAD_CAUSE_INIT);
 

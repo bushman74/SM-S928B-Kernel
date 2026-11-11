@@ -12915,14 +12915,7 @@ int LocApiV02 :: setSecGnssParams()
   char url[MAX_SUPL_URL_LEN];
   int len = 0;
 
-  if (strncmp(getSalesCode(), "VZW", 3) == 0 && !Sec_Configuration)
-  {
-    len = snprintf(url, sizeof(url), "%s:%u", ContextBase::mGps_conf.SUPL_HOST, (unsigned) ContextBase::mGps_conf.SUPL_PORT);
-  }
-  else
-  {
-    len = snprintf(url, sizeof(url), "%s:%u", sec_gps_conf.SUPL_HOST, (unsigned) sec_gps_conf.SUPL_PORT);
-  }
+  len = snprintf(url, sizeof(url), "%s:%u", sec_gps_conf.SUPL_HOST, (unsigned) sec_gps_conf.SUPL_PORT);
   if (setServerSync(url, len, LOC_AGPS_SUPL_SERVER)) {
     LOC_LOGE("fail to setServer");
   }

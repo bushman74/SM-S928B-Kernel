@@ -11,11 +11,11 @@ struct sec_boot_stat_soc_operations {
 };
 
 #if IS_ENABLED(CONFIG_SEC_BOOT_STAT)
-extern void sec_boot_stat_add(const char *log);
+extern void sec_boot_stat_add(const char *log, size_t len);
 extern int sec_boot_stat_register_soc_ops(struct sec_boot_stat_soc_operations *soc_ops);
 extern int sec_boot_stat_unregister_soc_ops(struct sec_boot_stat_soc_operations *soc_ops);
 #else
-static inline void sec_boot_stat_add(const char *log) {}
+static inline void sec_boot_stat_add(const char *log, size_t len) {}
 static inline int sec_boot_stat_register_soc_ops(struct sec_boot_stat_soc_operations *soc_ops) { return -ENODEV; }
 static inline int sec_boot_stat_unregister_soc_ops(struct sec_boot_stat_soc_operations *soc_ops) { return -ENODEV; }
 #endif

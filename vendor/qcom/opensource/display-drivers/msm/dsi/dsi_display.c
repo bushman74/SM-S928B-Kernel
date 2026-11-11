@@ -992,6 +992,9 @@ int dsi_display_check_status(struct drm_connector *connector, void *display,
 	u32 status_mode;
 	int rc = 0x1;
 	int te_rechecks = 1;
+#if IS_ENABLED(CONFIG_DISPLAY_SAMSUNG)
+	struct samsung_display_driver_data *vdd;
+#endif
 
 	if (!dsi_display || !dsi_display->panel)
 		return -EINVAL;
@@ -1005,6 +1008,14 @@ int dsi_display_check_status(struct drm_connector *connector, void *display,
 		goto release_panel_lock;
 	}
 
+#if IS_ENABLED(CONFIG_DISPLAY_SAMSUNG)
+	vdd = panel->panel_private;
+	if (vdd && ss_check_panel_connection(vdd)) {
+		LCD_INFO(vdd, "skip to check status\n");
+		dump_stack();
+		goto release_panel_lock;
+	}
+#endif
 	/* Prevent another ESD check,when ESD recovery is underway */
 	if (atomic_read(&panel->esd_recovery_pending))
 		goto release_panel_lock;

@@ -26,8 +26,8 @@
 #include <trace/hooks/cpufreq.h>
 
 #define MAX_BUF_SIZE	1024
-#define MIN(a, b)     (((a) < (b)) ? (a) : (b))
-#define MAX(a, b)     (((a) > (b)) ? (a) : (b))
+#define CFLM_MIN(a, b)     (((a) < (b)) ? (a) : (b))
+#define CFLM_MAX(a, b)     (((a) > (b)) ? (a) : (b))
 
 /* adaptive boost from walt */
 extern int cpufreq_walt_set_adaptive_freq(unsigned int cpu, unsigned int adaptive_low_freq,
@@ -552,7 +552,7 @@ static int cflm_get_silver_limit(int freq)
 	/* prime limit condition */
 	for (i = 0; i < param.limit_map_size; i++)
 		if (freq >= param.silver_limit_map[i].in)
-			return MIN(param.silver_limit_map[i].out, param.s_fmax);
+			return CFLM_MIN(param.silver_limit_map[i].out, param.s_fmax);
 
 	/* silver limit condition */
 	return freq * param.silver_divider;
@@ -676,7 +676,7 @@ static void cflm_freq_decision(int type, int new_min, int new_max)
 			cflm_high_pri_min_lock_required()) {
 			if (freq_input[CFLM_USERSPACE].max > 0) {
 				need_update_user_max = true;
-				new_user_max = MAX((int)param.over_limit, freq_input[CFLM_USERSPACE].max);
+				new_user_max = CFLM_MAX((int)param.over_limit, freq_input[CFLM_USERSPACE].max);
 				pr_debug("%s: override new_max %d => %d,  userspace_min=%d, touch_min=%d, ltl_max=%d\n",
 						__func__, freq_input[CFLM_USERSPACE].max, new_user_max, freq_input[CFLM_USERSPACE].min,
 						freq_input[CFLM_TOUCH].min, param.ltl_max_freq);
@@ -686,8 +686,8 @@ static void cflm_freq_decision(int type, int new_min, int new_max)
 		/* boost @gold/prime */
 		s_min = cflm_get_silver_boost(new_min);
 		if (new_min > param.ltl_max_freq) {
-			g_min = MIN(new_min, param.g_fmax);
-			p_min = MIN(new_min, param.p_fmax);
+			g_min = CFLM_MIN(new_min, param.g_fmax);
+			p_min = CFLM_MIN(new_min, param.p_fmax);
 		} else {
 			g_min = param.g_fmin;
 			p_min = param.p_fmin;
@@ -745,7 +745,7 @@ static void cflm_freq_decision(int type, int new_min, int new_max)
 		if ((type == CFLM_USERSPACE) && // if userspace maxlock is being set
 			cflm_high_pri_min_lock_required()) {
 			need_update_user_max = true;
-			new_user_max = MAX((int)param.over_limit, freq_input[CFLM_USERSPACE].max);
+			new_user_max = CFLM_MAX((int)param.over_limit, freq_input[CFLM_USERSPACE].max);
 			pr_debug("%s: force up new_max %d => %d, userspace_min=%d, touch_min=%d, ltl_max=%d\n",
 					__func__, new_max, new_user_max, freq_input[CFLM_USERSPACE].min,
 					freq_input[CFLM_TOUCH].min, param.ltl_max_freq);
@@ -766,12 +766,12 @@ static void cflm_freq_decision(int type, int new_min, int new_max)
 
 			p_max = param.p_fmin;
 		} else {
-			p_max = MIN(new_max, param.p_fmax);
-			g_max = MIN(new_max, param.g_fmax);
+			p_max = CFLM_MIN(new_max, param.p_fmax);
+			g_max = CFLM_MIN(new_max, param.g_fmax);
 			if (param.vol_based_clk == true && cflm_vbf.count > 0)
-				t_max = MIN(cflm_get_vol_matched_freq(p_max), param.t_fmax);
+				t_max = CFLM_MIN(cflm_get_vol_matched_freq(p_max), param.t_fmax);
 			else
-				t_max = MIN(new_max, param.t_fmax);
+				t_max = CFLM_MIN(new_max, param.t_fmax);
 		}
 
 		freq_qos_update_request(&max_req[param.s_first][type], s_max);
@@ -819,12 +819,12 @@ static void cflm_freq_decision(int type, int new_min, int new_max)
 
 			p_max = param.p_fmin;
 		} else {
-			p_max = MIN(new_user_max, param.p_fmax);
-			g_max = MIN(new_user_max, param.g_fmax);
+			p_max = CFLM_MIN(new_user_max, param.p_fmax);
+			g_max = CFLM_MIN(new_user_max, param.g_fmax);
 			if (param.vol_based_clk == true && cflm_vbf.count > 0)
-				t_max = MIN(cflm_get_vol_matched_freq(p_max), param.t_fmax);
+				t_max = CFLM_MIN(cflm_get_vol_matched_freq(p_max), param.t_fmax);
 			else
-				t_max = MIN(new_user_max, param.t_fmax);
+				t_max = CFLM_MIN(new_user_max, param.t_fmax);
 		}
 
 		pr_info("%s: freq_update_request : new userspace max %d %d %d %d\n", __func__, s_max, g_max, t_max, p_max);

@@ -22,7 +22,8 @@ static __always_inline bool __boot_stat_is_probed(void)
 	return !!sec_boot_stat;
 }
 
-__ss_static __ss_always_inline bool __is_for_enh_boot_time(const char *log)
+__ss_static __ss_always_inline bool __is_for_enh_boot_time(const char *log,
+							   size_t len)
 {
 	const struct {
 		char pmsg_mark[2];	/* !@ */
@@ -36,26 +37,30 @@ __ss_static __ss_always_inline bool __is_for_enh_boot_time(const char *log)
 		.text = { 'B', 'o', 'o', 't', '_', 'E', 'B', 'S', },
 	};
 
+	if (len < sizeof(*log_head))
+		return false;
+
 	if (log_head->boot_prefix == boot_prefix.raw)
 		return true;
 
 	return false;
 }
 
-static void __boot_stat_add(struct boot_stat_drvdata *drvdata, const char *log)
+static void __boot_stat_add(struct boot_stat_drvdata *drvdata, const char *log,
+			    size_t len)
 {
-	if (__is_for_enh_boot_time(log))
+	if (__is_for_enh_boot_time(log, len))
 		sec_enh_boot_time_add_boot_event(drvdata, log);
 	else
 		sec_boot_stat_add_boot_event(drvdata, log);
 }
 
-void sec_boot_stat_add(const char *log)
+void sec_boot_stat_add(const char *log, size_t len)
 {
 	if (!__boot_stat_is_probed())
 		return;
 
-	__boot_stat_add(sec_boot_stat, log);
+	__boot_stat_add(sec_boot_stat, log, len);
 }
 EXPORT_SYMBOL_GPL(sec_boot_stat_add);
 
@@ -175,7 +180,7 @@ static ssize_t boot_stat_store(struct device *sec_class_dev,
 {
 	struct boot_stat_drvdata *drvdata = dev_get_drvdata(sec_class_dev);
 
-	__boot_stat_add(drvdata, buf);
+	__boot_stat_add(drvdata, buf, count);
 
 	return count;
 }

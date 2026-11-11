@@ -91,7 +91,6 @@
 #define DWC3_GUSB3PIPECTL_DISRXDETU3	BIT(22)
 #define DWC3_GUCTL_SPRSCTRLTRANSEN	BIT(17)
 
-#define DWC3_LLUCTL	0xd024
 /* Force Gen1 speed on Gen2 link */
 #define DWC3_LLUCTL_FORCE_GEN1	BIT(10)
 
@@ -3971,15 +3970,20 @@ static bool dwc3_msm_orientation_gpio_init(struct dwc3_msm *mdwc)
 	int rc;
 
 	mdwc->orientation_gpio = of_get_gpio(dev->of_node, 0);
+	/*
+	 * If the GPIO is not defined or invalid, simply disable the
+	 * orientation feature - this is not an error condition.
+	 */
 	if (!gpio_is_valid(mdwc->orientation_gpio)) {
-		dev_err(dev, "Failed to get gpio\n");
+		dev_dbg(dev, "orientation GPIO not defined, feature disabled\n");
+		mdwc->orientation_gpio = -EINVAL;
 		return false;
 	}
 
 	rc = devm_gpio_request_one(dev, mdwc->orientation_gpio,
 				   GPIOF_IN, "dwc3-msm-orientation");
 	if (rc < 0) {
-		dev_err(dev, "Failed to request gpio\n");
+		dev_err(dev, "failed to request orientation GPIO, ret=%d\n", rc);
 		mdwc->orientation_gpio = -EINVAL;
 		return false;
 	}
@@ -5942,8 +5946,16 @@ static ssize_t dynamic_disable_store(struct device *dev, struct device_attribute
 	if (disable) {
 		if (mdwc->dynamic_disable) {
 			dbg_log_string("USB already disabled\n");
+			dev_dbg(mdwc->dev, "USB already disabled");
 			return count;
 		}
+
+#if IS_ENABLED(CONFIG_USB_NOTIFY_LAYER)
+		if (!is_blocked(get_otg_notify(), NOTIFY_BLOCK_TYPE_HOST)) {
+			send_otg_notify(get_otg_notify(), NOTIFY_EVENT_DYNAMIC_DISABLE, 1);
+			dev_dbg(mdwc->dev, "Send dynamic_disable true event to disable host\n");
+		}
+#endif
 
 		flush_work(&mdwc->sm_work);
 		set_bit(ID, &mdwc->inputs);
@@ -5954,14 +5966,25 @@ static ssize_t dynamic_disable_store(struct device *dev, struct device_attribute
 			msleep(20);
 		mdwc->dynamic_disable = true;
 		dbg_log_string("Dynamic USB disable\n");
+		dev_dbg(mdwc->dev, "Dynamic USB disable");
 	} else {
 		if (!mdwc->dynamic_disable) {
 			dbg_log_string("USB already enabled\n");
+			dev_dbg(mdwc->dev, "USB already enabled");
 			return count;
 		}
+
+#if IS_ENABLED(CONFIG_USB_NOTIFY_LAYER)
+		if (!is_blocked(get_otg_notify(), NOTIFY_BLOCK_TYPE_HOST)) {
+			send_otg_notify(get_otg_notify(), NOTIFY_EVENT_DYNAMIC_DISABLE, 0);
+			dev_dbg(mdwc->dev, "Send dynamic_disable false event to enable host\n");
+		}
+#endif
+
 		if (mdwc->tcsr_dyn_en_dis) {
 			if (dwc3_msm_read_reg(mdwc->tcsr_dyn_en_dis, 0) != 0xF) {
 				dbg_log_string("Unable to enable USB\n");
+				dev_dbg(mdwc->dev, "Unable to enable USB");
 				return count;
 			}
 		}
@@ -5973,6 +5996,7 @@ static ssize_t dynamic_disable_store(struct device *dev, struct device_attribute
 		dwc3_ext_event_notify(mdwc);
 		flush_work(&mdwc->sm_work);
 		dbg_log_string("Dynamic USB enable\n");
+		dev_dbg(mdwc->dev, "Dynamic USB enable");
 	}
 
 	return count;
@@ -6702,7 +6726,7 @@ static int dwc3_msm_register_interrupts(struct platform_device *pdev)
 	int i;
 
 	for (i = 0; i < USB_MAX_IRQ; i++) {
-		mdwc->wakeup_irq[i].irq = platform_get_irq_byname(pdev,
+		mdwc->wakeup_irq[i].irq = platform_get_irq_byname_optional(pdev,
 					usb_irq_info[i].name);
 		if (mdwc->wakeup_irq[i].irq < 0) {
 			/* pwr_evnt_irq is only mandatory irq */

@@ -329,6 +329,12 @@ config SSC_WAKEUP_DEBUG
 	help
 	  debug to ap wakeup due to SSC event frequently
 
+config SSC_SMP2P_EVENT_DEBUG
+	bool "debug to sensor smp2p event"
+	depends on SEC_SENSORS_SSC
+	help
+	  debug to sensor smp2p event
+
 config SLPI_LOADING_FAILURE_DEBUG
 	bool "debug to slpi loading fail"
 	depends on SEC_SENSORS_SSC

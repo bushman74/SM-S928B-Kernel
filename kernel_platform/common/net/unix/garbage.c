@@ -503,11 +503,11 @@ prev_vertex:
 		if (scc_dead) {
 			unix_collect_skb(&scc, hitlist);
 		} else {
-				if (unix_vertex_max_scc_index < vertex->scc_index)
-					unix_vertex_max_scc_index = vertex->scc_index;
-	
-				if (!unix_graph_maybe_cyclic)
-			unix_graph_maybe_cyclic = unix_scc_cyclic(&scc);
+			if (unix_vertex_max_scc_index < vertex->scc_index)
+				unix_vertex_max_scc_index = vertex->scc_index;
+
+			if (!unix_graph_maybe_cyclic)
+				unix_graph_maybe_cyclic = unix_scc_cyclic(&scc);
 		}
 
 		list_del(&scc);

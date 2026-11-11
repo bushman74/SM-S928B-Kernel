@@ -23,6 +23,9 @@
 
 #include <linux/ipc_logging.h>
 
+#if IS_ENABLED(CONFIG_SSC_SMP2P_EVENT_DEBUG)
+#include <linux/adsp/adsp_ft_common.h>
+#endif
 /*
  * The Shared Memory Point to Point (SMP2P) protocol facilitates communication
  * of a single 32-bit value between two processors.  Each value has a single
@@ -52,6 +55,11 @@
 
 #define SMP2P_VERSION_1 1
 #define SMP2P_VERSION_2 2
+#if IS_ENABLED(CONFIG_SSC_SMP2P_EVENT_DEBUG)
+#define SMP2P_CHECK_SKIP_TIME		(100000000LL)	//100s
+
+struct workqueue_struct *sns_event_check_wq;
+#endif
 
 /**
  * struct smp2p_smem_item - in memory communication structure
@@ -168,6 +176,10 @@ struct qcom_smp2p {
 
 	struct list_head inbound;
 	struct list_head outbound;
+#if IS_ENABLED(CONFIG_SSC_SMP2P_EVENT_DEBUG)
+	struct work_struct sns_event_check_work;
+	u32 val;
+#endif	
 };
 
 static void *ilc;
@@ -245,6 +257,79 @@ static void qcom_smp2p_negotiate(struct qcom_smp2p *smp2p)
 			   smp2p->ssr_ack_enabled);
 	}
 }
+#if IS_ENABLED(CONFIG_SSC_SMP2P_EVENT_DEBUG)
+static bool qcom_smp2p_wakelock_check(struct qcom_smp2p *smp2p, struct wakeup_source *ws)
+{
+	if (ws->active) {
+		ktime_t duration = ktime_sub(ktime_get(), ws->last_time);
+		u64 duration_ms = ktime_to_ns(duration) / 1000000;
+		
+		if (duration_ms > SMP2P_WAKELOCK_DURATION_MAX) {
+			dev_info(smp2p->dev, "duration:%llu\n", duration_ms);
+			dev_info(smp2p->dev, "ac:%lu, ec:%lu, wc:%lu, ex:%lu\n", 
+				ws->active_count, ws->event_count,
+				ws->wakeup_count, ws->expire_count);
+			return true;
+		}
+	}
+	return false;
+}
+
+static void qcom_smp2p_sns_event_check(struct work_struct *work)
+{
+	struct qcom_smp2p *smp2p = container_of((struct work_struct *)work,
+		struct qcom_smp2p, sns_event_check_work);
+	struct wakeup_source *ws;
+	struct sns_smp2p_values smp2p_values;
+	u32 val = smp2p->val;
+	bool is_log_enable = false;
+	uint64_t usec_system = ktime_to_us(ktime_get_boottime());
+
+	if (usec_system < SMP2P_CHECK_SKIP_TIME) {
+		dev_info(smp2p->dev, "skip smp2p check:%d\n",
+			(int)(usec_system/1000000));
+		return;
+	}
+		
+	smp2p_values.val = val;
+	smp2p_values.sns_reserved_id = ((val >> 24) & 0xff);
+	smp2p_values.msg_id = ((val >> 12) & 0xFFF);
+	smp2p_values.connect_id = ((val >> 4) & 0xFF);
+	smp2p_values.is_fac = ((val >> 3) & 0x1);
+	smp2p_values.is_sns_reserved_id = ((val >> 2) & 0x1);
+	smp2p_values.is_awaking_event = ((val >> 1) & 0x1);
+
+	if (smp2p_values.is_awaking_event || smp2p_values.sns_reserved_id == 0) {
+		is_log_enable = true;
+	} else {
+		for_each_wakeup_source(ws) {
+			if (!ws->dev)
+				continue;
+			if (!strncmp(ws->name, "smp2p-sleepstate", 16)) {
+				is_log_enable = qcom_smp2p_wakelock_check(smp2p, ws);
+				break;
+			}
+		}
+	}
+
+	sns_save_smp2p_info(&smp2p_values);
+	if (is_log_enable) {
+		if (smp2p_values.is_sns_reserved_id) {
+			dev_info(smp2p->dev, "%d, val:%0x\n", smp2p->remote_pid, val);
+			dev_info(smp2p->dev, "id:%d, msg:%d, c:%d, fac:%d, res:%d, awake:%d\n",
+				smp2p_values.sns_reserved_id, smp2p_values.msg_id,
+				smp2p_values.connect_id, (int)smp2p_values.is_fac,
+				(int)smp2p_values.is_sns_reserved_id,
+				(int)smp2p_values.is_awaking_event);
+		} else {
+			u32 suid = (val & 0xFFF8);
+			dev_info(smp2p->dev, "suid:0x%x, res:%d, awake:%d\n",
+				suid, smp2p_values.is_sns_reserved_id,
+				(int)smp2p_values.is_awaking_event);
+		}
+	} 
+}
+#endif
 
 static int qcom_smp2p_in_version(struct qcom_smp2p *smp2p)
 {
@@ -340,7 +425,16 @@ static void qcom_smp2p_notify_in(struct qcom_smp2p *smp2p)
 
 		SMP2P_INFO("%d:\t%s: status:%0lx val:%0x\n",
 			   smp2p->remote_pid, entry->name, status, val);
-
+#if IS_ENABLED(CONFIG_SSC_SMP2P_EVENT_DEBUG)
+		if (!strncmp(entry->name, "sleepstate_see", 14)) {
+			if (sns_event_check_wq) {
+				smp2p->val = val;
+				queue_work(sns_event_check_wq, &smp2p->sns_event_check_work);
+			} else {
+				dev_err(smp2p->dev, "WQ Null due to No memory\n");
+			}
+		}
+#endif
 		/* No changes of this entry? */
 		if (!status)
 			continue;
@@ -790,7 +884,14 @@ static int qcom_smp2p_probe(struct platform_device *pdev)
 	ret = dev_pm_set_wake_irq(&pdev->dev, irq);
 	if (ret)
 		goto set_wake_irq_fail;
-
+#if IS_ENABLED(CONFIG_SSC_SMP2P_EVENT_DEBUG)
+	sns_event_check_wq = create_singlethread_workqueue("sns_event_check_wq");
+	if (sns_event_check_wq == NULL) {
+		dev_err(&pdev->dev, "could not create wq\n");
+	}
+	if (sns_event_check_wq)
+		INIT_WORK(&smp2p->sns_event_check_work, qcom_smp2p_sns_event_check);
+#endif
 	return 0;
 
 set_wake_irq_fail:

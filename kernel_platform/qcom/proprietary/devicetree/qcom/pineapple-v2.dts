@@ -10361,7 +10361,7 @@
 				};
 
 				qcom,gpr {
-					phandle = <0x52c>;
+					phandle = <0x533>;
 					reg = <0x02>;
 					qcom,intents = <0x200 0x14>;
 					qcom,glink-channels = "adsp_apps";
@@ -10379,7 +10379,7 @@
 					};
 
 					q6prm {
-						phandle = <0x52d>;
+						phandle = <0x534>;
 						reg = <0x07>;
 						qcom,sleep-api-supported = <0x01>;
 						compatible = "qcom,audio_prm";
@@ -12158,6 +12158,8 @@
 			#global-interrupts = <0x01>;
 			#size-cells = <0x01>;
 			#address-cells = <0x01>;
+			qcom,num-smr-override = <0x18>;
+			qcom,num-context-banks-override = <0x16>;
 			ranges;
 			dma-coherent;
 			qcom,regulator-names = "vdd";
@@ -12218,6 +12220,8 @@
 			#global-interrupts = <0x01>;
 			#size-cells = <0x01>;
 			#address-cells = <0x01>;
+			qcom,num-smr-override = <0x6b>;
+			qcom,num-context-banks-override = <0x47>;
 			ranges;
 			dma-coherent;
 			qcom,actlr = <0x800 0x20 0x01 0x840 0x00 0x103 0x1800 0x00 0x01 0x1820 0x00 0x01 0x1840 0x00 0x01 0x1860 0x00 0x01 0x1880 0x00 0x01 0x18c0 0x00 0x01 0x18a0 0x40 0x103 0xc01 0x20 0x303 0xc02 0x20 0x303 0xc03 0x20 0x303 0xc04 0x20 0x303 0xc05 0x20 0x303 0xc06 0x20 0x303 0xc07 0x20 0x303 0xc08 0x20 0x303 0xc09 0x20 0x303 0xc0c 0x20 0x303 0xc0d 0x20 0x303 0xc0e 0x20 0x303 0x1961 0x00 0x303 0x1962 0x00 0x303 0x1963 0x00 0x303 0x1964 0x00 0x303 0x1965 0x00 0x303 0x1966 0x00 0x303 0x1967 0x00 0x303 0x1968 0x00 0x303 0x1969 0x00 0x303 0x196c 0x00 0x303 0x196d 0x00 0x303 0x196e 0x00 0x303 0x19c1 0x00 0x303 0x19c2 0x00 0x303 0x19c3 0x00 0x303 0x19c4 0x00 0x303 0x19c5 0x00 0x303 0x19c6 0x00 0x303 0x19c7 0x00 0x303 0x19c8 0x00 0x303 0x19c9 0x00 0x303 0x19cc 0x00 0x303 0x19cd 0x00 0x303 0x19ce 0x00 0x303 0x1c00 0x02 0x01 0x1c01 0x00 0x01 0x1920 0x00 0x103 0x1923 0x00 0x103 0x1924 0x00 0x103 0x1940 0x00 0x103 0x1941 0x04 0x103 0x1943 0x00 0x103 0x1944 0x00 0x103 0x1947 0x00 0x103>;
@@ -15514,8 +15518,8 @@
 					reg = <0x00>;
 
 					endpoint {
-						phandle = <0x53a>;
-						remote-endpoint = <0x53b>;
+						phandle = <0x536>;
+						remote-endpoint = <0x537>;
 					};
 				};
 
@@ -15523,8 +15527,8 @@
 					reg = <0x01>;
 
 					endpoint {
-						phandle = <0x539>;
-						remote-endpoint = <0x53c>;
+						phandle = <0x535>;
+						remote-endpoint = <0x538>;
 					};
 				};
 			};
@@ -19696,247 +19700,8 @@
 			};
 		};
 
-		qcom,hw-fence {
-			phandle = <0x516>;
-			qcom,hw-fence-client-type-ife0-extra = <0x14 0x1c 0x01 0x01>;
-			qcom,hw-fence-client-type-ife0 = <0x01 0x01 0x80 0x01>;
-			qcom,hw-fence-client-type-vpu = <0x01 0x02 0x320 0x00>;
-			qcom,hw-fence-client-type-ipe = <0x01 0x02 0x320 0x00>;
-			qcom,hw-fence-client-type-dpu = <0x06 0x02 0x80 0x01>;
-			qcom,hw-fence-ipc-ver = <0x20003>;
-			qcom,qtime-reg = <0xc221000 0x1000>;
-			qcom,ipcc-reg = <0x400000 0x200000>;
-			qcom,hw-fence-queue-entries = <0x320>;
-			qcom,hw-fence-table-entries = <0x2000>;
-			status = "ok";
-			compatible = "qcom,msm-hw-fence";
-
-			hw_fence@0 {
-				peer-name = <0x03>;
-				gunyah-label = <0x06>;
-				qcom,master;
-				compatible = "qcom,msm-hw-fence-db";
-			};
-
-			hw_fence@1 {
-				shared-buffer = <0xc3>;
-				peer-name = <0x03>;
-				gunyah-label = <0x05>;
-				qcom,master;
-				compatible = "qcom,msm-hw-fence-mem";
-			};
-		};
-
-		qcom,msm-stub-codec {
-			phandle = <0x519>;
-			compatible = "qcom,msm-stub-codec";
-		};
-
-		qcom,audio-pkt-core-platform {
-			phandle = <0x51a>;
-			compatible = "qcom,audio-pkt-core-platform";
-		};
-
-		qcom,msm-adsp-loader {
-			phandle = <0x51b>;
-			qcom,adsp-state = <0x00>;
-			qcom,rproc-handle = <0xaa>;
-			compatible = "qcom,adsp-loader";
-			status = "ok";
-		};
-
-		qcom,msm-adsp-notify {
-			phandle = <0x51c>;
-			qcom,rproc-handle = <0xaa>;
-			compatible = "qcom,adsp-notify";
-			status = "ok";
-		};
-
-		spf_core_platform {
-			phandle = <0x51d>;
-			compatible = "qcom,spf-core-platform";
-
-			qcom,msm-audio-ion {
-				phandle = <0x51e>;
-				dma-coherent;
-				qcom,smmu-sid-mask = <0x00 0x0f>;
-				qcom,iommu-dma-addr-pool = <0x10000000 0x10000000>;
-				iommus = <0x4f 0x1001 0x80 0x4f 0x1061 0x00>;
-				qcom,smmu-enabled;
-				qcom,smmu-version = <0x02>;
-				compatible = "qcom,msm-audio-ion";
-			};
-
-			qcom,msm-audio-ion-cma {
-				phandle = <0x51f>;
-				compatible = "qcom,msm-audio-ion-cma";
-			};
-
-			lpi_pinctrl@6E80000 {
-				phandle = <0x520>;
-				clocks = <0x517 0x00 0x518 0x00>;
-				clock-names = "lpass_core_hw_vote\0lpass_audio_hw_vote";
-				qcom,lpi-slew-base-tbl = <0x6e80000 0x6e81000 0x6e82000 0x6e83000 0x6e84000 0x6e85000 0x6e86000 0x6e87000 0x6e88000 0x6e89000 0x6e8a000 0x6e8b000 0x6e8c000 0x6e8d000 0x6e8e000 0x6e8f000 0x6e90000 0x6e91000 0x6e92000 0x6e93000 0x6e94000 0x6e95000 0x6e96000>;
-				qcom,lpi-slew-offset-tbl = <0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b>;
-				qcom,lpi-offset-tbl = <0x00 0x1000 0x2000 0x3000 0x4000 0x5000 0x6000 0x7000 0x8000 0x9000 0xa000 0xb000 0xc000 0xd000 0xe000 0xf000 0x10000 0x11000 0x12000 0x13000 0x14000 0x15000 0x16000>;
-				#gpio-cells = <0x02>;
-				gpio-controller;
-				qcom,slew-reg = <0x6e80000 0x00>;
-				qcom,gpios-count = <0x17>;
-				reg = <0x6e80000 0x00>;
-				compatible = "qcom,lpi-pinctrl";
-			};
-
-			lpass-cdc {
-				phandle = <0x521>;
-				clocks = <0x517 0x00 0x518 0x00>;
-				clock-names = "lpass_core_hw_vote\0lpass_audio_hw_vote";
-				compatible = "qcom,lpass-cdc";
-
-				lpass-cdc-clk-rsc-mngr {
-					compatible = "qcom,lpass-cdc-clk-rsc-mngr";
-				};
-
-				va-macro@6D44000 {
-					phandle = <0x522>;
-
-					va_swr_master {
-						phandle = <0x523>;
-					};
-				};
-
-				tx-macro@6AE0000 {
-					phandle = <0x524>;
-				};
-
-				rx-macro@6AC0000 {
-					phandle = <0x525>;
-
-					rx_swr_master {
-						phandle = <0x526>;
-					};
-				};
-
-				wsa-macro@6B00000 {
-					phandle = <0x527>;
-
-					wsa_swr_master {
-						phandle = <0x528>;
-					};
-				};
-
-				wsa2-macro@6AA0000 {
-					phandle = <0x529>;
-
-					wsa2_swr_master {
-						phandle = <0x52a>;
-					};
-				};
-			};
-
-			sound {
-				phandle = <0x52b>;
-				wcd939x-i2c-handle = <0x42a>;
-				clocks = <0x518 0x00>;
-				clock-names = "lpass_audio_hw_vote";
-				qcom,afe-rxtx-lb = <0x00>;
-				qcom,ext-disp-audio-rx = <0x00>;
-				qcom,wcn-bt = <0x00>;
-				qcom,auxpcm-audio-intf = <0x01>;
-				qcom,tdm-audio-intf = <0x00>;
-				qcom,mi2s-audio-intf = <0x01>;
-				compatible = "qcom,pineapple-asoc-snd";
-			};
-		};
-
-		vote_lpass_core_hw {
-			phandle = <0x517>;
-			#clock-cells = <0x01>;
-			qcom,codec-ext-clk-src = <0x09>;
-			compatible = "qcom,audio-ref-clk";
-		};
-
-		vote_lpass_audio_hw {
-			phandle = <0x518>;
-			#clock-cells = <0x01>;
-			qcom,codec-ext-clk-src = <0x0b>;
-			compatible = "qcom,audio-ref-clk";
-		};
-
-		qcom,vidc@aa00000 {
-			phandle = <0x52e>;
-			reset-names = "video_axi_reset\0video_xo_reset\0video_mvs0c_reset\0video_mvs0_reset";
-			resets = <0x2c 0x21 0x4c 0x07 0x4c 0x02 0x4c 0x08>;
-			memory-region = <0x2fc>;
-			interconnect-names = "venus-cnoc\0venus-ddr\0venus-llcc";
-			interconnects = <0x50 0x03 0x51 0x22b 0x3e 0x04 0x3e 0x200 0xe3 0x1f 0x50 0x231>;
-			clock-names = "gcc_video_axi0_clk\0video_cc_mvs0c_clk\0video_cc_mvs0_clk\0video_cc_mvs0_clk_src";
-			clocks = <0x2c 0xbc 0x4c 0x06 0x4c 0x02 0x4c 0x03>;
-			vcodec-supply = <0x411>;
-			iris-ctl-supply = <0xf1>;
-			interrupts = <0x00 0xae 0x04>;
-			reg = <0xaa00000 0xf0000>;
-			#size-cells = <0x01>;
-			#address-cells = <0x01>;
-			status = "okay";
-			compatible = "qcom,sm8650-vidc-v2";
-
-			non_secure_pixel_cb {
-				dma-coherent;
-				qcom,iova-max-align-shift = <0x08>;
-				qcom,iova-best-fit;
-				qcom,iommu-faults = "non-fatal";
-				qcom,iommu-dma-addr-pool = <0x100000 0xdff00000>;
-				iommus = <0x4f 0x1947 0x00>;
-				compatible = "qcom,vidc,cb-ns-pxl";
-			};
-
-			non_secure_cb {
-				dma-coherent;
-				qcom,iova-max-align-shift = <0x08>;
-				qcom,iova-best-fit;
-				qcom,iommu-faults = "non-fatal";
-				qcom,iommu-dma-addr-pool = <0x25800000 0xba800000>;
-				iommus = <0x4f 0x1940 0x00>;
-				compatible = "qcom,vidc,cb-ns";
-			};
-
-			secure_non_pixel_cb {
-				qcom,secure-context-bank;
-				qcom,iova-max-align-shift = <0x08>;
-				qcom,iova-best-fit;
-				qcom,iommu-vmid = <0x0b>;
-				qcom,iommu-faults = "non-fatal";
-				qcom,iommu-dma-addr-pool = <0x1000000 0x24800000>;
-				iommus = <0x4f 0x1944 0x00>;
-				compatible = "qcom,vidc,cb-sec-non-pxl";
-			};
-
-			secure_bitstream_cb {
-				qcom,secure-context-bank;
-				qcom,iova-max-align-shift = <0x08>;
-				qcom,iova-best-fit;
-				qcom,iommu-vmid = <0x09>;
-				qcom,iommu-faults = "non-fatal";
-				qcom,iommu-dma-addr-pool = <0x500000 0xdfb00000>;
-				iommus = <0x4f 0x1941 0x04>;
-				compatible = "qcom,vidc,cb-sec-bitstream";
-			};
-
-			secure_pixel_cb {
-				qcom,secure-context-bank;
-				qcom,iova-max-align-shift = <0x08>;
-				qcom,iova-best-fit;
-				qcom,iommu-vmid = <0x0a>;
-				qcom,iommu-faults = "non-fatal";
-				qcom,iommu-dma-addr-pool = <0x500000 0xdfb00000>;
-				iommus = <0x4f 0x1943 0x00>;
-				compatible = "qcom,vidc,cb-sec-pxl";
-			};
-		};
-
 		qcom,mmrm {
-			phandle = <0x52f>;
+			phandle = <0x516>;
 			mmrm-client-info = <0x01 0x45 0x18612f6 0x4d1ec 0x01 0x01 0x49 0x18612f6 0x4d1ec 0x01 0x01 0x4d 0x18612f6 0x4d1ec 0x01 0x01 0x33 0x205ec7 0xdb65 0x03 0x01 0x8e 0x16e2329 0x55fc7 0x01 0x01 0x92 0x16e2329 0x55fc7 0x01 0x01 0x96 0x16e2329 0x55fc7 0x01 0x01 0x58 0x48eeb49 0xd570b 0x01 0x01 0x02 0x2617c8d 0x10709 0x01 0x01 0x52 0x144a28 0x7206 0x02 0x01 0x5f 0xbe037 0x47af 0x04 0x01 0x07 0x7a5b94 0x26a3e 0x01 0x01 0x55 0x3a42b 0x3b99 0x02 0x01 0x43 0x505bc 0x1da6 0x01 0x01 0x1e 0x4ccd 0x81df 0x0a 0x01 0x23 0x199a 0x05 0x01 0x01 0x25 0x199a 0x05 0x01 0x01 0x27 0x199a 0x05 0x01 0x01 0x29 0x199a 0x05 0x01 0x01 0x2b 0x199a 0x05 0x01 0x01 0x2d 0x199a 0x05 0x01 0x01 0x2f 0x199a 0x05 0x01 0x01 0x31 0x199a 0x05 0x01 0x01 0x0b 0x00 0x18d 0x01 0x01 0x0d 0x00 0x18d 0x01 0x01 0x0f 0x00 0x18d 0x01 0x01 0x9b 0xe667 0x2d92 0x01 0x01 0x3f 0x8000 0x195c 0x01 0x01 0x21 0x148d6 0x787 0x01 0x02 0x0a 0x85a51ec 0x13947b 0x01 0x03 0x3e 0xd9cccd 0x34290 0x01 0x03 0x10 0xacccd 0xdf4 0x01 0x04 0x03 0x271bd71 0x1d63d8 0x01>;
 			scaling-fact-leak = <0xcb0e6 0xd978e 0xe51aa 0xfa7af 0x13126f>;
 			scaling-fact-dyn = <0xc6a8 0xd99a 0xe8f6 0x1051f 0x14b44>;
@@ -19948,7 +19713,7 @@
 		};
 
 		qcom,mmrm-test {
-			phandle = <0x530>;
+			phandle = <0x517>;
 			clock_data = <0x01 0x45 0x1bc69880 0x2367b880 0x283baec0 0x2eca2640 0x2eca2640 0x01 0x03 0x02 0x01 0x49 0x1bc69880 0x2367b880 0x283baec0 0x2eca2640 0x2eca2640 0x01 0x03 0x02 0x01 0x4d 0x1bc69880 0x2367b880 0x283baec0 0x2eca2640 0x2eca2640 0x01 0x03 0x02 0x01 0x33 0x17d78400 0x1c9c3800 0x1c9c3800 0x1c9c3800 0x1c9c3800 0x03 0x03 0x02 0x01 0x8e 0x1bc69880 0x2367b880 0x283baec0 0x2eca2640 0x2eca2640 0x01 0x03 0x02 0x01 0x92 0x1bc69880 0x2367b880 0x283baec0 0x2eca2640 0x2eca2640 0x01 0x03 0x02 0x01 0x96 0x1bc69880 0x2367b880 0x283baec0 0x2eca2640 0x2eca2640 0x01 0x03 0x02 0x01 0x58 0x1c4fecc0 0x2245cdc0 0x283baec0 0x312c8040 0x312c8040 0x01 0x00 0x00 0x01 0x02 0xbebc200 0x17d78400 0x1c9c3800 0x2eca2640 0x2eca2640 0x01 0x00 0x00 0x01 0x52 0x17d78400 0x1c9c3800 0x1c9c3800 0x1c9c3800 0x1c9c3800 0x02 0x00 0x00 0x01 0x5f 0xbebc200 0x17d78400 0x1c9c3800 0x23c34600 0x23c34600 0x04 0x00 0x00 0x01 0x07 0x11e1a300 0x17d78400 0x17d78400 0x17d78400 0x17d78400 0x01 0x03 0x02 0x01 0x55 0x17d78400 0x1c9c3800 0x1c9c3800 0x1c9c3800 0x1c9c3800 0x02 0x00 0x00 0x01 0x43 0x17d78400 0x1c9c3800 0x23c34600 0x23c34600 0x23c34600 0x01 0x00 0x00 0x01 0x1e 0x17d78400 0x1c9c3800 0x1c9c3800 0x1c9c3800 0x1c9c3800 0x0a 0x03 0x02 0x01 0x23 0x17d78400 0x17d78400 0x17d78400 0x17d78400 0x17d78400 0x01 0x00 0x00 0x01 0x25 0x17d78400 0x17d78400 0x17d78400 0x17d78400 0x17d78400 0x01 0x00 0x00 0x01 0x27 0x17d78400 0x17d78400 0x17d78400 0x17d78400 0x17d78400 0x01 0x00 0x00 0x01 0x29 0x17d78400 0x17d78400 0x17d78400 0x17d78400 0x17d78400 0x01 0x00 0x00 0x01 0x2b 0x17d78400 0x17d78400 0x17d78400 0x17d78400 0x17d78400 0x01 0x00 0x00 0x01 0x2d 0x17d78400 0x17d78400 0x17d78400 0x17d78400 0x17d78400 0x01 0x00 0x00 0x01 0x2f 0x17d78400 0x17d78400 0x17d78400 0x17d78400 0x17d78400 0x01 0x00 0x00 0x01 0x31 0x17d78400 0x17d78400 0x17d78400 0x17d78400 0x17d78400 0x01 0x00 0x00 0x01 0x0b 0x23c3460 0x23c3460 0x23c3460 0x23c3460 0x23c3460 0x01 0x00 0x00 0x01 0x0d 0x23c3460 0x23c3460 0x23c3460 0x23c3460 0x23c3460 0x01 0x00 0x00 0x01 0x0f 0x23c3460 0x23c3460 0x23c3460 0x23c3460 0x23c3460 0x01 0x00 0x00 0x01 0x9b 0x4c4b400 0x4c4b400 0x4c4b400 0x4c4b400 0x4c4b400 0x01 0x00 0x00 0x01 0x3f 0x11e1a300 0x11e1a300 0x11e1a300 0x17d78400 0x17d78400 0x01 0x00 0x00 0x01 0x21 0xbebc200 0x17d78400 0x1c9c3800 0x23c34600 0x23c34600 0x01 0x00 0x00 0x02 0x0a 0x42294180 0x50775d80 0x59682f00 0x62590080 0x62590080 0x01 0x00 0x00 0x03 0x3e 0xbebc200 0x135f1b40 0x17f60880 0x1ea30480 0x1ea30480 0x01 0x00 0x00 0x03 0x10 0x1017df80 0x1017df80 0x202fbf00 0x30479e80 0x30479e80 0x01 0x00 0x00 0x04 0x03 0x35a4e900 0x43f30500 0x4dc8b840 0x55d4a800 0x5f5e1000 0x01 0x00 0x00>;
 			clocks = <0x38 0x45 0x38 0x49 0x38 0x4d 0x38 0x33 0x38 0x8e 0x38 0x92 0x38 0x96 0x38 0x58 0x38 0x02 0x38 0x52 0x38 0x5f 0x38 0x07 0x38 0x55 0x38 0x43 0x38 0x1e 0x38 0x23 0x38 0x25 0x38 0x27 0x38 0x29 0x38 0x2b 0x38 0x2d 0x38 0x2f 0x38 0x31 0x38 0x0b 0x38 0x0d 0x38 0x0f 0x38 0x9b 0x38 0x3f 0x38 0x21 0x4c 0x0a 0x39 0x3e 0x39 0x10 0x4c 0x03>;
 			clock-names = "cam_cc_ife_0_clk_src\0cam_cc_ife_1_clk_src\0cam_cc_ife_2_clk_src\0cam_cc_csid_clk_src\0cam_cc_sfe_0_clk_src\0cam_cc_sfe_1_clk_src\0cam_cc_sfe_2_clk_src\0cam_cc_ipe_nps_clk_src\0cam_cc_bps_clk_src\0cam_cc_ife_lite_clk_src\0cam_cc_jpeg_clk_src\0cam_cc_camnoc_axi_rt_clk_src\0cam_cc_ife_lite_csid_clk_src\0cam_cc_icp_clk_src\0cam_cc_cphy_rx_clk_src\0cam_cc_csi0phytimer_clk_src\0cam_cc_csi1phytimer_clk_src\0cam_cc_csi2phytimer_clk_src\0cam_cc_csi3phytimer_clk_src\0cam_cc_csi4phytimer_clk_src\0cam_cc_csi5phytimer_clk_src\0cam_cc_csi6phytimer_clk_src\0cam_cc_csi7phytimer_clk_src\0cam_cc_cci_0_clk_src\0cam_cc_cci_1_clk_src\0cam_cc_cci_2_clk_src\0cam_cc_slow_ahb_clk_src\0cam_cc_fast_ahb_clk_src\0cam_cc_cre_clk_src\0video_cc_mvs1_clk_src\0disp_cc_mdss_mdp_clk_src\0disp_cc_mdss_dptx0_link_clk_src\0video_cc_mvs0_clk_src";
@@ -19956,141 +19721,8 @@
 			compatible = "qcom,msm-mmrm-test\0qcom,pineapple-mmrm-test";
 		};
 
-		qcom,msm_gsi {
-			compatible = "qcom,msm_gsi";
-		};
-
-		qcom,rmnet-ipa {
-			qcom,ipa-napi-enable;
-			qcom,ipa-advertise-sg-support;
-			qcom,ipa-platform-type-msm;
-			qcom,rmnet-ipa-ssr;
-			compatible = "qcom,rmnet-ipa3";
-		};
-
-		qcom,ipa_fws {
-			status = "disabled";
-			qcom,pil-force-shutdown;
-			qcom,firmware-name = "ipa_fws";
-			qcom,pas-id = <0x0f>;
-			compatible = "qcom,pil-tz-generic";
-		};
-
-		qcom,ipa@3e00000 {
-			phandle = <0x531>;
-			qcom,ipa-gen-rx-ll-pool-sz-factor = <0x01>;
-			qcom,bus-vector-names = "MIN\0SVS2\0SVS\0NOMINAL\0TURBO";
-			qcom,turbo = <0x36ee80 0x00 0x36ee80 0x53ec60 0x00 0x61a80>;
-			qcom,nominal = <0x249f00 0x00 0x249f00 0x53ec60 0x00 0x61a80>;
-			qcom,svs = <0x124f80 0x00 0x124f80 0x2ab980 0x00 0x249f0>;
-			qcom,svs2 = <0x00 0x00 0x00 0x13d620 0x00 0x12c00>;
-			qcom,no-vote = <0x00 0x00 0x00 0x00 0x00 0x00>;
-			interconnect-names = "ipa_to_llcc\0llcc_to_ebi1\0appss_to_ipa";
-			interconnects = <0x3d 0x2a 0x50 0x231 0x3e 0x04 0x3e 0x200 0x50 0x03 0x308 0x214>;
-			qcom,ipa-wdi-opt-dpath;
-			qcom,interconnect,num-paths = <0x03>;
-			qcom,interconnect,num-cases = <0x05>;
-			qcom,scaling-exceptions;
-			qcom,throughput-threshold = <0x7d0 0xfa0 0x1f40>;
-			clocks = <0x2d 0x0c>;
-			clock-names = "core_clk";
-			qcom,max_num_smmu_cb = <0x04>;
-			qcom,ulso-ip-id-max-windows-val = <0x7fff>;
-			qcom,ulso-ip-id-min-windows-val = <0x00>;
-			qcom,ulso-ip-id-max-linux-val = <0xffff>;
-			qcom,ulso-ip-id-min-linux-val = <0x00>;
-			qcom,ulso-supported;
-			qcom,ipa-gpi-event-rp-ddr;
-			qcom,tx-wrapper-cache-max-size = <0x190>;
-			qcom,ipa-holb-monitor-max-cnt-11ad = <0x0a>;
-			qcom,ipa-holb-monitor-max-cnt-usb = <0x0a>;
-			qcom,ipa-holb-monitor-max-cnt-wlan = <0x0a>;
-			qcom,ipa-holb-monitor-poll-period = <0x05>;
-			qcom,ipa-uc-holb-monitor;
-			qcom,rmnet-ll-enable;
-			qcom,rmnet-ctl-enable;
-			qcom,wan-use-skb-page;
-			qcom,non-tn-collection-on-crash;
-			qcom,testbus-collection-on-crash;
-			qcom,register-collection-on-crash;
-			qcom,tx-poll;
-			qcom,tx-napi;
-			qcom,lan-rx-napi;
-			qcom,ipa-endp-delay-wa-v2;
-			qcom,use-64-bit-dma-mask;
-			qcom,smmu-fast-map;
-			qcom,arm-smmu;
-			qcom,ipa-wdi3-over-gsi;
-			qcom,modem-cfg-emb-pipe-flt;
-			qcom,mhi-event-ring-id-limits = <0x09 0x0b>;
-			qcom,use-ipa-tethering-bridge;
-			qcom,entire-ipa-block-size = <0x200000>;
-			qcom,ee = <0x00>;
-			qcom,platform-type = <0x01>;
-			qcom,ipa-hw-mode = <0x00>;
-			qcom,ipa-hw-ver = <0x18>;
-			interrupt-names = "ipa-irq\0gsi-irq";
-			interrupts = <0x00 0x28e 0x04 0x00 0x1b0 0x04>;
-			qcom,ipa-cfg-offset = <0x140000>;
-			memory-regions = <0x2f9>;
-			firmware-names = "ipa_fws";
-			pas-ids = <0x0f>;
-			reg-names = "ipa-base\0gsi-base";
-			reg = <0x3e00000 0x84000 0x3e04000 0xfc000>;
-			compatible = "qcom,ipa";
-
-			qcom,smp2p_map_ipa_1_out {
-				qcom,smem-state-names = "ipa-smp2p-out";
-				qcom,smem-states = <0x3cb 0x00>;
-				compatible = "qcom,smp2p-map-ipa-1-out";
-			};
-
-			qcom,smp2p_map_ipa_1_in {
-				interrupt-names = "ipa-smp2p-in";
-				interrupts-extended = <0x3cc 0x00 0x00>;
-				compatible = "qcom,smp2p-map-ipa-1-in";
-			};
-
-			ipa_smmu_ap {
-				phandle = <0x532>;
-				qcom,ipa-q6-smem-size = <0xb000>;
-				dma-coherent;
-				qcom,iommu-dma = "atomic";
-				qcom,additional-mapping = <0x14683000 0x14683000 0x2000>;
-				qcom,iommu-dma-addr-pool = <0x20000000 0x20000000>;
-				iommus = <0x4f 0x4a0 0x00>;
-				compatible = "qcom,ipa-smmu-ap-cb";
-			};
-
-			ipa_smmu_wlan {
-				phandle = <0x533>;
-				dma-coherent;
-				qcom,iommu-dma = "atomic";
-				iommus = <0x4f 0x4a1 0x00>;
-				compatible = "qcom,ipa-smmu-wlan-cb";
-			};
-
-			ipa_smmu_uc {
-				phandle = <0x534>;
-				dma-coherent;
-				qcom,iommu-dma = "atomic";
-				qcom,iommu-dma-addr-pool = <0x20000000 0x20000000>;
-				iommus = <0x4f 0x4a2 0x00>;
-				compatible = "qcom,ipa-smmu-uc-cb";
-			};
-
-			ipa_smmu_11ad {
-				phandle = <0x535>;
-				qcom,iommu-group;
-				qcom,shared-cb;
-				dma-coherent;
-				iommus = <0x4f 0x4a4 0x00>;
-				compatible = "qcom,ipa-smmu-11ad-cb";
-			};
-		};
-
 		qcom,msm_fastrpc {
-			phandle = <0x536>;
+			phandle = <0x518>;
 			qcom,fastrpc-gids = <0xb5c>;
 			qcom,rpc-latency-us = <0xeb>;
 			qcom,fastrpc-adsp-sensors-pdr;
@@ -20302,8 +19934,434 @@
 			};
 		};
 
+		qcom,msm_gsi {
+			compatible = "qcom,msm_gsi";
+		};
+
+		qcom,rmnet-ipa {
+			qcom,ipa-napi-enable;
+			qcom,ipa-advertise-sg-support;
+			qcom,ipa-platform-type-msm;
+			qcom,rmnet-ipa-ssr;
+			compatible = "qcom,rmnet-ipa3";
+		};
+
+		qcom,ipa_fws {
+			status = "disabled";
+			qcom,pil-force-shutdown;
+			qcom,firmware-name = "ipa_fws";
+			qcom,pas-id = <0x0f>;
+			compatible = "qcom,pil-tz-generic";
+		};
+
+		qcom,ipa@3e00000 {
+			phandle = <0x519>;
+			qcom,ipa-gen-rx-ll-pool-sz-factor = <0x01>;
+			qcom,bus-vector-names = "MIN\0SVS2\0SVS\0NOMINAL\0TURBO";
+			qcom,turbo = <0x36ee80 0x00 0x36ee80 0x53ec60 0x00 0x61a80>;
+			qcom,nominal = <0x249f00 0x00 0x249f00 0x53ec60 0x00 0x61a80>;
+			qcom,svs = <0x124f80 0x00 0x124f80 0x2ab980 0x00 0x249f0>;
+			qcom,svs2 = <0x00 0x00 0x00 0x13d620 0x00 0x12c00>;
+			qcom,no-vote = <0x00 0x00 0x00 0x00 0x00 0x00>;
+			interconnect-names = "ipa_to_llcc\0llcc_to_ebi1\0appss_to_ipa";
+			interconnects = <0x3d 0x2a 0x50 0x231 0x3e 0x04 0x3e 0x200 0x50 0x03 0x308 0x214>;
+			qcom,ipa-wdi-opt-dpath;
+			qcom,interconnect,num-paths = <0x03>;
+			qcom,interconnect,num-cases = <0x05>;
+			qcom,scaling-exceptions;
+			qcom,throughput-threshold = <0x7d0 0xfa0 0x1f40>;
+			clocks = <0x2d 0x0c>;
+			clock-names = "core_clk";
+			qcom,max_num_smmu_cb = <0x04>;
+			qcom,ulso-ip-id-max-windows-val = <0x7fff>;
+			qcom,ulso-ip-id-min-windows-val = <0x00>;
+			qcom,ulso-ip-id-max-linux-val = <0xffff>;
+			qcom,ulso-ip-id-min-linux-val = <0x00>;
+			qcom,ulso-supported;
+			qcom,ipa-gpi-event-rp-ddr;
+			qcom,tx-wrapper-cache-max-size = <0x190>;
+			qcom,ipa-holb-monitor-max-cnt-11ad = <0x0a>;
+			qcom,ipa-holb-monitor-max-cnt-usb = <0x0a>;
+			qcom,ipa-holb-monitor-max-cnt-wlan = <0x0a>;
+			qcom,ipa-holb-monitor-poll-period = <0x05>;
+			qcom,ipa-uc-holb-monitor;
+			qcom,rmnet-ll-enable;
+			qcom,rmnet-ctl-enable;
+			qcom,wan-use-skb-page;
+			qcom,non-tn-collection-on-crash;
+			qcom,testbus-collection-on-crash;
+			qcom,register-collection-on-crash;
+			qcom,tx-poll;
+			qcom,tx-napi;
+			qcom,lan-rx-napi;
+			qcom,ipa-endp-delay-wa-v2;
+			qcom,use-64-bit-dma-mask;
+			qcom,smmu-fast-map;
+			qcom,arm-smmu;
+			qcom,ipa-wdi3-over-gsi;
+			qcom,modem-cfg-emb-pipe-flt;
+			qcom,mhi-event-ring-id-limits = <0x09 0x0b>;
+			qcom,use-ipa-tethering-bridge;
+			qcom,entire-ipa-block-size = <0x200000>;
+			qcom,ee = <0x00>;
+			qcom,platform-type = <0x01>;
+			qcom,ipa-hw-mode = <0x00>;
+			qcom,ipa-hw-ver = <0x18>;
+			interrupt-names = "ipa-irq\0gsi-irq";
+			interrupts = <0x00 0x28e 0x04 0x00 0x1b0 0x04>;
+			qcom,ipa-cfg-offset = <0x140000>;
+			memory-regions = <0x2f9>;
+			firmware-names = "ipa_fws";
+			pas-ids = <0x0f>;
+			reg-names = "ipa-base\0gsi-base";
+			reg = <0x3e00000 0x84000 0x3e04000 0xfc000>;
+			compatible = "qcom,ipa";
+
+			qcom,smp2p_map_ipa_1_out {
+				qcom,smem-state-names = "ipa-smp2p-out";
+				qcom,smem-states = <0x3cb 0x00>;
+				compatible = "qcom,smp2p-map-ipa-1-out";
+			};
+
+			qcom,smp2p_map_ipa_1_in {
+				interrupt-names = "ipa-smp2p-in";
+				interrupts-extended = <0x3cc 0x00 0x00>;
+				compatible = "qcom,smp2p-map-ipa-1-in";
+			};
+
+			ipa_smmu_ap {
+				phandle = <0x51a>;
+				qcom,ipa-q6-smem-size = <0xb000>;
+				dma-coherent;
+				qcom,iommu-dma = "atomic";
+				qcom,additional-mapping = <0x14683000 0x14683000 0x2000>;
+				qcom,iommu-dma-addr-pool = <0x20000000 0x20000000>;
+				iommus = <0x4f 0x4a0 0x00>;
+				compatible = "qcom,ipa-smmu-ap-cb";
+			};
+
+			ipa_smmu_wlan {
+				phandle = <0x51b>;
+				dma-coherent;
+				qcom,iommu-dma = "atomic";
+				iommus = <0x4f 0x4a1 0x00>;
+				compatible = "qcom,ipa-smmu-wlan-cb";
+			};
+
+			ipa_smmu_uc {
+				phandle = <0x51c>;
+				dma-coherent;
+				qcom,iommu-dma = "atomic";
+				qcom,iommu-dma-addr-pool = <0x20000000 0x20000000>;
+				iommus = <0x4f 0x4a2 0x00>;
+				compatible = "qcom,ipa-smmu-uc-cb";
+			};
+
+			ipa_smmu_11ad {
+				phandle = <0x51d>;
+				qcom,iommu-group;
+				qcom,shared-cb;
+				dma-coherent;
+				iommus = <0x4f 0x4a4 0x00>;
+				compatible = "qcom,ipa-smmu-11ad-cb";
+			};
+		};
+
+		qcom,msm-stub-codec {
+			phandle = <0x520>;
+			compatible = "qcom,msm-stub-codec";
+		};
+
+		qcom,audio-pkt-core-platform {
+			phandle = <0x521>;
+			compatible = "qcom,audio-pkt-core-platform";
+		};
+
+		qcom,msm-adsp-loader {
+			phandle = <0x522>;
+			qcom,adsp-state = <0x00>;
+			qcom,rproc-handle = <0xaa>;
+			compatible = "qcom,adsp-loader";
+			status = "ok";
+		};
+
+		qcom,msm-adsp-notify {
+			phandle = <0x523>;
+			qcom,rproc-handle = <0xaa>;
+			compatible = "qcom,adsp-notify";
+			status = "ok";
+		};
+
+		spf_core_platform {
+			phandle = <0x524>;
+			compatible = "qcom,spf-core-platform";
+
+			qcom,msm-audio-ion {
+				phandle = <0x525>;
+				dma-coherent;
+				qcom,smmu-sid-mask = <0x00 0x0f>;
+				qcom,iommu-dma-addr-pool = <0x10000000 0x10000000>;
+				iommus = <0x4f 0x1001 0x80 0x4f 0x1061 0x00>;
+				qcom,smmu-enabled;
+				qcom,smmu-version = <0x02>;
+				compatible = "qcom,msm-audio-ion";
+			};
+
+			qcom,msm-audio-ion-cma {
+				phandle = <0x526>;
+				compatible = "qcom,msm-audio-ion-cma";
+			};
+
+			lpi_pinctrl@6E80000 {
+				phandle = <0x527>;
+				clocks = <0x51e 0x00 0x51f 0x00>;
+				clock-names = "lpass_core_hw_vote\0lpass_audio_hw_vote";
+				qcom,lpi-slew-base-tbl = <0x6e80000 0x6e81000 0x6e82000 0x6e83000 0x6e84000 0x6e85000 0x6e86000 0x6e87000 0x6e88000 0x6e89000 0x6e8a000 0x6e8b000 0x6e8c000 0x6e8d000 0x6e8e000 0x6e8f000 0x6e90000 0x6e91000 0x6e92000 0x6e93000 0x6e94000 0x6e95000 0x6e96000>;
+				qcom,lpi-slew-offset-tbl = <0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b 0x0b>;
+				qcom,lpi-offset-tbl = <0x00 0x1000 0x2000 0x3000 0x4000 0x5000 0x6000 0x7000 0x8000 0x9000 0xa000 0xb000 0xc000 0xd000 0xe000 0xf000 0x10000 0x11000 0x12000 0x13000 0x14000 0x15000 0x16000>;
+				#gpio-cells = <0x02>;
+				gpio-controller;
+				qcom,slew-reg = <0x6e80000 0x00>;
+				qcom,gpios-count = <0x17>;
+				reg = <0x6e80000 0x00>;
+				compatible = "qcom,lpi-pinctrl";
+			};
+
+			lpass-cdc {
+				phandle = <0x528>;
+				clocks = <0x51e 0x00 0x51f 0x00>;
+				clock-names = "lpass_core_hw_vote\0lpass_audio_hw_vote";
+				compatible = "qcom,lpass-cdc";
+
+				lpass-cdc-clk-rsc-mngr {
+					compatible = "qcom,lpass-cdc-clk-rsc-mngr";
+				};
+
+				va-macro@6D44000 {
+					phandle = <0x529>;
+
+					va_swr_master {
+						phandle = <0x52a>;
+					};
+				};
+
+				tx-macro@6AE0000 {
+					phandle = <0x52b>;
+				};
+
+				rx-macro@6AC0000 {
+					phandle = <0x52c>;
+
+					rx_swr_master {
+						phandle = <0x52d>;
+					};
+				};
+
+				wsa-macro@6B00000 {
+					phandle = <0x52e>;
+
+					wsa_swr_master {
+						phandle = <0x52f>;
+					};
+				};
+
+				wsa2-macro@6AA0000 {
+					phandle = <0x530>;
+
+					wsa2_swr_master {
+						phandle = <0x531>;
+					};
+				};
+			};
+
+			sound {
+				phandle = <0x532>;
+				wcd939x-i2c-handle = <0x42a>;
+				clocks = <0x51f 0x00>;
+				clock-names = "lpass_audio_hw_vote";
+				qcom,afe-rxtx-lb = <0x00>;
+				qcom,ext-disp-audio-rx = <0x00>;
+				qcom,wcn-bt = <0x00>;
+				qcom,auxpcm-audio-intf = <0x01>;
+				qcom,tdm-audio-intf = <0x00>;
+				qcom,mi2s-audio-intf = <0x01>;
+				compatible = "qcom,pineapple-asoc-snd";
+			};
+		};
+
+		vote_lpass_core_hw {
+			phandle = <0x51e>;
+			#clock-cells = <0x01>;
+			qcom,codec-ext-clk-src = <0x09>;
+			compatible = "qcom,audio-ref-clk";
+		};
+
+		vote_lpass_audio_hw {
+			phandle = <0x51f>;
+			#clock-cells = <0x01>;
+			qcom,codec-ext-clk-src = <0x0b>;
+			compatible = "qcom,audio-ref-clk";
+		};
+
+		qcom,kgsl-iommu@3da0000 {
+			phandle = <0x539>;
+			vddcx-supply = <0xf0>;
+			reg = <0x3da0000 0x40000>;
+			compatible = "qcom,kgsl-smmu-v2";
+
+			gfx3d_user {
+				phandle = <0x53a>;
+				qcom,iommu-dma = "disabled";
+				iommus = <0xf6 0x00 0x00>;
+				compatible = "qcom,smmu-kgsl-cb";
+			};
+
+			gfx3d_lpac {
+				phandle = <0x53b>;
+				qcom,iommu-dma = "disabled";
+				iommus = <0xf6 0x01 0x00>;
+				compatible = "qcom,smmu-kgsl-cb";
+			};
+
+			gfx3d_secure {
+				phandle = <0x53c>;
+				qcom,iommu-dma = "disabled";
+				iommus = <0xf6 0x02 0x00>;
+				compatible = "qcom,smmu-kgsl-cb";
+			};
+		};
+
+		qcom,gmu@3d69000 {
+			phandle = <0x53d>;
+			mbox-names = "aop";
+			mboxes = <0x3ca 0x00>;
+			qcom,ipc-core = <0x400000 0x140000>;
+			qcom,iommu-dma = "disabled";
+			iommus = <0xf6 0x05 0x00>;
+			qcom,gmu-perf-ddr-bw = <0x2dc6c0>;
+			qcom,gmu-freq-table = <0xf7f4900 0x40 0x2540be40 0x80>;
+			clock-names = "gmu_clk\0cxo_clk\0axi_clk\0memnoc_clk\0ahb_clk\0hub_clk";
+			clocks = <0x4b 0x04 0x4b 0x06 0x2c 0x0e 0x2c 0x25 0x4b 0x00 0x4b 0x15>;
+			vdd-supply = <0x40c>;
+			vddcx-supply = <0xf0>;
+			regulator-names = "vddcx\0vdd";
+			interrupt-names = "hfi\0gmu";
+			interrupts = <0x00 0x130 0x04 0x00 0x131 0x04>;
+			reg-names = "gmu\0gmu_pdc\0gmu_ao_blk_dec0";
+			reg = <0x3d68000 0x37000 0xb280000 0x10000 0x3d40000 0x10000>;
+			compatible = "qcom,gen7-gmu";
+		};
+
+		qcom,gpu-coresight-cx {
+			phandle = <0x53e>;
+			coresight-atid = <0x34>;
+			coresight-name = "coresight-gfx-cx";
+			compatible = "qcom,gpu-coresight-cx";
+
+			out-ports {
+
+				port {
+
+					endpoint {
+						phandle = <0x538>;
+						remote-endpoint = <0x535>;
+					};
+				};
+			};
+		};
+
+		qcom,gpu-coresight-gx {
+			phandle = <0x53f>;
+			coresight-atid = <0x35>;
+			coresight-name = "coresight-gfx";
+			compatible = "qcom,gpu-coresight-gx";
+
+			out-ports {
+
+				port {
+
+					endpoint {
+						phandle = <0x537>;
+						remote-endpoint = <0x536>;
+					};
+				};
+			};
+		};
+
+		qcom,vidc@aa00000 {
+			phandle = <0x540>;
+			reset-names = "video_axi_reset\0video_xo_reset\0video_mvs0c_reset\0video_mvs0_reset";
+			resets = <0x2c 0x21 0x4c 0x07 0x4c 0x02 0x4c 0x08>;
+			memory-region = <0x2fc>;
+			interconnect-names = "venus-cnoc\0venus-ddr\0venus-llcc";
+			interconnects = <0x50 0x03 0x51 0x22b 0x3e 0x04 0x3e 0x200 0xe3 0x1f 0x50 0x231>;
+			clock-names = "gcc_video_axi0_clk\0video_cc_mvs0c_clk\0video_cc_mvs0_clk\0video_cc_mvs0_clk_src";
+			clocks = <0x2c 0xbc 0x4c 0x06 0x4c 0x02 0x4c 0x03>;
+			vcodec-supply = <0x411>;
+			iris-ctl-supply = <0xf1>;
+			interrupts = <0x00 0xae 0x04>;
+			reg = <0xaa00000 0xf0000>;
+			#size-cells = <0x01>;
+			#address-cells = <0x01>;
+			status = "okay";
+			compatible = "qcom,sm8650-vidc-v2";
+
+			non_secure_pixel_cb {
+				dma-coherent;
+				qcom,iova-max-align-shift = <0x08>;
+				qcom,iova-best-fit;
+				qcom,iommu-faults = "non-fatal";
+				qcom,iommu-dma-addr-pool = <0x100000 0xdff00000>;
+				iommus = <0x4f 0x1947 0x00>;
+				compatible = "qcom,vidc,cb-ns-pxl";
+			};
+
+			non_secure_cb {
+				dma-coherent;
+				qcom,iova-max-align-shift = <0x08>;
+				qcom,iova-best-fit;
+				qcom,iommu-faults = "non-fatal";
+				qcom,iommu-dma-addr-pool = <0x25800000 0xba800000>;
+				iommus = <0x4f 0x1940 0x00>;
+				compatible = "qcom,vidc,cb-ns";
+			};
+
+			secure_non_pixel_cb {
+				qcom,secure-context-bank;
+				qcom,iova-max-align-shift = <0x08>;
+				qcom,iova-best-fit;
+				qcom,iommu-vmid = <0x0b>;
+				qcom,iommu-faults = "non-fatal";
+				qcom,iommu-dma-addr-pool = <0x1000000 0x24800000>;
+				iommus = <0x4f 0x1944 0x00>;
+				compatible = "qcom,vidc,cb-sec-non-pxl";
+			};
+
+			secure_bitstream_cb {
+				qcom,secure-context-bank;
+				qcom,iova-max-align-shift = <0x08>;
+				qcom,iova-best-fit;
+				qcom,iommu-vmid = <0x09>;
+				qcom,iommu-faults = "non-fatal";
+				qcom,iommu-dma-addr-pool = <0x500000 0xdfb00000>;
+				iommus = <0x4f 0x1941 0x04>;
+				compatible = "qcom,vidc,cb-sec-bitstream";
+			};
+
+			secure_pixel_cb {
+				qcom,secure-context-bank;
+				qcom,iova-max-align-shift = <0x08>;
+				qcom,iova-best-fit;
+				qcom,iommu-vmid = <0x0a>;
+				qcom,iommu-faults = "non-fatal";
+				qcom,iommu-dma-addr-pool = <0x500000 0xdfb00000>;
+				iommus = <0x4f 0x1943 0x00>;
+				compatible = "qcom,vidc,cb-sec-pxl";
+			};
+		};
+
 		qcom,cvp@ab00000 {
-			phandle = <0x538>;
+			phandle = <0x542>;
 			cvp,firmware-name = "evass";
 			aon_mappings = <0xff80f000 0x1000 0xabe0000>;
 			hwmutex_mappings = <0xffb00000 0x2000 0x1f4a000>;
@@ -20357,13 +20415,13 @@
 			};
 
 			cvp_non_secure_cb_group {
-				phandle = <0x537>;
+				phandle = <0x541>;
 				qcom,iommu-faults = "non-fatal";
 				qcom,iommu-dma-addr-pool = <0x4b000000 0x90000000>;
 			};
 
 			cvp_non_secure_cb {
-				qcom,iommu-group = <0x537>;
+				qcom,iommu-group = <0x541>;
 				dma-coherent;
 				buffer-types = <0xfff>;
 				iommus = <0x4f 0x1920 0x00>;
@@ -20392,7 +20450,7 @@
 			};
 
 			cvp_dsp_cb {
-				qcom,iommu-group = <0x537>;
+				qcom,iommu-group = <0x541>;
 				buffer-types = <0xfff>;
 				iommus = <0x4f 0x1920 0x00>;
 				label = "cvp_dsp";
@@ -20405,88 +20463,34 @@
 			};
 		};
 
-		qcom,kgsl-iommu@3da0000 {
-			phandle = <0x53d>;
-			vddcx-supply = <0xf0>;
-			reg = <0x3da0000 0x40000>;
-			compatible = "qcom,kgsl-smmu-v2";
-
-			gfx3d_user {
-				phandle = <0x53e>;
-				qcom,iommu-dma = "disabled";
-				iommus = <0xf6 0x00 0x00>;
-				compatible = "qcom,smmu-kgsl-cb";
-			};
-
-			gfx3d_lpac {
-				phandle = <0x53f>;
-				qcom,iommu-dma = "disabled";
-				iommus = <0xf6 0x01 0x00>;
-				compatible = "qcom,smmu-kgsl-cb";
-			};
-
-			gfx3d_secure {
-				phandle = <0x540>;
-				qcom,iommu-dma = "disabled";
-				iommus = <0xf6 0x02 0x00>;
-				compatible = "qcom,smmu-kgsl-cb";
-			};
-		};
-
-		qcom,gmu@3d69000 {
-			phandle = <0x541>;
-			mbox-names = "aop";
-			mboxes = <0x3ca 0x00>;
-			qcom,ipc-core = <0x400000 0x140000>;
-			qcom,iommu-dma = "disabled";
-			iommus = <0xf6 0x05 0x00>;
-			qcom,gmu-perf-ddr-bw = <0x2dc6c0>;
-			qcom,gmu-freq-table = <0xf7f4900 0x40 0x2540be40 0x80>;
-			clock-names = "gmu_clk\0cxo_clk\0axi_clk\0memnoc_clk\0ahb_clk\0hub_clk";
-			clocks = <0x4b 0x04 0x4b 0x06 0x2c 0x0e 0x2c 0x25 0x4b 0x00 0x4b 0x15>;
-			vdd-supply = <0x40c>;
-			vddcx-supply = <0xf0>;
-			regulator-names = "vddcx\0vdd";
-			interrupt-names = "hfi\0gmu";
-			interrupts = <0x00 0x130 0x04 0x00 0x131 0x04>;
-			reg-names = "gmu\0gmu_pdc\0gmu_ao_blk_dec0";
-			reg = <0x3d68000 0x37000 0xb280000 0x10000 0x3d40000 0x10000>;
-			compatible = "qcom,gen7-gmu";
-		};
-
-		qcom,gpu-coresight-cx {
-			phandle = <0x542>;
-			coresight-atid = <0x34>;
-			coresight-name = "coresight-gfx-cx";
-			compatible = "qcom,gpu-coresight-cx";
-
-			out-ports {
-
-				port {
-
-					endpoint {
-						phandle = <0x53c>;
-						remote-endpoint = <0x539>;
-					};
-				};
-			};
-		};
-
-		qcom,gpu-coresight-gx {
+		qcom,hw-fence {
 			phandle = <0x543>;
-			coresight-atid = <0x35>;
-			coresight-name = "coresight-gfx";
-			compatible = "qcom,gpu-coresight-gx";
+			qcom,hw-fence-client-type-ife0-extra = <0x14 0x1c 0x01 0x01>;
+			qcom,hw-fence-client-type-ife0 = <0x01 0x01 0x80 0x01>;
+			qcom,hw-fence-client-type-vpu = <0x01 0x02 0x320 0x00>;
+			qcom,hw-fence-client-type-ipe = <0x01 0x02 0x320 0x00>;
+			qcom,hw-fence-client-type-dpu = <0x06 0x02 0x80 0x01>;
+			qcom,hw-fence-ipc-ver = <0x20003>;
+			qcom,qtime-reg = <0xc221000 0x1000>;
+			qcom,ipcc-reg = <0x400000 0x200000>;
+			qcom,hw-fence-queue-entries = <0x320>;
+			qcom,hw-fence-table-entries = <0x2000>;
+			status = "ok";
+			compatible = "qcom,msm-hw-fence";
 
-			out-ports {
+			hw_fence@0 {
+				peer-name = <0x03>;
+				gunyah-label = <0x06>;
+				qcom,master;
+				compatible = "qcom,msm-hw-fence-db";
+			};
 
-				port {
-
-					endpoint {
-						phandle = <0x53b>;
-						remote-endpoint = <0x53a>;
-					};
-				};
+			hw_fence@1 {
+				shared-buffer = <0xc3>;
+				peer-name = <0x03>;
+				gunyah-label = <0x05>;
+				qcom,master;
+				compatible = "qcom,msm-hw-fence-mem";
 			};
 		};
 	};
@@ -20505,6 +20509,10 @@
 	};
 
 	__symbols__ {
+		msm_hw_fence = "/soc/qcom,hw-fence";
+		non_secure_cb_group = "/soc/qcom,cvp@ab00000/cvp_non_secure_cb_group";
+		msm_cvp = "/soc/qcom,cvp@ab00000";
+		msm_vidc = "/soc/qcom,vidc@aa00000";
 		funnel_gfx_in_cx_dbgc = "/soc/funnel@10963000/in-ports/port@1/endpoint";
 		funnel_gfx_in_gx_dbgc = "/soc/funnel@10963000/in-ports/port@0/endpoint";
 		gx_dbgc_out_funnel_gfx = "/soc/qcom,gpu-coresight-gx/out-ports/port/endpoint";
@@ -20516,17 +20524,6 @@
 		gfx3d_lpac = "/soc/qcom,kgsl-iommu@3da0000/gfx3d_lpac";
 		gfx3d_user = "/soc/qcom,kgsl-iommu@3da0000/gfx3d_user";
 		kgsl_msm_iommu = "/soc/qcom,kgsl-iommu@3da0000";
-		non_secure_cb_group = "/soc/qcom,cvp@ab00000/cvp_non_secure_cb_group";
-		msm_cvp = "/soc/qcom,cvp@ab00000";
-		msm_fastrpc = "/soc/qcom,msm_fastrpc";
-		ipa_smmu_11ad = "/soc/qcom,ipa@3e00000/ipa_smmu_11ad";
-		ipa_smmu_uc = "/soc/qcom,ipa@3e00000/ipa_smmu_uc";
-		ipa_smmu_wlan = "/soc/qcom,ipa@3e00000/ipa_smmu_wlan";
-		ipa_smmu_ap = "/soc/qcom,ipa@3e00000/ipa_smmu_ap";
-		ipa_hw = "/soc/qcom,ipa@3e00000";
-		msm_mmrm_test = "/soc/qcom,mmrm-test";
-		msm_mmrm = "/soc/qcom,mmrm";
-		msm_vidc = "/soc/qcom,vidc@aa00000";
 		audio_prm = "/soc/remoteproc-adsp@03000000/glink-edge/qcom,gpr/q6prm";
 		audio_gpr = "/soc/remoteproc-adsp@03000000/glink-edge/qcom,gpr";
 		lpass_audio_hw_vote = "/soc/vote_lpass_audio_hw";
@@ -20550,7 +20547,14 @@
 		adsp_loader = "/soc/qcom,msm-adsp-loader";
 		audio_pkt_core_platform = "/soc/qcom,audio-pkt-core-platform";
 		stub_codec = "/soc/qcom,msm-stub-codec";
-		msm_hw_fence = "/soc/qcom,hw-fence";
+		ipa_smmu_11ad = "/soc/qcom,ipa@3e00000/ipa_smmu_11ad";
+		ipa_smmu_uc = "/soc/qcom,ipa@3e00000/ipa_smmu_uc";
+		ipa_smmu_wlan = "/soc/qcom,ipa@3e00000/ipa_smmu_wlan";
+		ipa_smmu_ap = "/soc/qcom,ipa@3e00000/ipa_smmu_ap";
+		ipa_hw = "/soc/qcom,ipa@3e00000";
+		msm_fastrpc = "/soc/qcom,msm_fastrpc";
+		msm_mmrm_test = "/soc/qcom,mmrm-test";
+		msm_mmrm = "/soc/qcom,mmrm";
 		ipclite_cam = "/soc/ipclite/cam";
 		ipclite_cvp = "/soc/ipclite/cvp";
 		ipclite_cdsp = "/soc/ipclite/cdsp";

@@ -2783,7 +2783,9 @@ static void dsi_ctrl_handle_error_status(struct dsi_ctrl *dsi_ctrl,
 				unsigned long error)
 {
 	struct dsi_event_cb_info cb_info;
+#if !IS_ENABLED(CONFIG_DISPLAY_SAMSUNG)	
 	struct dsi_display *display;
+#endif	
 	bool skip_irq_enable = false;
 #if IS_ENABLED(CONFIG_DISPLAY_SAMSUNG) && IS_ENABLED(CONFIG_SEC_DEBUG)
 	struct samsung_display_driver_data *vdd = ss_get_vdd(dsi_ctrl->hw.display_index);
@@ -2843,9 +2845,11 @@ static void dsi_ctrl_handle_error_status(struct dsi_ctrl *dsi_ctrl,
 						cb_info.event_idx,
 						dsi_ctrl->cell_index,
 						0, 0, 0, 0);
+#if !IS_ENABLED(CONFIG_DISPLAY_SAMSUNG)
 			display = cb_info.event_usr_ptr;
 			dsi_display_report_dead(display);
 			skip_irq_enable = true;
+#endif
 		}
 	}
 
@@ -2863,9 +2867,11 @@ static void dsi_ctrl_handle_error_status(struct dsi_ctrl *dsi_ctrl,
 						cb_info.event_idx,
 						dsi_ctrl->cell_index,
 						0, 0, 0, 0);
+#if !IS_ENABLED(CONFIG_DISPLAY_SAMSUNG)
 			display = cb_info.event_usr_ptr;
 			dsi_display_report_dead(display);
 			skip_irq_enable = true;
+#endif
 		}
 	}
 
