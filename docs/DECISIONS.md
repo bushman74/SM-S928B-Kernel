@@ -572,3 +572,63 @@ until a build from this tree is flashed. Nothing from the new tree has been on h
 — they are the only source changes we own — and only then suspect the Samsung delta. If the module set turns
 out to be ABI-incompatible with the Android 16 ROM's stock `vendor_dlkm` in practice, the fix is to flash the
 matched modules rather than to walk the source back to the old drop.
+
+---
+
+## 2026-11-11 — The Android 17 tree builds; every config difference attributed
+
+**Result:** the re-imported tree compiles and packages in CI (run `43099280819` on `main`,
+`toolchain=reference`, `lto=none`, 59m37s): `Image` (37.3 MB) plus **400** modules, all seven
+protections off in the built kernel, and every flashable artifact produced —
+`boot.img` 37,290,000 B, `boot.tar.md5` 37,294,123 B, `e3q-kernel-20261111-AK3.zip` 18,233,912 B,
+`e3q-modules-20261111.zip` 79,541,991 B. Nothing from this build has been on the device yet.
+
+**The whole-config gate, measured.** The built config differs from the committed stock baseline
+(`S928BXXU5DZDP`, kernel 6.1.145) by **57 symbols**. 48 are the protection family we neutralize
+(UH/RKP/KDP, DEFEX, PROCA, FIVE, GAF, MODULE_SIG_PROTECT and the INTEGRITY/SIGNATURE cascade
+`FIVE` selects) — the same class, and the same behaviour, as Build #9's 42. The other 9 are **all
+attributable to Samsung's own source moving**, symbol by symbol, with the evidence:
+
+| Symbol | baseline → build | Attribution (checked in this tree) |
+|---|---|---|
+| `EROFS_FS_ZIP_LZMA` | n → y | new defconfig line in this drop |
+| `POSIX_MQUEUE` | n → y | new defconfig line in this drop |
+| `SECURITY_SAFESETID` | n → y | new defconfig line in this drop |
+| `POSIX_MQUEUE_SYSCTL` | absent → y | `depends on POSIX_MQUEUE`, `default y` (init/Kconfig:418) |
+| `IPC_NS` | absent → y | `depends on (SYSVIPC \|\| POSIX_MQUEUE)`, `default y` (init/Kconfig:1243) |
+| `XZ_DEC_MICROLZMA` | n → y | follows the `CONFIG_XZ_DEC` defconfig change |
+| `CMDLINE_LOG_WRAP_IDEAL_LEN` | absent → 974 | symbol does not exist in the 6.1.145 tree at all |
+| `FUSE_WATCHDOG` | y → n | Samsung flipped its Kconfig default `y` → `n` (fs/fuse/Kconfig:71) |
+| `QCOM_LMH` | absent → n | Samsung relaxed `depends on ARCH_QCOM && QCOM_SCM` to `ARCH_QCOM \|\| COMPILE_TEST`, so the symbol became visible and unset (thermal/qcom/Kconfig:37) |
+
+None of the nine is reachable from a protection symbol — no protection `select`s any of them —
+so our five defconfig commits are not their cause. That is the property the gate exists to
+establish, and it holds.
+
+**Why the gate now reports instead of failing.** Run `43090840854` (the first from this tree)
+compiled fine and then died at this step, because the gate compared against a 6.1.145 baseline
+with a hard fail. Failing a build for Samsung's own changes is a false positive; silencing the
+gate would be a false negative. `scripts/check-config-parity.sh` therefore compares the tree's
+kernel version with `BASELINE_KVER` and only fails on non-allowlisted differences when the two
+agree (STRICT). While they differ it prints every difference and passes (REVIEW). A protection
+left ON still fails in both modes — and `build.sh` checks that independently, which is why the
+"all seven off" line above is not a coincidence.
+
+**What is still open, and what closes it.** The stock baseline itself. REVIEW is honest but weak:
+it cannot prove parity, only report it. Capturing `/proc/config.gz` from a device running firmware
+that matches this source (an Android 17 stock build), committing it as
+`docs/baseline/config-<BUILD>.stock`, and setting `BASELINE_KVER=6.1.162` in the same commit
+restores STRICT without touching any other code. Until then, every build prints the nine names
+above, and a change to that list is the signal to look at.
+
+**Also closed in this pass:** `scripts/import-vanilla.sh` handles two-part drops (base + Samsung
+overlay, two commits) and no longer leaves a stray `_import` branch that made the second import in
+a repository fail; `scripts/verify-hw.sh` now actually finds the baseline (it looked next to
+itself, where the file has never been, so the on-device whole-config check had never run);
+`build_kernel_GKI.sh` has its executable bit back; and the built config is uploaded with each run
+so a REVIEW verdict can be inspected without a rebuild.
+
+**Would change our mind:** a STRICT-mode failure after the new baseline lands, or any symbol in a
+built config that a protection symbol can be shown to reach, means one of the five neutralizations
+has a wider blast radius than measured — bisect the protection commits, do not widen the
+allowlist.
