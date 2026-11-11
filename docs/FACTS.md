@@ -4,19 +4,21 @@ Every value here must be **read out of the source tree or off the device**, neve
 from general knowledge. If a value is unknown, leave `TBD` — never fill a field with something
 plausible. Fields marked *(blocking)* must be resolved before Phase 1 starts.
 
-Last updated: `2026-08-12` · By: `Phase 0 discovery (read from the OSRC source tree)`
+Last updated: `2026-11-11` · By: `re-import of the Android 17 drop (S928BXXS6EZJ1)` — §0.1, §0.2 and
+§0.4/§0.5 were re-read from the new tree; §0.3, §0.6 and §0.7 remain device measurements taken against
+the Android 16 (DZDP) build
 
 Evidence convention: paths below are relative to the extracted kernel root
 `<extracted>/kernel/` (the archive's `Kernel.tar.gz`), whose top level is
 `build_kernel_GKI.sh`, `kernel_platform/`, `vendor/`. `file:line` citations are from that tree.
 
 > **Doc-drift flag (read this first).** `CLAUDE.md` and `docs/PLAN.md` describe the device as
-> "Android 14 KMI". This archive is an **Android 16 / One UI 8** firmware (archive name
-> `..._16_...`; `README_Platform.txt` says "version info - Android 16.0"). The **GKI kernel is
-> still 6.1 with KMI `android14-6.1`** (see §0.2, §0.6) — that string is a KMI generation, not
-> the platform Android version. Nothing about the
-> plan breaks; the "Android 14" wording in the docs is just imprecise. Suggest a one-line
-> `DECISIONS.md` note so it isn't re-litigated.
+> "Android 14 KMI". This drop is an **Android 17** firmware (archive name `..._17_...`;
+> `README_Platform.txt` says "version info - Android 17.0"). The **GKI kernel is still 6.1 — now
+> 6.1.162 — with KMI `android14-6.1`** (see §0.2, §0.6): that string is a KMI generation, not the
+> platform Android version, and Samsung did not move it for the Android 17 drop. Nothing about the
+> plan breaks; the "Android 14" wording in the docs is just imprecise. Recorded in `DECISIONS.md`
+> 2026-08-12 and again for the new drop on 2026-11-11.
 
 ---
 
@@ -24,14 +26,14 @@ Evidence convention: paths below are relative to the extracted kernel root
 
 | Field | Value |
 |---|---|
-| Archive filename | `SM-S928B_16_Opensource_S928BXXU5DZDP.zip` *(blocking — resolved)* |
-| Firmware build string | `S928BXXU5DZDP` *(blocking — resolved)* |
-| Build target (from README) | `e3q_eur_openx` → MODEL=`e3q`, REGION=`eur`, CARRIER=`openx`, VARIANT=`user` |
-| Download date | `2026-08-12` (fetched from owner's Google Drive; archive mtime inside zip: 2026-06-09) |
-| SHA256 (outer zip) | `512c0a0b74646ddbb64ac8adea7c396c90458c2c12cf7f437e9d20282a33fa3c` |
-| Outer zip size | `666,994,585` bytes (636 MB) |
-| Zip contents | `Kernel.tar.gz` (640,508,672 B), `Platform.tar.gz` (40,021,204 B), `README_Kernel.txt`, `README_Platform.txt` |
-| Extracted kernel tree size | `~3.6 GB` (`Kernel.tar.gz` unpacked) |
+| Archive filename | `SM-S928B_17_Opensource.zip` (base) **plus** `SM-S928B_17_Opensource_S928BXXS6EZJ1.zip` (overlay) — Samsung ships this source in two parts *(blocking — resolved)* |
+| Firmware build string | **`S928BXXS6EZJ1`**, on a base archive of `S928BXXU6EZIF`. `README_Kernel.txt`: "Download and unzip the kernel source of S928BXXU6EZIF. Unzip and update the kernel source of S928BXXS6EZJ1." The overlay carries the build string; the base archive's filename does not. *(blocking — resolved)* |
+| Build target (from README) | `e3q_eur_openx` → MODEL=`e3q`, REGION=`eur`, CARRIER=`openx`, VARIANT=`user` (unchanged) |
+| Download date | `2026-11-11` (owner-supplied from Samsung; `Kernel.tar.gz` mtime inside the base zip: 2026-11-11 08:04) |
+| SHA256 (outer zip) | base `1a9f026e017bcd8b93a48b5098c73c28044a5c897a46fa589375f1298582c6c7`; overlay `dafeb7ca18dd293978b3d16e05d29461f21ff318a2fe25312c1ff129315b889b` |
+| Outer zip size | `670,678,439` bytes (640 MB) base; `301,262` bytes overlay |
+| Zip contents | base: `Kernel.tar.gz` (641,912,477 B), `Platform.tar.gz` (42,479,022 B), `README_Kernel.txt` (3,636 B), `README_Platform.txt` (2,148 B). overlay: five source files (two under `kernel/locking`, three devicetrees) under `Kernel/kernel_platform/` |
+| Extracted kernel tree size | `3,277,944,341` bytes (3.05 GiB) — sum of the imported files, i.e. `Kernel.tar.gz` unpacked **minus** `kernel_platform/gcc/` and the dangling `bazel-*` symlinks |
 
 ## 0.2 Tree layout
 
@@ -43,7 +45,7 @@ Evidence convention: paths below are relative to the extracted kernel root
 | Build entry point script(s) | Top wrapper `build_kernel_GKI.sh <BUILD_TARGET> <VARIANT> <CHIPSET>` → runs `RECOMPILE_KERNEL=1 ./kernel_platform/build/android/prepare_vendor.sh pineapple gki gki`. README's canonical form: `RECOMPILE_KERNEL=1 ./kernel_platform/build/android/prepare_vendor.sh sec gki`. *(blocking — resolved)* |
 | Bazel target for e3q | No hand-invoked `//…:…_dist` label; the model is wired through **`kernel_platform/msm-kernel/lego.bzl`** (`lego_model = 'e3q'`, a 64-entry `lego_module_list`, and the `e3q_eur_openx_*` dtbo list). The build is driven by `prepare_vendor.sh pineapple gki`, which generates/invokes the bazel targets. The `prepare_vendor.sh` invocation is the ground-truth entry; the exact internal bazel label is lego-generated (open item, non-blocking — `scripts/build.sh` will wrap `prepare_vendor.sh`). |
 | Defconfig path(s) matching e3q/pineapple | **GKI Image config (holds Samsung security + module config):** `kernel_platform/common/arch/arm64/configs/gki_defconfig`. **SoC/vendor:** `kernel_platform/msm-kernel/arch/arm64/configs/gki_defconfig`, `.../vendor/pineapple_GKI.config`. **Samsung OEM defconfigs:** `.../oem/pineapple_sec_defconfig` (user), `pineapple_sec_eng_defconfig`, `pineapple_sec_userdebug_defconfig`. **Model wiring:** `msm-kernel/lego.bzl`. There is **no standalone `e3q_defconfig`** — model differentiation is via lego on top of the pineapple/sec configs. *(blocking — resolved)* |
-| VERSION / PATCHLEVEL / SUBLEVEL | **6 / 1 / 145** (`kernel_platform/common/Makefile:2-4`; `msm-kernel/Makefile:2-4`; NAME "Curry Ramen") *(blocking — resolved)* |
+| VERSION / PATCHLEVEL / SUBLEVEL | **6 / 1 / 162** — was 6.1.145 on the previous drop (`kernel_platform/common/Makefile:2-4`; `msm-kernel/Makefile:2-4`; NAME "Curry Ramen") *(blocking — resolved)* |
 | `CONFIG_LOCALVERSION` value | **Unset** in `gki_defconfig` (no `CONFIG_LOCALVERSION` line). GKI stamps the version via scmversion/KMI (`android14-6.1-…`). |
 | Vendored toolchain under `prebuilts/`? | **NO** — there is no `kernel_platform/prebuilts/` directory. `gcc/` holds only host x86_64 GCC + lcov; **no clang is shipped**. Toolchain must be fetched (see §0.5). |
 
@@ -311,13 +313,13 @@ build).
 
 | Feature | CONFIG symbol(s) as found | Path(s) | Enabled for e3q? | Force-selected by? | Chosen level + why |
 |---|---|---|---|---|---|
-| DEFEX | `CONFIG_SECURITY_DEFEX` (+ `_USER`, `_IMR_V2`; also `_GKI`, `_NOBOOTPART`, `DEFEX_KERNEL_ONLY`) | `common/security/samsung/defex_lsm/` (Kconfig line 1 `SECURITY_DEFEX`, default n) | **YES** — `=y` at `common/arch/arm64/configs/gki_defconfig:949` (+`:954`, `:959`) | **No** | **defconfig** — `# CONFIG_SECURITY_DEFEX is not set`. Not force-selected; clean off-switch. |
-| PROCA | `CONFIG_PROCA` (+ `PROCA_S_OS`, `PROCA_CERTIFICATES_DB`, `PROCA_GKI_10`) | `common/security/samsung/proca/` (Kconfig:5) + `msm-kernel/security/samsung/proca/` mirror | **YES** — `=y` at `gki_defconfig:837` (+`:842`, `:847`, `:867`) | **No** | **defconfig** — `# CONFIG_PROCA is not set`. (We explicitly do **not** copy the source-blind ExtremeROM byte/offset `sed` patch — we have source.) |
-| RKP / uH | `CONFIG_UH`, `CONFIG_RKP` (+ `RKP_TEST`) | `common/arch/arm64/Kconfig:2338 (UH)`, `:2349 (RKP)`; msm mirror `:2350`, `:2361`; driver source `common/drivers/uh/` (+ `msm-kernel/drivers/uh/`) | **YES (effective)** — `UH` & `RKP` are `default y` (UH `depends on !SEC_FACTORY && !ARCH_QTI_VM`; RKP `depends on UH`); not in the defconfig file. `RKP_TEST` is `# not set` at `gki_defconfig:822`. | **No** | **defconfig** — add `# CONFIG_UH is not set` (cascades RKP/KDP off via `depends on UH`). ⚠ uH is Samsung's early-boot micro-hypervisor; disabling in source is the standard approach but **must be verified at boot**. |
-| KDP | `CONFIG_KDP` (+ `KDP_CRED`, `KDP_NS`, `KDP_TEST`) | `common/arch/arm64/Kconfig:2359`, `:2369`, `:2379`; msm mirror `:2371`+ | **YES (effective)** — `KDP/KDP_CRED/KDP_NS` `default y`, `depends on UH`. `KDP_TEST` `# not set` at `gki_defconfig:827`. | **No** | **defconfig** — removing `UH` drops KDP (depends on UH); or explicit `# CONFIG_KDP is not set`. |
-| FIVE | `CONFIG_FIVE` (+ `FIVE_GKI_10`; `FIVE_TEE_DRIVER`/`FIVE_PA_FEATURE` not set) | `common/security/samsung/five/` (Kconfig:3) + `msm-kernel/security/samsung/five/` | **YES** — `=y` at `gki_defconfig:832` (+`:862`) | **No** | **defconfig** — `# CONFIG_FIVE is not set`. |
-| **#7 GKI module protection** | `CONFIG_MODULE_SIG_PROTECT` (Android GKI addition; `depends on MODULE_SIG && !MODULE_SIG_FORCE`) | `common/kernel/module/{Kconfig:134, main.c:1128/:1298, gki_module.c, internal.h:308-317, signing.c:96}` | **YES** — `=y` at `gki_defconfig:105` | **No** (grep `select MODULE_SIG_PROTECT` → none) | **defconfig** — `# CONFIG_MODULE_SIG_PROTECT is not set`. Not a boot-blocker — it silently rejected the **stock, Samsung-signed** GKI net modules (Wi-Fi/BT/NFC; `!sig_ok` + protected export → `-EACCES`) because our kernel signs with its own key. Confirmed on the 2026-08-14 flash (§0.3.1). Would also have blocked `kernelsu.ko` (Phase 3). |
-| Other (present in tree) | `security/samsung/{dsms, kumiho, mz, mz_tee_driver, ddar}` also exist. No `CONFIG_DSMS=y` seen in `gki_defconfig`. | `common/security/samsung/…` | relevance TBD | — | Primary boot/LKM blockers are UH/RKP/KDP + DEFEX + PROCA (+FIVE). Others recorded for completeness; revisit only if a boot log implicates them. |
+| DEFEX | `CONFIG_SECURITY_DEFEX` (+ `_USER`, `_IMR_V2`, and **new in this drop** `_LINK_PROTECTION`; also `_GKI`, `_NOBOOTPART`, `DEFEX_KERNEL_ONLY`) | `common/security/samsung/defex_lsm/` (Kconfig line 1 `SECURITY_DEFEX`, default n; `_LINK_PROTECTION` at Kconfig:106, `depends on SECURITY_DEFEX`) | **YES** — `=y` at `common/arch/arm64/configs/gki_defconfig:950` (+`:955` `_USER`, `:960` `_IMR_V2`, `:965` `_LINK_PROTECTION`) | **No** | **defconfig** — `# CONFIG_SECURITY_DEFEX is not set`. Not force-selected; clean off-switch. Every sub-option is a Kconfig child, so the parent switch also turns off the newly added Link Protection. |
+| PROCA | `CONFIG_PROCA` (+ `PROCA_S_OS`, `PROCA_CERTIFICATES_DB`, `PROCA_GKI_10`) | `common/security/samsung/proca/` (Kconfig:5) + `msm-kernel/security/samsung/proca/` mirror | **YES** — `=y` at `gki_defconfig:838` (+`:843`, `:848`, `:868`) | **No** | **defconfig** — `# CONFIG_PROCA is not set`. (We explicitly do **not** copy the source-blind ExtremeROM byte/offset `sed` patch — we have source.) |
+| RKP / uH | `CONFIG_UH`, `CONFIG_RKP` (+ `RKP_TEST`) | `common/arch/arm64/Kconfig:2339 (UH)`, `:2350 (RKP)`; msm mirror `:2351`, `:2362`; driver source `common/drivers/uh/` (+ `msm-kernel/drivers/uh/`) | **YES (effective)** — `UH` & `RKP` are `default y` (UH `depends on !SEC_FACTORY && !ARCH_QTI_VM`; RKP `depends on UH`); not in the defconfig file. `RKP_TEST` is `# not set` at `gki_defconfig:823`. | **No** | **defconfig** — add `# CONFIG_UH is not set` (cascades RKP/KDP off via `depends on UH`). ⚠ uH is Samsung's early-boot micro-hypervisor; disabling in source is the standard approach but **must be verified at boot**. |
+| KDP | `CONFIG_KDP` (+ `KDP_CRED`, `KDP_NS`, `KDP_TEST`) | `common/arch/arm64/Kconfig:2360`, `:2370`, `:2380`; msm mirror `:2372`+ | **YES (effective)** — `KDP/KDP_CRED/KDP_NS` `default y`, `depends on UH`. `KDP_TEST` `# not set` at `gki_defconfig:828`. | **No** | **defconfig** — removing `UH` drops KDP (depends on UH); or explicit `# CONFIG_KDP is not set`. |
+| FIVE | `CONFIG_FIVE` (+ `FIVE_GKI_10` at `:863`; `FIVE_TEE_DRIVER`/`FIVE_PA_FEATURE` not set) | `common/security/samsung/five/` (Kconfig:3) + `msm-kernel/security/samsung/five/` | **YES** — `=y` at `gki_defconfig:833` | **No** | **defconfig** — `# CONFIG_FIVE is not set`. |
+| **#7 GKI module protection** | `CONFIG_MODULE_SIG_PROTECT` (Android GKI addition; `depends on MODULE_SIG && !MODULE_SIG_FORCE`) | `common/kernel/module/{Kconfig:134, main.c:1131/:1300, gki_module.c, internal.h:311-318, signing.c:96}` | **YES** — `=y` at `gki_defconfig:106` | **No** (grep `select MODULE_SIG_PROTECT` → none) | **defconfig** — `# CONFIG_MODULE_SIG_PROTECT is not set`. Not a boot-blocker — it silently rejected the **stock, Samsung-signed** GKI net modules (Wi-Fi/BT/NFC; `!sig_ok` + protected export → `-EACCES`) because our kernel signs with its own key. Confirmed on the 2026-08-14 flash (§0.3.1). Would also have blocked `kernelsu.ko` (Phase 3). |
+| Other (present in tree) | `security/samsung/{dsms, kumiho, mz, mz_tee_driver, ddar}` also exist, and two of them **are** enabled in the defconfig: `CONFIG_SECURITY_DSMS=y` (`gki_defconfig:970`) and `CONFIG_SECURITY_KUMIHO=y` (`:975`). (An earlier revision of this row said no DSMS symbol was set; it had been grepped as `CONFIG_DSMS`, which is not the symbol name.) | `common/security/samsung/…` | DSMS/KUMIHO **on**; `mz*`/`ddar` relevance TBD | — | Primary boot/LKM blockers are UH/RKP/KDP + DEFEX + PROCA (+FIVE). Build #9 booted with DSMS and KUMIHO left **on**, so neither blocks a modified kernel. Others recorded for completeness; revisit only if a boot log implicates them. |
 
 ### 0.4.1 Cross-check against Magisk's neutralization (what a modified Samsung boot must patch)
 
@@ -357,10 +359,10 @@ verify whole-config parity rather than only "protections off".
 | Where referenced (file:line) | `common/build.config.constants:2` and `msm-kernel/build.config.constants:2` (`CLANG_VERSION=r487747c`); path form `prebuilts/clang/host/linux-x86/clang-${CLANG_VERSION}/bin` at `common/build.config.common:7` |
 | AOSP prebuilt still available? / URL | To confirm in Phase 1. Candidates: AOSP `prebuilts/clang/host/linux-x86` (`clang-r487747c`) at `android.googlesource.com`; Samsung also hosts toolchains at `opensource.samsung.com/uploadSearch?searchValue=toolchain` (per README). The **id `r487747c` is the blocking value and is known** — this matches the example already in `scripts/setup-toolchain.sh`. |
 | `CONFIG_LTO_CLANG_*` in e3q defconfig | Not a defconfig value — LTO is a **Kleaf `--lto` build flag**. **The stock kernel is built with `--lto=none`**: the device's live `/proc/config.gz` shows `CONFIG_LTO_NONE=y` (and `CONFIG_CC_VERSION_TEXT` = clang `r487747c`). So to match stock module ABI we build with **`lto=none`**, and that is the default of `build.sh` / the workflow input. (The clang *binary* is itself built with LTO/PGO/BOLT — the `+lto` in CC_VERSION_TEXT — but the *kernel* is `LTO_NONE`.) *(blocking — resolved: stock = none)* |
-| `CONFIG_CFI_CLANG` | **`=y`** (`common/gki_defconfig:99`; `msm-kernel/gki_defconfig:97`) *(blocking — resolved)* |
-| `CONFIG_MODVERSIONS` | **`=y`** (`common/gki_defconfig:102`; `msm-kernel/gki_defconfig:100`) *(blocking — resolved)* |
-| `CONFIG_MODULE_SIG` / `CONFIG_MODULE_SIG_FORCE` / `CONFIG_MODULE_SIG_PROTECT` | `MODULE_SIG=y` (`common/gki_defconfig:104`), `MODULE_SIG_FORCE` NOT set (only the unrelated `vendor/neo*.config` set it). **`MODULE_SIG_PROTECT` was `=y` and is now `# … is not set`** (`:105`) — see §0.3.1. The `⚠ flag` on `MODULE_SIG_PROTECT` was correct: it does **not** care whether signing is *forced* — its two `-EACCES` gates (`main.c:1128`, `:1298`) reject any `!sig_ok` module that touches a protected GKI KMI symbol. That silently killed Wi-Fi/BT/NFC (61 stock GKI modules) on the 2026-08-14 flash. Disabling it is protection #7. **Same gate would have rejected the out-of-tree `kernelsu.ko` in Phase 3** had we left it on. *(blocking — resolved: MODULE_SIG_PROTECT off; unsigned/foreign-signed `.ko` now load with a taint)* |
-| `CONFIG_KPROBES` / `HAVE_KPROBES` / `KPROBE_EVENTS` | **`KPROBES=y`** already (`common/gki_defconfig:96`). `HAVE_KPROBES` is arch-selected (`common/arch/arm64/Kconfig:213 select HAVE_KPROBES`). `KPROBE_EVENTS` not in defconfig (tracing-only, not required for KSU LKM hooks). ✅ **No kprobes-enablement patch needed** — the LKM's hooking prerequisite is satisfied out of the box. *(blocking — resolved)* |
+| `CONFIG_CFI_CLANG` | **`=y`** (`common/gki_defconfig:100`; `msm-kernel/gki_defconfig:98`) *(blocking — resolved)* |
+| `CONFIG_MODVERSIONS` | **`=y`** (`common/gki_defconfig:103`; `msm-kernel/gki_defconfig:101`) *(blocking — resolved)* |
+| `CONFIG_MODULE_SIG` / `CONFIG_MODULE_SIG_FORCE` / `CONFIG_MODULE_SIG_PROTECT` | `MODULE_SIG=y` (`common/gki_defconfig:105`), `MODULE_SIG_FORCE` NOT set (only the unrelated `vendor/neo*.config` set it). **`MODULE_SIG_PROTECT` was `=y` and is now `# … is not set`** (`:106`) — see §0.3.1. The `⚠ flag` on `MODULE_SIG_PROTECT` was correct: it does **not** care whether signing is *forced* — its two `-EACCES` gates (`main.c:1131`, `:1300`) reject any `!sig_ok` module that touches a protected GKI KMI symbol. That silently killed Wi-Fi/BT/NFC (61 stock GKI modules) on the 2026-08-14 flash. Disabling it is protection #7. **Same gate would have rejected the out-of-tree `kernelsu.ko` in Phase 3** had we left it on. *(blocking — resolved: MODULE_SIG_PROTECT off; unsigned/foreign-signed `.ko` now load with a taint)* |
+| `CONFIG_KPROBES` / `HAVE_KPROBES` / `KPROBE_EVENTS` | **`KPROBES=y`** already (`common/gki_defconfig:97`). `HAVE_KPROBES` is arch-selected (`common/arch/arm64/Kconfig:213 select HAVE_KPROBES`). `KPROBE_EVENTS` not in defconfig (tracing-only, not required for KSU LKM hooks). ✅ **No kprobes-enablement patch needed** — the LKM's hooking prerequisite is satisfied out of the box. *(blocking — resolved)* |
 | `CONFIG_WERROR` | Not found in `gki_defconfig` (may be applied via build flag). Non-blocking. |
 
 ### Build prerequisites the OSRC drop does NOT ship (Phase 1 blocker to solve)
@@ -417,7 +419,7 @@ optional. The workflow caches `kernel_platform/prebuilts/` so the ~6 GB fetch is
 | SEANDROIDENFORCE footer present on stock images? | **`boot.img`: YES** — the literal `SEANDROIDENFORCE` string is appended right after the kernel (at byte 38,010,880 of the owner's stock `boot.img`). **`init_boot.img` / `vendor_boot.img`: NO.** So our repacked `boot.img` **must** re-append `SEANDROIDENFORCE`; our repacked `init_boot` (Phase 3) does not need it. Not in kernel source (a packaging/Category-B step). |
 | vbmeta / AVB: what must be disabled to boot a modified image | Source signs `boot.img` via `avbtool add_hash_footer --algorithm SHA256_RSA4096 --partition_name boot` (`msm-kernel/avb_boot_img.bzl`). **Owner-confirmed: the current ROM already ships a patched/disabled vbmeta**, so a self-built `boot`+`init_boot` boots without an extra AVB step — *provided a stock `vbmeta` is never re-flashed over it*. `scripts/package.sh`/`FLASHING.md` will still emit the `--disable-verity --disable-verification` vbmeta guidance as the safety net. *(resolved)* |
 | Does the current custom ROM already disable verity/verification? | **YES** — BeyondROM 5.0 (DZDP) ships with vbmeta already patched (owner-confirmed). *(resolved)* |
-| KMI / Android version string | **`android14-6.1`** (`common/build.config.constants:1` and `msm-kernel/build.config.constants:1`, `BRANCH=android14-6.1`). The KMI generation GKI module-ABI compatibility keys on. (Platform is Android 16, but the KMI generation is android14-6.1.) *(resolved)* |
+| KMI / Android version string | **`android14-6.1`** (`common/build.config.constants:1` and `msm-kernel/build.config.constants:1`, `BRANCH=android14-6.1`). The KMI generation GKI module-ABI compatibility keys on. (Platform is Android 17, but the KMI generation is android14-6.1 — the new drop did not move it.) *(resolved)* |
 
 **Our `boot.img` rebuild recipe (from parsing the owner's stock images, `BeyondROM_images/`):** the stock
 `boot.img` is header **v4**, kernel-only (`ramdisk_size=0`), `os_version 14.0.0`, `os_patch_level 2026-04`,
@@ -502,7 +504,7 @@ that), but the mechanism is established, not assumed.
 
 | Field | Value |
 |---|---|
-| Current ROM (name + version) | **BeyondROM 5.0**, firmware base **DZDP** (thread: `xdaforums.com/t/…4654134/`). Base firmware **matches this source drop** (`S928BXXU5DZDP`) — good for module ABI. |
+| Current ROM (name + version) | **BeyondROM 5.0**, firmware base **DZDP** (thread: `xdaforums.com/t/…4654134/`). Base firmware **no longer matches this source drop**: the ROM sits on the Android 16 `S928BXXU5DZDP` base while the source tree moved to the Android 17 `S928BXXS6EZJ1` drop (`DECISIONS.md` 2026-11-11). Module ABI is keyed on the KMI plus vermagic/CRCs, not on the build string (§0.3.1), so the mismatch is expected to be benign — but it is **unverified** until a build from the new tree is flashed. |
 | Current root method | **Magisk Alpha** (`e8a58776-alpha`), a closed-source Magisk fork prepatched into the ROM. Owner plans to remove it before we install KernelSU Next. |
 | Kernel flasher app in use | **TWRP** (`twrp_e3q` 3.7.1, owner-confirmed working via recovery.log 2026-08-14). Simplest method: *Install Image* of the raw `boot.img` → Boot (`FLASHING.md` §3a). The **AnyKernel3** zip also works from **build ≥ #7** — build #6's zip aborted because AK3 ships 32-bit tools and **this device is 64-bit-only** (`ro.product.cpu.abilist32` empty); `package.sh` now overlays arm64 tools from pinned Magisk v28.1 (`DECISIONS.md` 2026-08-14). Odin `boot.tar.md5` = PC fallback. |
 | Stock images backed up? (`boot` / `init_boot` / `vendor_boot` / `vendor_dlkm`) | **No independent backup.** Rollback currently relies on the ROM's own images + Magisk's uninstall/restore. **See the risk note below — this is not yet a complete rollback path.** *(blocking before any flash)* |
@@ -513,8 +515,9 @@ that), but the mechanism is established, not assumed.
 > The proposed fallback (uninstall Magisk Alpha to "restore original images") only covers **`boot`/`init_boot`**
 > — the partitions Magisk itself patched. Our module pipeline also repacks **`vendor_boot`/`vendor_dlkm`**, and
 > those live inside `super` — **Magisk never backs them up**, so a Magisk restore cannot undo a bad
-> `vendor_dlkm` flash. The complete, reliable rollback is the **stock `S928BXXU5DZDP` firmware** (which matches
-> this source): download the official 4-file firmware for this exact build and keep the `AP_*.tar.md5` (it
+> `vendor_dlkm` flash. The complete, reliable rollback is the **stock `S928BXXU5DZDP` firmware** (the build the device
+> actually runs — note the *source* tree has since moved on to `S928BXXS6EZJ1`): download the official
+> 4-file firmware for this exact build and keep the `AP_*.tar.md5` (it
 > contains pristine `boot.img`, `init_boot.img`, `vendor_boot.img`, and `super.img`→`vendor_dlkm`). Odin-flashing
 > that stock AP is the guaranteed recovery. **Recommended owner action before Phase 1's flash step:** obtain and
 > stash that stock DZDP firmware off-device. (Build/CI work in Phase 1 does not need it; the flash step does.)
