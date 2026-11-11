@@ -365,11 +365,14 @@ Merged PRs so far, all into `main`: #1 (Phase-0 + source import), #2 (prebuilts 
 scripts), #4 (gcc-sysroot fix), #5 (docs: granularity/detail rules, compiler clarification, this
 handbook). Commits follow the granularity and detail rules in `CLAUDE.md`.
 
-Historical note: `main` was never rebased onto `vanilla` (its history predates the split), so the
-Android 16 import sits directly inside `main`'s history and no `vanilla` branch was ever pushed for
-it. The Android 17 drop took the other route: it was appended to the working branch as two import
-commits and `vanilla` points at their tip, which makes `vanilla` a literal ancestor of `main` and
-is the ref CI's defconfig-parity step fetches.
+Historical note: `main` was never rebased onto `vanilla` (its history predates the split). For the
+Android 16 drop the two lived separately: `main` carried its own import commit, while `vanilla`
+pointed at an *orphan* import of the same pristine tree that was not an ancestor of `main`. The
+Android 17 drop took the other route — it was appended to the working branch as two import commits,
+and `vanilla` now points at their tip, a literal ancestor of `main` and the ref CI's
+defconfig-parity step fetches. Moving `vanilla` replaced its old tip, so that push had to be a
+force-push (`--force-with-lease`); the displaced DZDP import commit is preserved as the
+`osrc/S928BXXU5DZDP` tag, so nothing was lost.
 
 ### 11.1 Re-importing a new Samsung firmware drop
 

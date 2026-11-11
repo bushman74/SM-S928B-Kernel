@@ -518,9 +518,14 @@ FACTS is re-read off the new tree.
 existing commit hash, tag reference and CI run number point at objects that no longer exist. The repo's
 own rule is "one commit per Samsung OSRC drop" — nothing in it requires a drop to land at the *bottom* of
 history. Appending the import as two commits on the working branch keeps every prior commit bisectable,
-keeps `build-10` and the old `HEAD` reachable, and needs no force-push at all. `vanilla` and the two
-`osrc/*` tags are set on the new import commits, so `vanilla` is now a literal ancestor of the working
-branch — which is also what CI's `git fetch --progress origin vanilla` + `check-defconfig-parity.sh` step needs.
+keeps `build-10` and the old `HEAD` reachable, and needs no force-push of the working branch. `vanilla`
+and the `osrc/*` tags point at the new import commits, so `vanilla` is now a literal ancestor of the
+working branch — which is what CI's `git fetch origin vanilla` + `check-defconfig-parity.sh` step needs,
+and it could not be satisfied otherwise: for the Android 16 drop `vanilla` was an *orphan* import commit
+unrelated to `main`, so moving it to the Android 17 import took a force-push (`--force-with-lease`). The
+displaced commit is preserved as the `osrc/S928BXXU5DZDP` tag instead of being left to be garbage-
+collected. `main` and the default branch were fast-forwarded to the new tip; the `task/*` branches were
+left untouched.
 
 **Two import commits, not one:**
 
