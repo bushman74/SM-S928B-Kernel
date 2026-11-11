@@ -244,6 +244,20 @@ jobs:
           retention-days: 30
           if-no-files-found: warn
 
+      # The config this build actually resolved, extracted from the Image (CONFIG_IKCONFIG=y).
+      # Not flashable and not a release asset: it exists so a whole-config parity verdict can be
+      # inspected — and a new stock-derived baseline compared — without paying for another build.
+      # It is also the honest input for the follow-up docs/DECISIONS.md 2026-11-11 records: the
+      # committed stock baseline predates this source drop, so REVIEW runs need the real config.
+      - name: Upload built config (native)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          path: out/built.config
+          archive: false
+          retention-days: 30
+          if-no-files-found: warn
+
       # Publish a GitHub Release with the native artifacts + a SHA256SUMS file, so anyone can
       # integrity-check a download (`sha256sum -c SHA256SUMS`). Opt-in via the `release` input —
       # a release is a deliberate act, not something every build should spam. Uses the pre-installed
