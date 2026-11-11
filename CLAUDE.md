@@ -104,7 +104,7 @@ caused a regression. Finer is always safer; err on the side of more, smaller com
 
 ```
 vanilla            import-only. One commit per Samsung OSRC drop. Tagged by firmware
-                   build string (current: `osrc/S928BXXU5DZDP`). NOTHING ELSE EVER LANDS HERE.
+                   build string (current: `osrc/S928BXXS6EZJ1`). NOTHING ELSE EVER LANDS HERE.
 main               vanilla + our patch series. This is what CI builds.
 patches/           our changes as a rebasable series (git format-patch output):
                    Samsung protection neutralization, kprobes/config enablement.
