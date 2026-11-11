@@ -501,3 +501,69 @@ The pinned susfs4ksu branch was `gki-android14-6.1` @ `e287d590` (recorded in ca
 
 Note: earlier entries (2026-08-11/12) still mention SUSFS as a then-planned goal — that is historical
 context, superseded by this entry.
+
+---
+
+## 2026-11-11 — Re-import onto the Android 17 drop (S928BXXS6EZJ1, kernel 6.1.162)
+
+**Decided:** move the tree to Samsung's new OSRC release — base archive `SM-S928B_17_Opensource.zip`
+(`S928BXXU6EZIF`) plus Samsung's own 5-file overlay `SM-S928B_17_Opensource_S928BXXS6EZJ1.zip`, whose
+`README_Kernel.txt` instructs exactly that layering. Android 17 platform, kernel **6.1.162**, KMI still
+`android14-6.1`, clang still `r487747c`. The protection series is replayed unchanged in substance
+(uH/RKP/KDP, DEFEX, PROCA, FIVE, MODULE_SIG_PROTECT — one commit each, same order, same reasoning), and
+FACTS is re-read off the new tree.
+
+**Why append instead of rewriting history:** the alternative was to re-base the whole branch onto a new
+`vanilla` import and force-push, which rewrites 132 commits including merge commits and would make every
+existing commit hash, tag reference and CI run number point at objects that no longer exist. The repo's
+own rule is "one commit per Samsung OSRC drop" — nothing in it requires a drop to land at the *bottom* of
+history. Appending the import as two commits on the working branch keeps every prior commit bisectable,
+keeps `build-10` and the old `HEAD` reachable, and needs no force-push at all. `vanilla` and the two
+`osrc/*` tags are set on the new import commits, so `vanilla` is now a literal ancestor of the working
+branch — which is also what CI's `git fetch --progress origin vanilla` + `check-defconfig-parity.sh` step needs.
+
+**Two import commits, not one:**
+
+1. `import: Samsung OSRC kernel source for S928BXXU6EZIF (Android 17)` — the base archive.
+2. `import: apply Samsung S928BXXS6EZJ1 source update (5 files)` — the overlay, exactly as Samsung
+   documents it (`kernel/locking/rtmutex.c`, `kernel/locking/rtmutex_api.c`, and three e3q/pineapple
+   devicetrees).
+
+Splitting them keeps each archive auditable on its own: the base commit is reproducible from the base zip
+alone, and the second shows precisely what changed between the two builds Samsung published.
+
+**What actually changed in this drop** (measured, `git diff osrc/S928BXXU6EZIF..` plus the base-import
+diff): 572 files added, 6,806 modified, 242 deleted, 162,557 unchanged, 1 mode change. `build_kernel_GKI.sh`
+is byte-identical; `CLANG_VERSION` and `BRANCH` are unchanged, so `scripts/setup-toolchain.sh` and the CI
+workflow need no change. The defconfig delta is 10 lines and **one of them matters to us**:
+Samsung added `SECURITY_DEFEX_LINK_PROTECTION=y` (a new DEFEX feature, `depends on SECURITY_DEFEX`), which
+our existing single `# CONFIG_SECURITY_DEFEX is not set` already covers. Samsung also reworked FIVE
+(removed its `gki/` subdirectory and most kunit tests, moved `task_integrity.c`, dropped two x509 blobs) and
+touched PROCA — none of it changes the defconfig off-switches, which is the whole reason we neutralize at
+that level. The rest is LTS 6.1.145 → 6.1.162 and vendor driver churn.
+
+**Consequence to keep in view: the source is now newer than the ROM.** The device runs BeyondROM 5.0 on the
+Android 16 `S928BXXU5DZDP` base, and the "base firmware matches the source drop" property that held for the
+first import no longer holds. It is expected to be benign — module ABI is keyed on the KMI plus vermagic and
+symbol CRCs, not on the build string (`FACTS §0.3.1`), and the KMI did not change — but it is **unverified**
+until a build from this tree is flashed. Nothing from the new tree has been on hardware yet.
+
+**Known follow-ups, deliberately not done in this change:**
+
+- `scripts/check-config-parity.sh` compares a built or running config against
+  `docs/baseline/config-S928BXXU5DZDP.stock`, a device capture from the Android 16 firmware. Built from the
+  new drop, that gate will now flag Samsung's own moves (`POSIX_MQUEUE`, `EROFS_FS_ZIP_LZMA`,
+  `SECURITY_SAFESETID`, `SECURITY_DEFEX_LINK_PROTECTION` on; `SECURITYFS`, `XZ_DEC` off) as divergences. A
+  new baseline has to come from a real build, so it belongs with the first build's verification, not with
+  the import. CI is unaffected — it runs `check-defconfig-parity.sh` against `vanilla`, not this baseline.
+- `scripts/import-vanilla.sh` cannot express this drop. It derives the build string from the zip filename,
+  and the base archive has none; it imports through an isolated git worktree, and on a Windows checkout the
+  worktree route is impossible anyway (the tree contains
+  `drivers/gpu/drm/nouveau/nvkm/subdev/i2c/aux.c`, a reserved MS-DOS device name). What was done instead:
+  stream `Kernel.tar.gz` into git objects and build the commit from `fast-import` deltas. The script needs
+  the same treatment before it can be used for a drop like this one on Windows.
+
+**Would change our mind:** if a build from this tree fails to boot, bisect the five protection commits first
+— they are the only source changes we own — and only then suspect the Samsung delta. If the module set turns
+out to be ABI-incompatible with the Android 16 ROM's stock `vendor_dlkm` in practice, the fix is to flash the
+matched modules rather than to walk the source back to the old drop.
