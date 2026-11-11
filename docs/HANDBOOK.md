@@ -382,23 +382,30 @@ arrived: a base archive `SM-S928B_17_Opensource.zip` plus a second, tiny archive
 mechanical and scripted — **`scripts/import-vanilla.sh`**:
 
 ```
+# one archive (the Android 16 and earlier shape)
 scripts/import-vanilla.sh /path/to/SM-S928B_<n>_Opensource_<BUILD>.zip
+# base archive + Samsung's overlay (the Android 17 shape)
+scripts/import-vanilla.sh /path/to/SM-S928B_17_Opensource.zip \
+                         /path/to/SM-S928B_17_Opensource_S928BXXS6EZJ1.zip
 ```
 
-It (1) verifies the zip and records its SHA256, (2) parses the build string from the filename,
-(3) extracts `Kernel.tar.gz` to a scratch dir *outside* the repo, (4) strips the exact same
-non-committable bits `vanilla` already excludes (the GCC prebuilt + dangling `bazel-*` symlinks),
-(5) rebuilds the `vanilla` branch as a fresh pristine commit **in an isolated git worktree** (your
-working checkout is never touched) and tags it `osrc/<BUILD>`. It deliberately does **not** push
-and does **not** touch `main`.
+It (1) verifies the archive(s) and records the SHA256(s); (2) takes the build string from
+whichever archive name carries one — the overlay's, for a two-part drop; (3) extracts
+`Kernel.tar.gz` to a scratch dir *outside* the repo; (4) strips the exact same non-committable
+bits `vanilla` already excludes (the GCC prebuilt + dangling `bazel-*` symlinks); (5) rebuilds
+the `vanilla` branch as fresh pristine commit(s) **in an isolated git worktree** (your working
+checkout is never touched) and tags the tip `osrc/<BUILD>` — plus a base-only `osrc/<BASE_BUILD>`
+when the base archive has its own build string. A two-part drop produces **two commits**, base
+then overlay, so each archive stays auditable on its own. It deliberately does **not** push and
+does **not** touch `main`.
 
-> Two caveats this drop exposed, worth knowing before the next one. (a) The base archive has no
-> build string in its filename, so the script's `<BUILD>` derivation does not apply; the build
-> string came from the *overlay* archive, and the import was made as two commits (base, then
-> overlay) so each archive stays auditable on its own. (b) This drop could not be materialised on
+> One caveat this drop exposed, worth knowing before the next one: it could not be materialised on
 > a Windows checkout at all — `drivers/gpu/drm/nouveau/nvkm/subdev/i2c/aux.c` is a reserved MS-DOS
-> device name — so the import was built straight from `Kernel.tar.gz` into git objects instead of
-> through a worktree.
+> device name, and Windows git cannot record exec bits anyway — so that import was built straight
+> from `Kernel.tar.gz` into git objects instead of through a worktree. The script still needs a
+> Linux checkout. Everything else this drop exposed (a base archive with no build string in its
+> name, and a second archive that has to be layered on top) is handled: see the two-part form
+> above.
 
 Then replay our work onto the new base (deliberate, never forced — per CLAUDE.md):
 
