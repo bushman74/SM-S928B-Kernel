@@ -14,6 +14,12 @@ later goals; see the status and roadmap below for where they landed.)
 > manager on the ROM's existing kernel — independent of this from-source build. **SUSFS is paused:**
 > its author confirmed it is incompatible with KernelSU's LKM mode for now. The custom kernel stands
 > as a complete, verified result; no active build task is open against it.
+>
+> **Source tree: Android 17 (2026-11-11).** The tree was re-imported onto Samsung's newer OSRC drop
+> `S928BXXS6EZJ1` (Android 17, kernel **6.1.162**, KMI unchanged at `android14-6.1`) and the
+> five-commit protection series was replayed onto it — see `docs/DECISIONS.md` 2026-11-11. Build #9
+> stays the last *device-verified* result and was produced from the previous drop (`S928BXXU5DZDP`,
+> 6.1.145); nothing built from the new tree has been flashed yet.
 
 This repository is a work log as much as a kernel tree: every change is a small commit with its
 reasoning, so a boot failure can be bisected to one decision. If you are reading it to learn how a
@@ -46,8 +52,8 @@ before flashing.** There is no warranty; see [Disclaimer](#disclaimer).
 |---|---|
 | Model | SM-S928B (international) · codename **e3q** |
 | SoC | Qualcomm SM8650 / Snapdragon 8 Gen 3 (`pineapple`) |
-| Kernel | Linux **6.1.145**, GKI 2.0, KMI `android14-6.1` |
-| Source base | Samsung OSRC drop `S928BXXU5DZDP` (tagged `osrc/S928BXXU5DZDP` on `vanilla`) |
+| Kernel | Linux **6.1.162**, GKI 2.0, KMI `android14-6.1` |
+| Source base | Samsung OSRC drop `S928BXXS6EZJ1` = the `S928BXXU6EZIF` base archive + Samsung's `S6EZJ1` overlay (tagged `osrc/S928BXXS6EZJ1`) |
 | Toolchain | Clang `r487747c` (the compiler Samsung's scripts specify), `--lto=none` to match stock module ABI |
 
 The full, cited version of these facts — build strings, partition layout, config symbols, module
@@ -131,7 +137,7 @@ Each document owns one lane; start with the one that matches your question.
 
 ```
 vanilla   Import-only. One commit per Samsung OSRC drop, tagged by firmware build string
-          (current: osrc/S928BXXU5DZDP). Pristine — nothing else ever lands here.
+          (current: osrc/S928BXXS6EZJ1). Pristine — nothing else ever lands here.
 main      vanilla + our patch series. This is what CI builds.
 task/*    Short-lived branches, opened as pull requests into main and merged when done.
 ```
@@ -159,7 +165,7 @@ Each phase has an **exit gate that requires a real flash on real hardware** — 
 
 ## Built on
 
-- **Samsung Open Source Release Center** — the kernel and driver source (`S928BXXU5DZDP`).
+- **Samsung Open Source Release Center** — the kernel and driver source (`S928BXXS6EZJ1`).
 - **[osm0sis/AnyKernel3](https://github.com/osm0sis/AnyKernel3)** — the flashing engine, vendored
   as a pinned submodule and used unmodified.
 - **[KernelSU Next](https://github.com/KernelSU-Next/KernelSU-Next)** — root, applied on-device via
