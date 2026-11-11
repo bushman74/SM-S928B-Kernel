@@ -20,10 +20,19 @@ Magisk (root), the generic ramdisk, and every hardware driver live in *other* pa
 exactly one thing — the kernel — and the way back is to re-flash one file. That is the whole
 point of doing the kernel-only flash first: smallest possible change, one-flash rollback.
 
-**What we built:** a stock Samsung `S928BXXU5DZDP` kernel, unmodified except that the six
-Samsung boot-blocking protections (uH/RKP/KDP, DEFEX, PROCA, FIVE) are turned off — which a
-*self-built* kernel needs in order to boot at all on this custom-ROM phone. No root is added by
-this step; your existing Magisk stays exactly where it is.
+**What we built:** a stock Samsung kernel, unmodified except that the six Samsung boot-blocking
+protections (uH/RKP/KDP, DEFEX, PROCA, FIVE) are turned off — which a *self-built* kernel needs
+in order to boot at all on this custom-ROM phone. No root is added by this step; your existing
+Magisk stays exactly where it is.
+
+> **Which source, and one caveat that is now real.** Until 2026-11-11 the source was firmware
+> `S928BXXU5DZDP` — the same Android 16 base this phone's ROM runs. The current tree is the
+> Android 17 drop `S928BXXS6EZJ1` (kernel 6.1.162), while the ROM is still Android 16. The KMI is
+> unchanged and module ABI is keyed on the KMI plus vermagic/CRCs rather than on the build string
+> (`FACTS §0.3.1`), so the ROM's stock `vendor_dlkm` modules are expected to load — but that is
+> **unverified**, because no kernel from this tree has been on the device yet. The rollback below
+> matters more than usual: if the phone boots to a black screen or a bootloop, re-flash your
+> `boot.img` and report which step failed.
 
 **How we flash it:** in a custom recovery (TWRP), the simplest way is **Install Image** of the raw
 `boot.img` straight to the Boot partition (§3a) — no zip, no on-device tools. The **AnyKernel3

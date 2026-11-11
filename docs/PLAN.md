@@ -44,7 +44,8 @@ minimum required to make a *self-built* kernel boot on **this** device.
 > **off** — no `MODULE_SIG_*`, none of UH/RKP/KDP/DEFEX/PROCA/FIVE `=y` — `FACTS §0.6`, which is
 > exactly why plain KSU root loads on BeyondROM's kernel without ours.)
 
-- [x] Import the archive to `vanilla`; tag `osrc/<build-string>` (done: `osrc/S928BXXU5DZDP`)
+- [x] Import the archive to `vanilla`; tag `osrc/<build-string>` (done: `osrc/S928BXXS6EZJ1`, on
+      the Android 17 drop; earlier drops are `osrc/S928BXXU5DZDP`, `osrc/S928BXXU6EZIF`)
 - [x] `scripts/setup-toolchain.sh` — fetch the reference Clang + prebuilts (green in CI)
 - [x] `scripts/build.sh` — the single canonical build invocation (compiles, CI run #2)
 - [x] **Disable the Samsung boot-blocking protections — UH/RKP/KDP, DEFEX, PROCA, FIVE —
