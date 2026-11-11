@@ -4,7 +4,7 @@
 ### AnyKernel setup
 # global properties
 properties() { '
-kernel.string=SM-S928B (e3q) self-built kernel - S928BXXU5DZDP base, Samsung protections off
+kernel.string=SM-S928B (e3q) self-built kernel - S928BXXS6EZJ1 base, Samsung protections off
 do.devicecheck=1
 do.modules=0
 do.systemless=1
