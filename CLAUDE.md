@@ -20,19 +20,22 @@ Android kernel for:
 | GKI | 2.0, Android 14 KMI |
 | Partition layout | init_boot device: `boot.img` = kernel, `init_boot.img` = generic ramdisk, `vendor_boot`/`vendor_dlkm` = vendor ramdisk + modules. Confirm in FACTS. |
 | Build system | See `docs/FACTS.md`. Assume Kleaf/Bazel until proven otherwise. |
-| Owner status | Bootloader unlocked, custom ROM, rooted. No warnings needed on that front. |
+| Owner status | Bootloader unlocked, rooted, running Samsung's own Android 17 firmware (`S928BXXU6EZIF`) with our `boot.img`. No warnings needed on that front. |
 
 Goals, in priority order — and where they landed:
 1. A reproducible build of **unmodified** Samsung source that boots with all hardware working.
-   **Done — device-verified (Build #9), all hardware incl. audio.**
-2. **KernelSU Next (LKM) root.** **Done**, but achieved **on-device via the KSU-Next manager** on the
-   ROM's existing kernel — which already ships the Samsung protections off and module signing off —
-   *not* from our source. The from-source KSU pipeline built for this was removed as unused.
-3. **SUSFS** (susfs4ksu) on top of KernelSU Next. **Paused** — its author confirmed it is
-   incompatible with KernelSU LKM mode for now (`docs/DECISIONS.md 2026-08-17`).
+   **Done — device-verified twice**: Build #9 on the Android 16 drop (all hardware incl. audio) and
+   the Android 17 build on `S928BXXU6EZIF` firmware (`docs/FACTS.md` §0.8, 2026-11-12).
+2. Keep that true across Samsung's drops. **Ongoing** — see the rebuild loop in `docs/PLAN.md` and
+   the import runbook in `docs/HANDBOOK.md` §11.1.
 
-The custom kernel (goal 1) stands as a complete, verified result; there is no active build task open
-against it. If SUSFS becomes LKM-compatible, that kernel is the base it would build on.
+Root and SUSFS are **not goals of this repository**. KernelSU Next runs in **LKM mode** — its manager
+patches `init_boot.img` on the device and loads `kernelsu.ko` from there — and SUSFS is installed the
+same way, as an LKM in that same image. Nothing here is compiled, patched or scripted for either.
+The kernel property they rely on (a module Samsung did not sign may load) is protection #7, turned
+off for an independent, measured reason: Samsung's own GKI modules were being rejected, which killed
+Wi-Fi/BT/NFC (`docs/FACTS.md` §0.3.1). If a future drop makes that impossible, it is an ABI finding,
+not a "root support" task.
 
 Qualcomm CLO backporting is **out of scope for now** (dropped 2026-08-11). Do not add CLO
 remotes, do not cherry-pick from CLO, do not reintroduce it without an explicit new decision
@@ -68,7 +71,7 @@ device in ways that look like unrelated bugs:
 
 ### Samsung security modules — neutralize in source, one at a time
 DEFEX, PROCA, RKP/uH, KDP, FIVE and friends will block a modified kernel from booting and
-block the KernelSU LKM from loading. We have the source, so neutralize them **at the source**,
+block any loadable module from loading. We have the source, so neutralize them **at the source**,
 in this order of preference:
 1. **Defconfig** — drop the `CONFIG_*` symbol if the subsystem can simply be disabled.
 2. **Targeted C patch** — if the symbol is force-selected or disabling it breaks the build,
@@ -111,15 +114,14 @@ patches/           our changes as a rebasable series (git format-patch output):
 ```
 
 Work happens on **short-lived task branches** (`task/<name>`, e.g. `task/thin-lto`,
-`task/kernelsu-lkm`) opened as pull requests into `main` and merged when done. Build **variants**
-(toolchain, LTO mode) are **workflow inputs**, not branches — a variant is a way to build the same
-code, not a change to it. (This supersedes an earlier "no per-feature branches" rule, which was
-really about variants; see `docs/DECISIONS.md` 2026-08-12.)
+`task/android17-reimport`) opened as pull requests into `main` and merged when done. Build
+**variants** (toolchain, LTO mode) are **workflow inputs**, not branches — a variant is a way to
+build the same code, not a change to it. (This supersedes an earlier "no per-feature branches" rule,
+which was really about variants; see `docs/DECISIONS.md` 2026-08-12.)
 
-KernelSU Next root is applied **on-device** — by patching `init_boot` with the KSU-Next manager — not
-a change to this source tree, and not a commit on `main`. It runs on the ROM's existing kernel; the
-kernel-side prerequisites a from-source build would need (kprobes enabled, protections neutralized)
-are already in the config. SUSFS is paused (`docs/DECISIONS.md 2026-08-17`).
+Root and SUSFS are installed **on-device**, as LKMs inside `init_boot.img` — not a change to this
+source tree, and not a commit on `main`. Nothing in this repository needs to know about them beyond
+the module gate above.
 
 Every new Samsung source drop: import onto `vanilla`, then replay `patches/` onto it. If a
 patch no longer applies, that is signal — investigate, don't force.
@@ -182,13 +184,12 @@ assistant or a session link — see above.)
   assumptions, FACTS wins. If you learn something new about the tree, write it there.
 - **`docs/DECISIONS.md`** records settled choices with dates and reasoning. Read before
   reopening an old debate. Append when something new is settled.
-- **`.claude/skills/e3q-kernel/SKILL.md`** holds the build, Samsung-patching, KSU, and repack
-  procedures. Consult it for anything involving compiling, patching, packaging, or flashing artifacts.
-- **Files created in later phases.** `scripts/build.sh`, `scripts/package.sh`, and `docs/FLASHING.md`
-  now exist (Phases 1-2); `docs/MEASUREMENTS.md` is written when the first regression checklist runs,
-  and until then its absence is expected, not a bug. (`scripts/patch-init-boot.sh` existed briefly for
-  the removed from-source KSU pipeline — `docs/DECISIONS.md 2026-08-17`.) Do not stub
-  them with guessed content.
+- **`.claude/skills/e3q-kernel/SKILL.md`** holds the build, Samsung-patching, repack and verification
+  procedures. Consult it for anything involving compiling, patching, packaging, flashing or reading a
+  device dump.
+- **Docs that carry measurements** (`docs/MEASUREMENTS.md`, `docs/REGRESSION.md`, `docs/FACTS.md` §0.3
+  and §0.8) are updated with a new capture, never edited to look tidier. If a number moved, the entry
+  says which build produced it and when. Do not stub a missing measurement with a guess.
 - Do not run full kernel builds in this sandbox — insufficient disk. Builds run in GitHub
   Actions. Local work is source edits, scripts, config grepping, and log triage.
 - **Workflows are manual-only** (`workflow_dispatch`). Never add `push`/`pull_request`/`schedule`

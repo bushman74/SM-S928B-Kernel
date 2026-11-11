@@ -1,9 +1,9 @@
 ---
 name: e3q-kernel
-description: Build, patch, package, and flash procedure for the Samsung Galaxy S24 Ultra (SM-S928B / e3q / SM8650) 6.1 GKI kernel. Use this skill whenever the task touches compiling the kernel, choosing a toolchain or defconfig, handling vendor .ko modules, repacking boot/init_boot/vendor_boot/vendor_dlkm images, making a modified Samsung kernel bootable (SEANDROIDENFORCE, vbmeta/AVB, PROCA/RKP/KDP/DEFEX neutralization), integrating KernelSU Next (LKM) root, writing or debugging the GitHub Actions build workflow, or triaging a build log or a boot failure on this device. Use it even if the request sounds like a generic "build the kernel", "add root", or "why did CI fail" — this device has non-obvious GKI 2.0, Samsung-security, and KMI constraints that generic kernel knowledge will get wrong.
+description: Build, patch, package, flash and verify procedure for the Samsung Galaxy S24 Ultra (SM-S928B / e3q / SM8650) 6.1 GKI kernel. Use this skill whenever the task touches compiling the kernel, choosing a toolchain or defconfig, handling vendor .ko modules, repacking boot/init_boot/vendor_boot/vendor_dlkm images, making a modified Samsung kernel bootable (SEANDROIDENFORCE, vbmeta/AVB, PROCA/RKP/KDP/DEFEX neutralization), importing a new Samsung OSRC drop, writing or debugging the GitHub Actions build workflow, triaging a build log or a boot failure, or reading an on-device kernel_debug dump on this device. Root (KernelSU Next) and SUSFS are LKMs installed into init_boot.img by their own installers here — never built by this tree; consult the section about them only to know which kernel property they rely on. Use it even if the request sounds like a generic "build the kernel" or "why did CI fail" — this device has non-obvious GKI 2.0, Samsung-security, and KMI constraints that generic kernel knowledge will get wrong.
 ---
 
-# e3q kernel build & root procedure
+# e3q kernel build, patch, package & flash procedure
 
 Read `docs/FACTS.md` before using anything here. Any value written as `<from FACTS>` must be
 looked up in the tree or on the device, never assumed.
@@ -77,7 +77,7 @@ These are not kernel behaviour and have no source line to change, regardless of 
   partition image; appended after repack or the image is rejected. Post-packaging by nature.
 - **vbmeta / AVB.** A separate signed partition describing others. Nothing in kernel source
   touches it. A modified `boot`/`init_boot` needs verity/verification satisfied or disabled
-  (patched `vbmeta`). The custom ROM may already handle this; re-flashing `init_boot` can
+  (patched `vbmeta`). The installed firmware may already allow it; re-flashing `init_boot` can
   re-trigger it. Confirm in `docs/FACTS.md` §0.6 and `docs/FLASHING.md`.
 - **Ramdisk compression.** Samsung ramdisks are often `lz4_legacy`. Repack tooling must match
   the original or first-stage init fails. Detect, don't assume.
@@ -86,47 +86,23 @@ magiskboot in `https://github.com/topjohnwu/Magisk` is the canonical implementat
 image/partition specifics (SEANDROIDENFORCE footer, lz4_legacy, AVB). Read it for Category B;
 it is *not* a model for Category A, where we have the source it lacks.
 
-## KernelSU Next — LKM mode into init_boot.img
+## Root and SUSFS — LKMs in `init_boot.img`, not this procedure's business
 
-**Status (2026-08-16): root ACHIEVED, but not via this from-source procedure.** The owner rooted the
-device by patching `init_boot` with the **KSU-Next manager** and flashing it, on BeyondROM's own
-kernel (already protections-off + module-loading — `docs/FACTS.md §0.6`). The from-source pipeline
-this section describes (build `kernelsu.ko` against our kernel, script the init_boot patch) was
-**removed as unused** (`docs/DECISIONS.md 2026-08-17`). The procedure below is kept as reference only —
-e.g. if SUSFS revives the need for a custom-kernel-integrated KSU.
+Root and SUSFS are **not built here**. KernelSU Next runs in **LKM mode**: its manager patches
+`init_boot.img` on the device and loads `kernelsu.ko` from there; SUSFS is installed the same way,
+as an LKM in that same image. Nothing in this repository is patched, compiled or scripted for
+either, and there is no build target to add.
 
-We build the kernel ourselves, so LKM is viable here (the usual "Knox blocks LKM" applies to
-*stock* kernels). Two things make or break it:
+What this tree *does* have to provide is one property: a module Samsung did not sign must be
+allowed to load. That is `CONFIG_MODULE_SIG_PROTECT` (#7), which is off for a measured reason of its
+own — Samsung's stock GKI modules were being rejected on our kernel, which killed Wi-Fi/BT/NFC
+(`FACTS` §0.3.1). `CONFIG_KPROBES=y` and `MODULE_SIG_FORCE` unset are stock.
 
-1. **Kernel must be built with kprobes.** LKM hooks syscalls at runtime via kprobes. Ensure
-   `CONFIG_KPROBES=y` (plus `CONFIG_HAVE_KPROBES`, `CONFIG_KPROBE_EVENTS`) in our defconfig.
-   If Samsung disabled them, enabling them is one of our patches.
-2. **Build `kernelsu.ko` against OUR kernel.** A generic prebuilt KSU `.ko` will likely refuse
-   to load on a Samsung KMI (vermagic / symbol CRC mismatch). Build the KSU Next kernel module
-   out-of-tree against our freshly built kernel in the same CI job, so vermagic matches.
+If a build ever refuses to load an LKM, the triage order is: does a *stock-signed* module still load
+(if not, the problem is the module set, not root), is `MODULE_SIG_PROTECT` really off in the running
+config (`03-config-summary.txt`), and does `dmesg` carry an `Unknown symbol` or a CRC complaint.
 
-Procedure:
-- Add KernelSU Next to the tree for the module build:
-  `curl -LSs "https://raw.githubusercontent.com/KernelSU-Next/KernelSU-Next/next/kernel/setup.sh" | bash -`
-  (pin a specific tag rather than floating `next` — record the tag in DECISIONS). Source:
-  `https://github.com/KernelSU-Next/KernelSU-Next`, install docs:
-  `https://kernelsu-next.github.io/webpage/pages/installation.html`.
-- Build `kernelsu.ko` against our kernel output.
-- Patch `init_boot.img`: unpack the ramdisk, install the LKM (ksud + the KMI-matched `.ko`)
-  into the init sequence, repack with matching compression, re-apply Samsung bootability
-  (SEANDROIDENFORCE, vbmeta as needed).
-- If `CONFIG_MODULE_SIG_FORCE` is set (`docs/FACTS.md` §0.5), our `.ko` must be signed with the
-  kernel's key or module signing must be disabled — otherwise the LKM won't load.
-
-Verify: flash `boot.img` (our kernel) **and** patched `init_boot.img`; KSU Next manager app
-should show the module active and grant root. Then re-run the full hardware checklist.
-
-## SUSFS — paused
-
-SUSFS is **out of scope for now**: its author confirmed it is incompatible with KernelSU's LKM mode
-(a performance trade-off) and plans to revisit later. Root here is LKM, so SUSFS is dropped until
-that changes; its artifacts were removed (`docs/DECISIONS.md 2026-08-17`). If revived, it needs a
-custom-kernel-integrated KSU and the `gki-android14-6.1` susfs4ksu branch — see DECISIONS for the pin.
+---
 
 ## Packaging
 

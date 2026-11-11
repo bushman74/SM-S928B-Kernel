@@ -8,7 +8,7 @@
 #   boot partition is KERNEL ONLY — the generic ramdisk lives in init_boot, the vendor
 #   ramdisk + real kernel cmdline live in vendor_boot (docs/FACTS.md §0.6). So the only
 #   thing our build changes is the kernel Image, and the only image we need to repack and
-#   flash for a first boot is boot.img. init_boot (Magisk / later KernelSU), vendor_boot,
+#   flash for a first boot is boot.img. init_boot (root's LKM lives there), vendor_boot,
 #   and vendor_dlkm (stock modules) are left untouched on the device.
 #
 #   We rebuild boot.img from scratch with mkbootimg rather than reusing whatever the Kleaf
@@ -17,7 +17,7 @@
 #   recorded in FACTS §0.6), instead of depending on Kleaf's build-time defaults.
 #
 # Boot image recipe — every value here is transcribed from docs/FACTS.md §0.6, which was
-# derived by parsing the owner's real stock boot.img (BeyondROM_images/boot.img):
+# derived by parsing the owner's real stock boot.img (captured 2026-08, kept off-device):
 #   header_version 4 · kernel-only (ramdisk_size=0) · os_version 14.0.0 ·
 #   os_patch_level 2026-04 · empty cmdline · SEANDROIDENFORCE appended after the kernel.
 # The stock kernel payload is an UNCOMPRESSED arm64 Image (starts with the "MZ" EFI magic),

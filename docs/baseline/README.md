@@ -6,8 +6,10 @@ stock **only** where we intend it to. These are references, not build inputs.
 ## `config-S928BXXU5DZDP.stock`
 
 The **stock** kernel config for firmware `S928BXXU5DZDP`, captured from the owner's device
-(`/proc/config.gz`, `CONFIG_IKCONFIG_PROC=y`) while running the unmodified Samsung `boot.img`
-(BeyondROM ships the stock kernel). Sorted, `CONFIG_` lines only (`grep -E '^(CONFIG_|# CONFIG_)' | sort`).
+(`/proc/config.gz`, `CONFIG_IKCONFIG_PROC=y`) while running the unmodified Samsung `boot.img` for that
+firmware. Sorted, `CONFIG_` lines only (`grep -E '^(CONFIG_|# CONFIG_)' | sort`). **It is the Android 16
+reference**; the device has since moved to Android 17 (`S928BXXU6EZIF`), which is why the parity gate now
+runs in REVIEW mode — see the provenance section below.
 
 Used by `scripts/check-config-parity.sh` (in CI against the freshly built config, and on-device
 in `verify-hw.sh` against `/proc/config.gz`) to assert that every symbol which differs from
