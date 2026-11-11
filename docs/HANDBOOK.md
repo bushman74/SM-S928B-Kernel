@@ -51,20 +51,20 @@ warnings are needed.
 | Codename | e3q | build target `e3q_eur_openx` |
 | SoC | Qualcomm SM8650, Snapdragon 8 Gen 3 | — |
 | QC platform name | `pineapple` | `README_Kernel.txt`, `build.config.msm.pineapple` |
-| Kernel version | **6.1.145** | `kernel_platform/common/Makefile:2-4` |
+| Kernel version | **6.1.162** | `kernel_platform/common/Makefile:2-4` |
 | Kernel codename | "Curry Ramen" | `common/Makefile:6` |
 | GKI generation / KMI | **GKI 2.0, `android14-6.1`** | `build.config.constants:1` (`BRANCH=android14-6.1`) |
-| Platform Android version | **Android 16 / One UI 8** | `README_Platform.txt`, archive name `..._16_...` |
+| Platform Android version | **Android 17** | `README_Platform.txt` ("version info - Android 17.0"), archive name `..._17_...` |
 | Reference compiler | Clang **`r487747c`** | `build.config.constants:2` (`CLANG_VERSION=`) |
-| Firmware build string | **`S928BXXU5DZDP`** | OSRC archive filename |
+| Firmware build string | **`S928BXXS6EZJ1`**, on a base archive of `S928BXXU6EZIF` | the OSRC overlay archive name; the base archive (`SM-S928B_17_Opensource`) carries no build string |
 | Current ROM on device | BeyondROM 5.0 (base DZDP) | owner-supplied |
 | Verified boot state | ROM ships **patched vbmeta** (AVB disabled) | owner-confirmed, `FACTS.md §0.6` |
 
-**The Android-14-vs-16 subtlety (important, and a common source of confusion):** the *platform*
-(the Android OS/One UI on the phone) is Android **16**. The *kernel* is 6.1 with the KMI
+**The Android-14-vs-17 subtlety (important, and a common source of confusion):** the *platform*
+(the Android OS on the phone) is Android **17**. The *kernel* is 6.1 with the KMI
 generation **`android14-6.1`**. "android14-6.1" is a **GKI KMI generation label**, not the
 platform version — Google freezes a kernel ABI ("KMI") for a generation and carries it across
-several Android releases. So an Android 16 phone legitimately runs an `android14-6.1` kernel.
+several Android releases. So an Android 17 phone legitimately runs an `android14-6.1` kernel.
 This matters because tools that key off the KMI (KernelSU modules, GKI module ABI) must use the
 *kernel* label, not the platform version. Recorded in `DECISIONS.md 2026-08-12`.
 
@@ -113,7 +113,7 @@ scripts it expects, so a missing one fails loudly rather than silently.
 | `WORKSPACE`, `build.config`, `build_with_bazel.py` | bazel entry points (symlinks into `msm-kernel/`). |
 | `prebuilts/` | **Not shipped** in the OSRC drop; fetched by `scripts/setup-toolchain.sh` (see §5). |
 
-"common vs msm-kernel" is a genuine duplication: both are complete 6.1.145 kernel trees (~1.5 GB
+"common vs msm-kernel" is a genuine duplication: both are complete 6.1.162 kernel trees (~1.5 GB
 each). `common/` is the GKI half; `msm-kernel/` is the vendor half that drives the build and adds
 Qualcomm code. This is how Samsung/Qualcomm ship GKI kernels; it is not a mistake in the import.
 
@@ -351,7 +351,7 @@ because `archive: false` takes exactly one file, not a wildcard set.
 Settled model (`DECISIONS.md 2026-08-12`):
 
 - **`vanilla`** — import-only. Pristine Samsung source drops, one per firmware, tagged
-  (`osrc/S928BXXU5DZDP`). Nothing of ours lands here. Created 2026-08-12 as an orphan branch of
+  (`osrc/S928BXXS6EZJ1`). Nothing of ours lands here. Created 2026-08-12 as an orphan branch of
   exactly `kernel_platform/` + `vendor/` + `build_kernel_GKI.sh`. Its purpose is to make
   re-importing a *future* Samsung drop mechanical: import onto `vanilla`, replay our series onto it,
   fail loudly on conflict.
@@ -365,13 +365,18 @@ Merged PRs so far, all into `main`: #1 (Phase-0 + source import), #2 (prebuilts 
 scripts), #4 (gcc-sysroot fix), #5 (docs: granularity/detail rules, compiler clarification, this
 handbook). Commits follow the granularity and detail rules in `CLAUDE.md`.
 
-Historical note: `main` was not rebased onto `vanilla` (its history predates the split); `vanilla`
-is the pristine base for future re-imports, not a literal ancestor of today's `main`.
+Historical note: `main` was never rebased onto `vanilla` (its history predates the split), so the
+Android 16 import sits directly inside `main`'s history and no `vanilla` branch was ever pushed for
+it. The Android 17 drop took the other route: it was appended to the working branch as two import
+commits and `vanilla` points at their tip, which makes `vanilla` a literal ancestor of `main` and
+is the ref CI's defconfig-parity step fetches.
 
 ### 11.1 Re-importing a new Samsung firmware drop
 
-Samsung periodically ships new OSRC source drops (e.g. a `DZG1` build after our `DZDP`). The
-process is mechanical and scripted — **`scripts/import-vanilla.sh`**:
+Samsung periodically ships new OSRC source drops — this is exactly how the Android 17 tree
+arrived: a base archive `SM-S928B_17_Opensource.zip` plus a second, tiny archive
+(`SM-S928B_17_Opensource_S928BXXS6EZJ1.zip`) that has to be unpacked over it. The process is
+mechanical and scripted — **`scripts/import-vanilla.sh`**:
 
 ```
 scripts/import-vanilla.sh /path/to/SM-S928B_<n>_Opensource_<BUILD>.zip
@@ -383,6 +388,14 @@ non-committable bits `vanilla` already excludes (the GCC prebuilt + dangling `ba
 (5) rebuilds the `vanilla` branch as a fresh pristine commit **in an isolated git worktree** (your
 working checkout is never touched) and tags it `osrc/<BUILD>`. It deliberately does **not** push
 and does **not** touch `main`.
+
+> Two caveats this drop exposed, worth knowing before the next one. (a) The base archive has no
+> build string in its filename, so the script's `<BUILD>` derivation does not apply; the build
+> string came from the *overlay* archive, and the import was made as two commits (base, then
+> overlay) so each archive stays auditable on its own. (b) This drop could not be materialised on
+> a Windows checkout at all — `drivers/gpu/drm/nouveau/nvkm/subdev/i2c/aux.c` is a reserved MS-DOS
+> device name — so the import was built straight from `Kernel.tar.gz` into git objects instead of
+> through a worktree.
 
 Then replay our work onto the new base (deliberate, never forced — per CLAUDE.md):
 
