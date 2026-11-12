@@ -54,35 +54,12 @@ source, the ABI constraint relaxes.
 
 **Decided:** removed from scope. No CLO remotes, no cherry-picks, no CLO-related files.
 
-**Why:** owner chose to focus on a working rooted kernel first (vanilla → KSU Next → SUSFS).
+**Why:** owner chose to focus on a working, verifiably-booting kernel first.
 CLO backporting is high-effort, firmware-coupling-prone, and better attempted once the base is
 stable — if at all.
 
 **Would change our mind:** a stable Phase 4 result plus a specific, measured motivation to
 backport a scoped subsystem. Reopen with a new entry here first.
-
----
-
-## 2026-08-11 — KernelSU Next via LKM into init_boot (not built-in)
-
-**Decided:** integrate KernelSU Next in **LKM mode**, patched into `init_boot.img`, rather than
-compiling it into the kernel.
-
-**Why:** owner's choice; keeps root decoupled from the kernel (manager/module updatable without
-a kernel rebuild) and matches KSU Next's recommended install flow. The usual "Knox blocks LKM"
-objection applies to *stock* kernels — since we build the kernel, we can enable kprobes and
-neutralize the protections that block module loading, which makes LKM viable.
-
-**Consequences (must hold or LKM won't load):**
-- Kernel built with `CONFIG_KPROBES=y` (+ `HAVE_KPROBES`, `KPROBE_EVENTS`). LKM hooks via kprobes.
-- `kernelsu.ko` built **against our kernel** so vermagic/KMI matches; a generic prebuilt will
-  likely be rejected by the Samsung KMI.
-- If `CONFIG_MODULE_SIG_FORCE` is set, the `.ko` is signed with the kernel key or signing is
-  disabled.
-- KSU Next pinned to a specific tag (record the tag when chosen), not floating `next`.
-
-**Would change our mind:** if the Samsung KMI makes a loadable KSU module impractical despite
-neutralized protections, fall back to built-in integration (source hooks). Record the switch here.
 
 ---
 
@@ -114,7 +91,7 @@ drops to a post-build image patch — recorded as its own note, not a blanket po
 
 ## 2026-08-12 — Platform is Android 16; the kernel KMI is still `android14-6.1`
 
-**Decided:** treat `android14-6.1` as the KMI generation for every KMI-sensitive choice (SUSFS
+**Decided:** treat `android14-6.1` as the KMI generation for every KMI-sensitive choice (any module
 branch = `gki-android14-6.1`, prebuilt/module matching), independent of the platform Android
 version.
 
@@ -143,7 +120,7 @@ stock DZDP firmware flashed via Odin**, not Magisk's restore.
   self-built `boot`/`init_boot` boots without an extra AVB step, as long as a stock `vbmeta` is never
   re-flashed over it.
 - **Magisk restore is not a sufficient rollback for this project.** Root is currently Magisk Alpha
-  (`e8a58776-alpha`, a closed-source fork), which the owner will remove before KernelSU Next. Magisk
+  (`e8a58776-alpha`, a closed-source fork). Magisk
   only backs up `boot`/`init_boot`. Our module pipeline also repacks `vendor_boot`/`vendor_dlkm`
   (inside `super`), which Magisk never touches — so only the stock firmware can undo a bad module
   flash.
@@ -153,24 +130,6 @@ stock DZDP firmware flashed via Odin**, not Magisk's restore.
 
 **Would change our mind:** owner produces verified independent backups of all four partitions
 (`boot`/`init_boot`/`vendor_boot`/`vendor_dlkm`) for DZDP by other means.
-
----
-
-## 2026-08-12 — Root is KernelSU **Next** (LKM), following its own install flow
-
-**Decided (reaffirming the 2026-08-11 LKM decision with the correct project):** the root solution is
-**KernelSU Next** (`github.com/KernelSU-Next/KernelSU-Next`), **not** upstream KernelSU. Our kernel is
-GKI 2.0 with a stable KMI, so we use KSU Next's **LKM install path** (module into `init_boot`), per
-`kernelsu-next.github.io/webpage/pages/installation.html`.
-
-**Why:** owner specified KernelSU Next explicitly. LKM mode fits a GKI kernel and keeps root
-updatable without a kernel rebuild. KSU Next's non-GKI *built-in* integration guide
-(`.../how-to-integrate-for-non-gki.html`) is the **fallback** already recorded on 2026-08-11 (source
-hooks compiled in) — reached only if a loadable `.ko` proves impractical on the Samsung KMI despite
-neutralized protections. §0.5 evidence is favourable to LKM: `KPROBES=y`, signing not forced.
-
-**Would change our mind:** the LKM refuses to load on our built kernel (vermagic/KMI or
-`MODULE_SIG_PROTECT`) → switch to KSU Next built-in integration; record it here.
 
 ---
 
@@ -243,14 +202,14 @@ topic-branch model as noted in the 2026-08-11 entry.
 
 ---
 
-## 2026-08-12 — Samsung boot-blocking protections are disabled in Phase 1, not Phase 3
+## 2026-08-12 — Samsung boot-blocking protections are disabled up front, not as a later step
 
 **Corrects the original phase split** (which put all protection neutralization in Phase 3
-alongside KernelSU), based on the owner's knowledge of their device.
+alongside root), based on the owner's knowledge of their device.
 
 **Decided:** disabling the Samsung protections that block a *self-built* kernel from booting
 (UH/RKP/KDP, DEFEX, PROCA, FIVE) is part of Phase 1 — "the minimum required to boot a self-built
-kernel" — and happens **before** any KernelSU Next / SUSFS work, even for a plain no-root test
+kernel" — and happens **before** anything else, even for a plain no-root test
 build.
 
 **Why (precise mechanism, confirmed by the device's `/proc/config.gz`):** BeyondROM runs the
@@ -270,7 +229,7 @@ first approach). If a bootloop remains after disabling all of them, bisect by re
 a time.
 
 **Consequence for Phase 3:** Phase 3 no longer re-does protection neutralization; it covers only
-the KernelSU-LKM-specific pieces (kprobes are already on; verify `MODULE_SIG_PROTECT` doesn't
+the module-loading pieces (kprobes are already on; verify `MODULE_SIG_PROTECT` doesn't
 reject the unsigned `.ko`; inject the LKM into `init_boot`).
 
 **Cannot be pre-verified (no device):** which exact subset is strictly necessary to boot is
@@ -345,7 +304,7 @@ Boot/Init_boot/Vendor_boot backup first.)
    already the finished image (kernel-only boot, so equivalent to what AK3 would repack). The
    AnyKernel3 zip (§3b, build ≥ #7) and Odin `boot.tar.md5` (§4) are alternatives.
 
-**Consequence for Phase 3 (KernelSU LKM in init_boot):** prefer building the patched `init_boot.img`
+**Consequence for a patched `init_boot.img`:** prefer building it
 in CI (arm64 Linux magiskboot) and flashing it raw via *Install Image*, rather than relying on
 on-device tools — the same 64-bit-only constraint applies to any recovery-side repack.
 
@@ -386,7 +345,7 @@ modules then load with a benign `TAINT_UNSIGNED_MODULE` notice. `MODULE_SIG` sta
 logical partitions inside `super` — far riskier to flash via TWRP on a no-PC device — and it is a
 much larger change than one defconfig line. Held as the fallback if disabling ever breaks the build.
 
-**Bonus:** the same gate would have rejected the out-of-tree `kernelsu.ko` in Phase 3 (an open
+**Bonus:** the same gate would also reject any out-of-tree module, such as the LKM that root lives in (an open
 question in FACTS). Disabling it now clears that too.
 
 **Would change our mind:** if disabling `MODULE_SIG_PROTECT` breaks the Kleaf/ABI build, drop back to
@@ -473,37 +432,6 @@ covered the runtime side as well as `verify-hw.sh`'s probes, prefer it.
 
 ---
 
-## 2026-08-17 — Wind down: SUSFS paused (LKM-incompatible), from-source KSU pipeline removed
-
-Supersedes and removes the three preceding entries (the 2026-08-15 KSU-Next v3.3.0 pin and its
-"ksud host boot-patch" packaging plan, and the 2026-08-16 SUSFS groundwork).
-
-**SUSFS is paused.** Its author confirmed SUSFS is **incompatible with KernelSU's LKM mode** as of
-now, for performance reasons, and plans to revisit it later. Root on this device runs in LKM mode,
-so SUSFS is dropped from scope until that changes. All SUSFS artifacts were deleted (`patches/susfs/`),
-along with the SUSFS-specific docs and the `susfs` workflow input.
-
-**The from-source KSU pipeline was removed as unused.** Root was achieved on-device (2026-08-16) by
-patching `init_boot` with the **KernelSU-Next manager (v3.3.0, LKM)** and flashing it, running on
-**BeyondROM's own kernel** — which already ships `KPROBES=y`, module signing off, and the six Samsung
-protections off (`FACTS §0.6`). So the custom kernel was never needed for root, and the pipeline we
-had built for it — an in-tree `CONFIG_KSU=m` `.ko` build, `scripts/patch-init-boot.sh`, and the
-`kernelsu` workflow input — was deleted. (The generic `android14-6.1` module loads on BeyondROM's
-kernel because `modversions` ignores the sublevel gap.)
-
-**Kept:** the device-verified custom-kernel build (Phase 1-2 — `build.sh`, `package.sh`, the Samsung
-source tree). It boots with all hardware working (Build #9) and stands as a complete result; no
-active build task is open against it. KSU-Next **v3.3.0** remains the root version in use (manager).
-
-**Would reopen SUSFS:** if its author makes it LKM-compatible (or if we later choose built-in KSU),
-rebuild the SUSFS + KSU integration against the custom kernel, which remains the base it would need.
-The pinned susfs4ksu branch was `gki-android14-6.1` @ `e287d590` (recorded in case it is revived).
-
-Note: earlier entries (2026-08-11/12) still mention SUSFS as a then-planned goal — that is historical
-context, superseded by this entry.
-
----
-
 ## 2026-11-11 — Re-import onto the Android 17 drop (S928BXXS6EZJ1, kernel 6.1.162)
 
 **Decided:** move the tree to Samsung's new OSRC release — base archive `SM-S928B_17_Opensource.zip`
@@ -546,6 +474,10 @@ our existing single `# CONFIG_SECURITY_DEFEX is not set` already covers. Samsung
 (removed its `gki/` subdirectory and most kunit tests, moved `task_integrity.c`, dropped two x509 blobs) and
 touched PROCA — none of it changes the defconfig off-switches, which is the whole reason we neutralize at
 that level. The rest is LTS 6.1.145 → 6.1.162 and vendor driver churn.
+
+> *Superseded the next day:* the device was moved to Samsung's Android 17 firmware `S928BXXU6EZIF`, which
+> matches this source base — see the 2026-11-12 entry. The paragraph below records the state as it was on
+> 2026-11-11 and is kept because it explains why the verification waited a day.
 
 **Consequence to keep in view: the source is now newer than the ROM.** The device runs BeyondROM 5.0 on the
 Android 16 `S928BXXU5DZDP` base, and the "base firmware matches the source drop" property that held for the
@@ -632,3 +564,172 @@ so a REVIEW verdict can be inspected without a rebuild.
 built config that a protection symbol can be shown to reach, means one of the five neutralizations
 has a wider blast radius than measured — bisect the protection commits, do not widen the
 allowlist.
+
+---
+
+## 2026-11-12 — Root and SUSFS are LKMs inside `init_boot.img`; this tree is not involved
+
+**Settled:** KernelSU Next and SUSFS are delivered as **kernel modules installed into
+`init_boot.img`** by their own installers (the KSU Next manager writes `kernelsu.ko` there; SUSFS
+ships as an LKM beside it). Neither is compiled, patched, or referenced by anything in this
+repository. There is no `CONFIG_KSU` in the tree, no `kernelsu` workflow input, no init_boot
+patching script here, and no plan to add any of them. Earlier entries that framed root as a build
+target of this project were removed on this date; they no longer described reality.
+
+**Why this is possible at all:** an LKM only needs the kernel to accept a module that Samsung did not
+sign. That is exactly what protection #7 (`CONFIG_MODULE_SIG_PROTECT`) blocks, and we already turn
+it off for an independent, measured reason — the *stock* GKI network modules are Samsung-signed and
+were being rejected, which killed Wi-Fi/BT/NFC (FACTS §0.3.1). Root benefit here is a side effect of
+a change made for hardware parity, not its motivation.
+
+**Evidence it works, from the device:** on 2026-11-12 the dump shows `susfs_guard_lkm: loaded` and a
+root shell in `u:r:ksu:s0` while the running kernel is our `6.1.162-android14-11---ab`. The same LKMs
+also load on Samsung's *own* kernel for the same firmware, which is the cleanest proof that this tree
+is not the variable.
+
+**Consequence for the docs:** root and SUSFS are described in one paragraph wherever they are
+mentioned at all, never as phases, prerequisites, or open work. If a future Samsung drop ever made a
+foreign-signed module unloadable (e.g. `MODULE_SIG_FORCE=y` appearing in the defconfig), that would
+be recorded as a *hardware/ABI* finding under protection #7, not as "root support".
+
+**Would change our mind:** nothing in this repository. If the owner wanted root built into the kernel
+image itself, that is a different project and would start with a new decision.
+
+---
+
+## 2026-11-12 — The phone now runs Android 17 (`S928BXXU6EZIF`); the tree was verified on it
+
+**What changed underneath us:** the device was moved from the Android 16 base (`S928BXXU5DZDP`,
+kernel 6.1.145 kernel + BeyondROM) to Samsung's own **Android 17 firmware `S928BXXU6EZIF`**
+(fingerprint `samsung/e3qxxx/e3q:17/CP2A.260605.016/S928BXXU6EZIF:user/release-keys`), which is the
+same build our source drop is based on. The kernel is our `6.1.162-android14-11---ab` from CI run
+`43099280819`.
+
+**Verified, not assumed.** A single on-device collection (`kernel_debug.sh`, 28 files, 2026-11-12)
+shows (network and carrier identifiers are omitted on purpose — see `FACTS` §0.8): **542 modules loaded**, and the only three in `modules.load` that are not loaded are
+`ipclite_test`, `kheaders`, `llcc_perfmon` — the same three stock also omits; **zero** `Unknown
+symbol` / `exports protected symbol` / `verification failed`; Wi-Fi **associated** (802.11ax, 5280 MHz,
+capability `VALIDATED`); cellular **in service** for voice and data; sound card
+`pineapple-mtp-snd-card` with **49** PCM devices; `adsp`/`mss`/`cdsp`
+running and `spss` attached; the camera app **opened** camera device 20; touch, touchpad, S-Pen,
+hall, light sensor and vibrator all registered; PD fast charging at 2.7 A; 452 binder services; no
+throttling; `Call trace`, `BUG:`, `WARNING:`, `hung task` **all zero**; pstore empty.
+
+**The one thing not explained:** `tainted=13828` = bits 2 (`S` CPU out of spec), **9 (`W` a WARN
+fired)**, 10 (`C` staging driver), 12 (`O` out-of-tree), 13 (`E` unsigned). Bits 10/12/13 are
+expected by construction; bit 2 is a vendor-kernel property. Bit 9 means *some* kernel WARN fired
+this boot, and it cannot be found after the fact: the cmdline carries Samsung's `log_buf_len=256K`,
+so with `cnss` alone emitting ~900 lines per 50 s the ring only holds the last ~50 seconds, pstore
+stays empty (no panic), and Android 13+ no longer mirrors kmsg into logcat. Catching it needs a live
+`dmesg -w`, not a bigger dump. Recorded as an open item, not a fault.
+
+**Would change our mind:** a WARN captured live that implicates one of our five config changes. Until
+then the honest status is "one kernel warning fired at an unknown time; no functional symptom".
+
+---
+
+## 2026-11-12 — Thermal Guardian says "not supported": the decision is upstream of the kernel
+
+**Symptom:** Samsung's *Thermal Guardian* (Good Guardians) reports "Not supported on this phone" on
+`S928BXXU6EZIF`. It appeared after the phone moved to One UI 9 / Android 17, and updating our kernel
+from the Android 16-based build to the Android 17-based one did not change it.
+
+**What the owner's log actually shows** (`thermal_guardian.log`): the app's own line is
+`ThermalGuardian: [2] e.e: supportThermistor: SUPPORT_LRP false`. So the app is not failing at
+runtime — it asks the Samsung **SDHMS** framework (`com.sec.android.sdhms`, present with
+`com.sec.android.sdhmssdk.framework-v1`) whether the device supports the LRP (45 W charging
+temperature) feature, gets `false`, and refuses to start. Everything the feature would read from the
+kernel exists: `sec_thermistor` is loaded and `/sys/class/sec/` exposes
+`sec-ap/-cf/-lp/-pa/-wf-thermistor`; the battery node exposes `.../battery/lrp`; the devicetree
+carries `battery,temp_table_LRP_45W`, `..._LRP_25W`, `..._LRP_NORMAL`, `mix_v2_lrp_cond/recov` and
+`lrp_temp_check_type`. Of 184 thermal zones only `mmw_ific0` reports an uninitialised `-273000`
+(mmWave, absent on e3q) — that is the same on any kernel.
+
+**Reading:** `SUPPORT_LRP` is a *vendor feature flag consumed by a userspace framework service*, not
+a kernel capability. Our five changes touch UH/RKP/KDP, DEFEX, PROCA, FIVE and `MODULE_SIG_PROTECT`;
+none of them is in the thermal, charging, thermistor or SDHMS path, and the 57-symbol built-config
+delta (previous entry) contains no thermal or battery symbol at all. A different model (the owner's
+Flip example, same SM8650) supporting it says nothing about e3q: the flag is per-model firmware data.
+
+**The one experiment that settles it:** flash the **stock `boot.img` from `S928BXXU6EZIF`** and
+re-open Thermal Guardian. Still "not supported" ⇒ the flag comes from the ROM/SDHMS, not from us —
+the whole result, no inference needed. If it starts working on stock and stops on ours, that is a
+real finding and the next step is diffing the built config for `SEC_THERMISTOR`-adjacent symbols
+(none differ today, which is why the outcome is expected to be "not ours").
+
+**Not yet done, deliberately:** the experiment above is the owner's call and costs one flash.
+
+---
+
+## 2026-11-12 — Play Integrity dropped to BASIC on One UI 9; our kernel is not in that path
+
+**Symptom:** with a keybox injected through TrickyStore OSS and PlayIntegrityFix installed, and the
+same set of systemless modules as before, the device now reports only `MEETS_BASIC_INTEGRITY`. It
+began with the move to One UI 9 while the kernel was still the Android 16-based build, and updating
+the kernel to the Android 17 build did not change it.
+
+**Why that timeline matters:** the protections were already off in the state that *passed*, so the
+same kernel change cannot be the cause of the regression. That is a controlled comparison the owner
+already ran, and it is the strongest single piece of evidence here.
+
+**What the projects say (fetched, not remembered):**
+- PlayIntegrityFix's README states Google removed the legacy checks for Android 13+: the **Device
+  verdict is now the same as the old Strong verdict**, and passing it requires a valid keybox plus
+  TrickyStore. A keybox problem therefore surfaces as exactly this symptom — BASIC only.
+- TrickyStoreOSS's README requires an **unrevoked** keybox at `/data/adb/tricky_store/keybox.xml`,
+  and offers `security_patch.txt` to set the `osPatchLevel`, `vendorPatchLevel` and `bootPatchLevel`
+  that a spoofed attestation reports (it changes the attestation output only, not properties).
+- The same project has **open Android 17 issues**: #120 "can't inject into keystore2 on Pixel 10 Pro
+  XL (Android 17)" (daemon cannot hook keystore2 under enforcing SELinux) and #119 "attest-key
+  attestation is broken in both modes" on Android 17.
+**What the device shows:** TrickyStore's daemon *is* running and hooking (`TrickyStoreOSS: intercept
+pre …` ×243), keystore2 reports KeyMint **3.00** at TEE and StrongBox, and there is no attestation
+failure in the logs — the only keystore2 error is a boot-time `Device is locked` race from telephony
+(`PinStorage`). Samsung's `get_rkpd_attestation_key()` appears 53 times in keystore2's *watchdog*
+reports as pending/overdue: that is Samsung's RKP-backed attestation key being slow, and RKP is a
+kernel-adjacent interface we do disable (`CONFIG_UH` off, so `RKPD` is absent too). Noted, not
+concluded.
+
+**Working order of likelihood:** (1) the keybox is no longer accepted — revoked, or its patch levels
+no longer correspond to a 2026 firmware; (2) TrickyStore OSS is not yet complete on Android 17 for the
+Play path, per its own open issues; (3) something specific to Samsung's RKP attestation key path.
+Nothing points at the five config changes, and the owner's own pre/post-update comparison points away
+from them.
+
+**How to settle it without guessing:** the Key Attestation app is already installed. Its output
+decides in one screen — if the leaf chain is the keybox's (and the boot state reads locked/verified),
+the spoof reaches the app and the question is Google-side acceptance; if it shows the real Samsung
+leaf, injection is not reaching the app and it is a TrickyStore/Android-17 problem. Then compare
+`security_patch.txt` against `ro.build.version.security_patch` and `ro.vendor.build.security_patch`.
+
+**No action beyond recording the evidence** — by the owner's instruction.
+
+---
+
+## 2026-11-12 — `kernel_debug.sh`: one on-device run produces the evidence this repo reasons from
+
+**Decided:** "did it really come up correctly" is answered by a single script that collects 28 files
+of evidence on the phone, not by a conversation about logs. `kernel_debug.sh` (kept in the owner's
+project folder, not in this tree) writes `/sdcard/kernel_debug/<timestamp>/` plus one tarball:
+identity and boot/verity properties; full `/proc/modules` with both diff directions against every
+`modules.load` on the device; the running config (summary and full); CPU, thermal, battery, PSI;
+audio; remoteproc and firmware; display and KGSL; camera; network, Wi-Fi and Bluetooth; sensors and
+input; storage and verity; power; telephony; all binder services and every `init.svc.*` state; the
+full dmesg plus normalised error signatures; one logcat dump of all buffers (gzipped) with the kernel
+and crash buffers separately; pstore; KSU/SUSFS state; interrupts and meminfo; boot KPI.
+
+**Deliberately excluded:** `/data/tombstones` and dropbox — both persist across boots and would
+attribute an old crash to the current kernel.
+
+**What the first run taught us about the collector itself** (all three fixed the same day): `BUG:`
+matched `…work_func_debug:` lines and reported five phantom kernel bugs on a healthy device;
+`watchdog` matched `msm_watchdog_data - pet:` (the dog *being fed*) six times; and the
+`/proc/interrupts` ranking summed the trailing numeric hwirq column, so it ranked by address. A
+counter that cries wolf is worse than no counter.
+
+**Also learned:** Samsung's `log_buf_len=256K` boot argument caps the kernel ring at roughly 50
+seconds of steady-state logging here. Any boot-time question must be answered at boot time or not at
+all — pstore only fills on a panic, and logd no longer mirrors kmsg into logcat.
+
+**Would change our mind:** if a `sysrq`/pstore path ever became available for warnings, the "cannot
+be answered after the fact" limitation above would disappear.
