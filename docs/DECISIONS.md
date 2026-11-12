@@ -515,6 +515,10 @@ protections off in the built kernel, and every flashable artifact produced —
 `boot.img` 37,290,000 B, `boot.tar.md5` 37,294,123 B, `e3q-kernel-20261111-AK3.zip` 18,233,912 B,
 `e3q-modules-20261111.zip` 79,541,991 B. Nothing from this build has been on the device yet.
 
+> *Superseded later the same day* by the entry below: with the firmware's own config in hand the
+> difference is 48 symbols and **zero** outside the protection family. The "57, nine attributed"
+> analysis below was correct against the Android 16 baseline but is no longer the operative number.
+
 **The whole-config gate, measured.** The built config differs from the committed stock baseline
 (`S928BXXU5DZDP`, kernel 6.1.145) by **57 symbols**. 48 are the protection family we neutralize
 (UH/RKP/KDP, DEFEX, PROCA, FIVE, GAF, MODULE_SIG_PROTECT and the INTEGRITY/SIGNATURE cascade
@@ -733,3 +737,62 @@ all — pstore only fills on a panic, and logd no longer mirrors kmsg into logca
 
 **Would change our mind:** if a `sysrq`/pstore path ever became available for warnings, the "cannot
 be answered after the fact" limitation above would disappear.
+
+---
+
+## 2026-11-12 — The stock Android 17 config came out of the firmware's own `boot.img`
+
+**What arrived:** the unmodified Samsung boot image for `S928BXXU6EZIF`
+(`Beyond_ROM_OneU9_A17_EXIF_original_boot.img`, 96 MiB partition dump, sha256 `b9832645…37500`). Its
+kernel is `6.1.162-android14-11-34343818-abS928BXXU6EZIF` — Samsung's own build, same sublevel as ours,
+protections compiled **on** (`UH`, `RKP`, `KDP`, `SECURITY_DEFEX`, `PROCA`, `FIVE`,
+`MODULE_SIG_PROTECT` all `=y`).
+
+**Decided: the parity baseline is now taken from the firmware image, not from a device.** Boot header
+v4, `kernel_size` 38,140,416, `ramdisk_size` 0, kernel at offset 4096 — so
+`extract-ikconfig` on the sliced payload yields the config Samsung compiled. Committed as
+`docs/baseline/config-S928BXXU6EZIF.stock` (6,139 symbols) and made the script's default with
+`BASELINE_KVER=6.1.162`. The Android 16 file stays as history; passing it explicitly now produces a
+misleading STRICT verdict, which the baseline README warns about.
+
+**Why this is better than the old capture:** the August baseline came from `/proc/config.gz` on a
+running device — accurate, but entangled with whatever firmware and userspace were installed at that
+moment. The new one is the vendor's own build output for a known build string. No device, no state.
+
+**The result, which is the strongest statement this project can make:**
+
+| | |
+|---|---|
+| Differing symbols | **48** |
+| Outside the protection family | **0** |
+| Symbols we add | **none** |
+| Symbols stock has and we lack | 42, all protection sub-options |
+
+So "we compile Samsung's source and change only the protections" is no longer a claim about a
+defconfig diff — it is a measurement across every resolved symbol. It also retires the earlier
+"57 symbols, 9 attributed to Samsung" analysis: those nine came from comparing against the Android 16
+config and vanish against the correct one.
+
+**Two side findings, both acted on:**
+
+1. **`os_patch_level` is a moving firmware value.** The Android 16 image declares `2026-04`, the
+   Android 17 image `2026-09`; `package.sh` had carried the older number forward. Corrected to
+   `2026-09`, with the reason in the file. Nothing observed breaks because of it on an unlocked,
+   patched-vbmeta device — which is precisely why it would have gone unnoticed until something started
+   checking.
+2. **The payload is 856,064 bytes smaller than stock** (37,284,352 vs 38,140,416). That is the
+   protection code we do not compile — the first quantitative confirmation that the five commits
+   *remove* code rather than merely re-point symbols.
+
+**Consequences beyond the parity gate:**
+
+- **Thermal Guardian**: the thermal and charger/battery sections of the config are *identical* to
+  stock — 17 thermal symbols, 43 charger symbols, zero differences. Combined with the SDHMS flag the
+  app logs (`SUPPORT_LRP false`), the kernel is out of the picture as far as a config difference can
+  put it.
+- **Play Integrity**: a Samsung-signed stock kernel for the same firmware is now on hand, so
+  "stock kernel vs ours, same ROM, same modules, same keybox" is one flash away. That is the cleanest
+  experiment available and it costs less than any of the speculative paths.
+- **Module ABI**: stock and ours share `6.1.162-android14-11`; only the SCM build token differs, which
+  `same_magic()` skips when CRCs are present. The device already proved this by loading the ROM's
+  modules and a third-party LKM.

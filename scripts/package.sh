@@ -19,7 +19,10 @@
 # Boot image recipe — every value here is transcribed from docs/FACTS.md §0.6, which was
 # derived by parsing the owner's real stock boot.img (captured 2026-08, kept off-device):
 #   header_version 4 · kernel-only (ramdisk_size=0) · os_version 14.0.0 ·
-#   os_patch_level 2026-04 · empty cmdline · SEANDROIDENFORCE appended after the kernel.
+#   os_patch_level 2026-09 · empty cmdline · SEANDROIDENFORCE appended after the kernel.
+#   (os_patch_level is read out of the *current* firmware's boot.img, not carried over from an
+#    older one: the Android 16 image said 2026-04, the Android 17 image says 2026-09 — verified by
+#    parsing both headers, FACTS §0.6.)
 # The stock kernel payload is an UNCOMPRESSED arm64 Image (starts with the "MZ" EFI magic),
 # so we feed out/dist/Image, not a compressed variant — matching the stock structure.
 #
@@ -44,7 +47,7 @@ MKBOOTIMG="$KP/tools/mkbootimg/mkbootimg.py"
 #     source drop changes the stock partition, re-parsed from the owner's images). ---
 HDR_VERSION=4
 OS_VERSION="14.0.0"
-OS_PATCH_LEVEL="2026-04"
+OS_PATCH_LEVEL="2026-09"
 SEANDROID="SEANDROIDENFORCE"
 
 # --- Pre-flight: refuse to package a missing or broken build, with a clear reason. ---

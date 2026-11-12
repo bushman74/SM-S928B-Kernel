@@ -429,12 +429,39 @@ optional. The workflow caches `kernel_platform/prebuilts/` so the ~6 GB fetch is
 | Does the installed firmware allow a self-built image? | **YES** — a kernel signed by nobody boots on this unlocked unit, and the running kernel is ours (§0.7). What the props *say* (`verifiedbootstate=green`, `flash.locked=1`) is spoofed by the root setup, so treat the fact "it boots" as the evidence, not the properties. *(resolved)* |
 | KMI / Android version string | **`android14-6.1`** (`common/build.config.constants:1` and `msm-kernel/build.config.constants:1`, `BRANCH=android14-6.1`). The KMI generation GKI module-ABI compatibility keys on. (Platform is Android 17, but the KMI generation is android14-6.1 — the new drop did not move it.) *(resolved)* |
 
+**Measured again on the Android 17 firmware (2026-11-12).** The unmodified Samsung `boot.img` that the
+ROM ships (`Beyond_ROM_OneU9_A17_EXIF_original_boot.img`, 96 MiB partition dump, sha256
+`b9832645…37500`) parses as:
+
+| Field | Stock Android 17 | Ours (CI run `43099280819`) |
+|---|---|---|
+| header | v4, size 1584 | v4, size 1584 — identical |
+| `kernel_size` | 38,140,416 | 37,284,352 (856,064 B smaller: the protection code we do not compile) |
+| `ramdisk_size` | 0 (kernel-only) | 0 — identical |
+| `os_version` | `0x1c0001a9` → Android 14.0.0, patch **2026-09** | same 14.0.0, patch was 2026-04 → **fixed in `package.sh`** |
+| `SEANDROIDENFORCE` | at kernel_end + 1536 (page-aligned) | at kernel_end + 1536 — **same layout** |
+| `SignerVer02` | present, 512 B | absent — we have no Samsung key, and an unlocked bootloader does not check it |
+| `AVB0`/`AVBf` | present (vbmeta + footer at partition end) | absent — the firmware's vbmeta is what governs |
+
+Two findings came out of that comparison. The kernel payload is an uncompressed arm64 `Image`
+starting with the `MZ` EFI magic in both cases, so `package.sh` feeding `out/dist/Image` is right.
+And the header's `os_patch_level` is a *moving* firmware value, not a constant: it said `2026-04` on
+the Android 16 image and `2026-09` on the Android 17 one, and our recipe had carried the older number
+forward. It is corrected, because a stale patch level in the boot header is the kind of quiet
+mismatch that only bites when something starts checking it.
+
+**The kernel the stock image carries identifies itself as** `6.1.162-android14-11-34343818-abS928BXXU6EZIF`
+(built by Samsung with clang `r487747c`, `+lgo +bolt +lto`, same sublevel as ours). Its `.config` is
+inside the image and is now `docs/baseline/config-S928BXXU6EZIF.stock` — the reference that makes the
+whole-config gate exact instead of approximate (§0.8).
+
 **Our `boot.img` rebuild recipe (from parsing the owner's stock images, captured in the Android 16 era):** the stock
-`boot.img` is header **v4**, kernel-only (`ramdisk_size=0`), `os_version 14.0.0`, `os_patch_level 2026-04`,
+`boot.img` is header **v4**, kernel-only (`ramdisk_size=0`), `os_version 14.0.0`, `os_patch_level 2026-09`
+(the Android 16 image said 2026-04 — see the measurement table above),
 empty cmdline; the real kernel cmdline lives in `vendor_boot.img`
 (`video=vfb:… printk.devkmsg=on firmware_class.path=/vendor/firmware_mnt/image bootconfig loop.max_part=7`),
 which we keep stock. So `scripts/package.sh` builds our boot image as
-`mkbootimg --header_version 4 --os_version 14.0.0 --os_patch_level 2026-04 --kernel <our Image> -o boot.img`
+`mkbootimg --header_version 4 --os_version 14.0.0 --os_patch_level 2026-09 --kernel <our Image> -o boot.img`
 then appends the `SEANDROIDENFORCE` footer. **No stock `boot.img` is needed in CI** — these header values are
 the only inputs, and they are recorded here. (`init_boot.img` = kernel-less, lz4 ramdisk ~1.44 MB carrying the
 generic ramdisk + the owner's Magisk, which is where a root LKM such as KernelSU's is installed.)
@@ -535,6 +562,7 @@ One run of `kernel_debug.sh` (28 files, `HANDBOOK` §16) on the Android 17 firmw
 |---|---|
 | Kernel running | `6.1.162-android14-11---ab`, uptime 2091 s, `tainted=13828` (§16.2 decodes it) |
 | Protections in the running config | `UH`, `SECURITY_DEFEX`, `FIVE`, `MODULE_SIG_PROTECT`, `MODULE_SIG_FORCE` = *not set*; `RKP`/`KDP`/`PROCA` **absent** because `RKP`/`KDP` `depends on UH` and `PROCA` `depends on FIVE` — off in the cleanest possible way (`HANDBOOK` §16.3) |
+| Config vs the firmware's own kernel | **48 symbols differ, every one in the protection family, and we add none** — measured 2026-11-12 against `docs/baseline/config-S928BXXU6EZIF.stock`, extracted from the stock `boot.img` of the same firmware. The earlier "57, with 9 unexplained" figure was an artifact of comparing against the Android 16 config and is superseded. |
 | Modules | **542 loaded**; `in modules.load` = 411, `listed but not loaded` = **3** — `ipclite_test`, `kheaders`, `llcc_perfmon`, the same three stock omits. `module load errors in dmesg: (none)` — no `Unknown symbol`, no `exports protected symbol`, no `vermagic` complaint |
 | Module ABI across the drop | a third-party KMI-matched LKM loads (`susfs_guard_lkm`), so vermagic + CRCs match |
 | Wi-Fi | **associated** — 802.11ax, 5280 MHz, RSSI −61, 288/864 Mbps, `VALIDATED` capability (internet actually flows). The SSID and the LAN address are deliberately **not** written down here: they identify the owner's network and this file is published. |
@@ -591,12 +619,16 @@ the same conclusion; §0.8 is the same experiment one vendor drop later.
 - **`tainted` bit 9 (`W`) — a `WARN` fired at an unknown time this boot** (§0.8 note 1). Not findable
   retroactively (256 KB ring, empty pstore, no kmsg mirroring). Needs a live `dmesg -w`; no symptom.
 - **Thermal Guardian reports "Not supported on this phone"** — the app's own log names the decision
-  (`supportThermistor: SUPPORT_LRP false`, i.e. a Samsung SDHMS vendor flag), and every kernel-side
-  input it could need is present (thermistors, `battery/lrp`, DT LRP temp tables). One flash of the
-  stock `boot.img` settles whether it is ours (`DECISIONS.md` 2026-11-12).
+  (`supportThermistor: SUPPORT_LRP false`, i.e. a Samsung SDHMS vendor flag); every kernel-side input
+  it could need is present (thermistors, `battery/lrp`, DT LRP temp tables); and the *config* is
+  identical to stock where it matters: 17 thermal symbols and 43 charger/battery symbols, **zero
+  differences** against `config-S928BXXU6EZIF.stock` (2026-11-12). The stock `boot.img` is now on
+  hand, so the one-flash A/B that settles it is cheap (`DECISIONS.md` 2026-11-12).
 - **Play Integrity returns only `MEETS_BASIC_INTEGRITY` on One UI 9** — began before the kernel was
   updated, so the five protection changes are excluded by the owner's own timeline; the Device
-  verdict now equals the old Strong verdict and requires an accepted keybox. Evidence and the test
-  that would settle it: `DECISIONS.md` 2026-11-12.
+  verdict now equals the old Strong verdict and requires an accepted keybox. The firmware's own
+  (Samsung-signed) `boot.img` is now available, so `stock kernel vs ours on the same ROM` is one
+  flash away — the cleanest experiment nobody has run yet. Evidence and the tests that would settle
+  it: `DECISIONS.md` 2026-11-12.
 - Bazel `_dist` label (first bullet above) is still `TBD`; nothing depends on it, because
   `build_with_bazel.py` is the documented entry and CI uses it.

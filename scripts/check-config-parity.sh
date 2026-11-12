@@ -11,11 +11,12 @@
 # subsystem, not just the ones we thought to check. It would flag, e.g., a lost CONFIG for a
 # codec, a sensor, a filesystem, or a netdev the moment it diverged from stock.
 #
-# PROVENANCE — read this before acting on a PASS or a REVIEW. The committed baseline was
-# captured from a device running one specific firmware (docs/baseline/README.md). Strict
-# parity only means something while the tree we compile is the kernel that firmware shipped.
-# Once the source moves to a newer Samsung drop, a difference can be Samsung's own (LTS
-# backports, new Kconfig defaults) rather than ours, and no baseline can attribute it. So:
+# PROVENANCE — read this before acting on a PASS or a REVIEW. The committed baseline is the stock
+# config of one specific firmware, extracted from that firmware's own boot.img
+# (docs/baseline/README.md). Strict parity only means something while the tree we compile is the
+# kernel that firmware shipped. Once the source moves to a newer Samsung drop, a difference can be
+# Samsung's own (LTS backports, new Kconfig defaults) rather than ours, and no baseline can
+# attribute it. So:
 #
 #   tree version == BASELINE_KVER -> STRICT: any non-allowlisted difference FAILS.
 #   tree version != BASELINE_KVER -> REVIEW: differences are listed and classified, the run
@@ -39,11 +40,12 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 CFG="${1:?usage: check-config-parity.sh <config> [baseline]}"
-BASE="${2:-$HERE/../docs/baseline/config-S928BXXU5DZDP.stock}"
+BASE="${2:-$HERE/../docs/baseline/config-S928BXXU6EZIF.stock}"
 
-# Kernel version the committed stock baseline was captured from (firmware S928BXXU5DZDP,
-# Android 16). Keep this in lockstep with the baseline file.
-BASELINE_KVER="6.1.145"
+# Kernel version the committed stock baseline belongs to (firmware S928BXXU6EZIF, Android 17).
+# Keep this in lockstep with the baseline file — see docs/baseline/README.md for how it was obtained
+# (extracted from the firmware's own boot.img, not captured off a device).
+BASELINE_KVER="6.1.162"
 PROTECTIONS="UH RKP KDP SECURITY_DEFEX PROCA FIVE MODULE_SIG_PROTECT"
 
 # Allowlist: the protection roots AND everything they select / depend on (the cascade),
@@ -139,9 +141,10 @@ fi
 echo ""
 echo "REVIEW (not a failure): the baseline is from kernel $BASELINE_KVER, this tree is"
 echo "      ${TKVER:-unknown}. Non-protection differences above cannot be attributed to us versus"
-echo "      Samsung's own source moving — Samsung changed its defconfig in this drop (see"
-echo "      docs/FACTS.md §0.1 and docs/DECISIONS.md 2026-11-11), and LTS backports add symbols."
+echo "      Samsung's own source moving — the vendor changes its defconfig between drops and LTS"
+echo "      backports add symbols (see docs/FACTS.md §0.1 and docs/DECISIONS.md)."
 echo "      The protections are all off, which is the part this gate exists to guarantee."
-echo "      To restore STRICT: capture /proc/config.gz from a device on firmware matching this"
-echo "      source, commit it under docs/baseline/, and set BASELINE_KVER accordingly."
+echo "      To restore STRICT: take the stock config of firmware matching this source — from the"
+echo "      firmware's own boot.img (extract-ikconfig) or /proc/config.gz on a stock device — commit"
+echo "      it under docs/baseline/, and set BASELINE_KVER accordingly."
 exit 0

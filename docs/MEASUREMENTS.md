@@ -110,3 +110,52 @@ lesson is recorded in `HANDBOOK` §16.5 because a counter that cries wolf costs 
 Same conclusion as 2026-08-15, one vendor drop later: the build behaves like the stock kernel for
 every subsystem a dump can see. The two things it cannot see — a kernel `WARN` at an unknown time
 (taint bit 9) and anything needing ears or eyes — are named in `FACTS` §0.8 rather than smoothed over.
+
+---
+
+## 2026-11-12 — Config A/B against Samsung's own kernel (not a device capture)
+
+**Setup.** The firmware's unmodified `boot.img` for `S928BXXU6EZIF` became available
+(`Beyond_ROM_OneU9_A17_EXIF_original_boot.img`, sha256 `b9832645…37500`, 96 MiB partition dump). Its
+kernel identifies itself as `6.1.162-android14-11-34343818-abS928BXXU6EZIF`; `extract-ikconfig` pulls
+the config Samsung compiled into it. That is a stricter reference than the `/proc/config.gz` capture
+used in August — it is the vendor's own build output, with no device state involved.
+
+**Method.** Whole-config comparison, every symbol, exact values
+(`docs/baseline/config-S928BXXU6EZIF.stock` vs the config extracted from our CI `Image`).
+
+### Result
+
+| | Count |
+|---|---|
+| Symbols in the stock config | 6,139 |
+| Symbols in ours | 6,097 |
+| Differing symbols | **48** |
+| …of which outside the protection family | **0** |
+| Symbols stock has that we do not | 42 — every one a protection sub-option (`FIVE_*`, `PROCA_*`, `SECURITY_DEFEX_*`, `GAF_V*`, `KDP_*`, `RKP_TEST`, `INTEGRITY_*`, `SIGNATURE`, …) |
+| Symbols we have that stock does not | **none** |
+
+The 48 are exactly: `UH`, `KDP` (+`_CRED`, `_NS`, `_TEST`), `RKP` (+`_TEST`), `SECURITY_DEFEX` (+its
+`_USER`/`_IMR_V2`/`_LINK_PROTECTION`/`_GKI`/`_NOBOOTPART`/`_SINGLE_FILE`/`_DTM*`/`_SEC_FACTORY`
+sub-options), `PROCA` (+`_S_OS`/`_GKI_10`/`_CERTIFICATES_*`/`_DEBUG`/`_CERT_USER`), `FIVE` (+`_GKI_10`/
+`_TRUSTED_KEYRING`/`_DEBUG`/`_DEFAULT_HASH*`/`_CERT_USER`), `GAF` (+`_V3..V6`), `MODULE_SIG_PROTECT`,
+and the `INTEGRITY_SIGNATURE`/`INTEGRITY_ASYMMETRIC_KEYS`/`INTEGRITY_TRUSTED_KEYRING`/`SIGNATURE`
+cascade that `FIVE` selects.
+
+This supersedes the "57 symbols, 9 attributed to Samsung" figure from earlier the same day: those nine
+were an artifact of comparing against the **Android 16** config, and disappear entirely against the
+Android 17 one. The gate is back in STRICT mode (`BASELINE_KVER=6.1.162`) and passes.
+
+### Boot image structure, stock vs ours
+
+| | Stock | Ours |
+|---|---|---|
+| header | v4, 1584 B | v4, 1584 B |
+| kernel payload | 38,140,416 B, uncompressed `Image` (`MZ`) | 37,284,352 B, same format |
+| ramdisk | 0 | 0 |
+| `SEANDROIDENFORCE` | kernel_end + 1536, page-aligned | kernel_end + 1536 — same layout |
+| `SignerVer02` / AVB | present | absent by design (no key; firmware's vbmeta governs) |
+| `os_patch_level` | 2026-09 | was 2026-04 → corrected |
+
+The 856 KB payload difference is the protection code we do not compile — the first *quantitative*
+confirmation that the five commits remove code rather than merely re-point symbols.

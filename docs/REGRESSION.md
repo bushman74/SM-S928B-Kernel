@@ -78,6 +78,8 @@ the Android 17 line is compared against; the Build #9 table above remains the An
 | 1 Boots | ✅ | uptime 2091 s; `fsck.f2fs` shows the checkpoint moving to `6.1.162` |
 | 2 Modules loaded | ✅ 542, and the only three absent are the ones stock also omits | `02-modules.txt` |
 | 3 Protections off in the running config | ✅ all seven | `03-config-summary.txt` |
+| 3b Config vs the firmware's own kernel | ✅ 48 symbols, all protection-family, zero additions | `check-config-parity.sh` in STRICT mode against `config-S928BXXU6EZIF.stock` |
+| 3c Running config == the CI artifact's config | ✅ identical sha256 (`9b8cf927…deb04`) | `03-config-summary.txt` vs `out/built.config` |
 | 4 Wi-Fi associate + internet | ✅ associated, `VALIDATED`, IPv4 present | `09-network-wifi-bt.txt` |
 | 5 Mobile data | ✅ `IN_SERVICE` on PS | `13-telephony.txt` |
 | 6 Calls | ⏳ owner-confirmed pending — radios were in service, no call placed during the dump | manual |

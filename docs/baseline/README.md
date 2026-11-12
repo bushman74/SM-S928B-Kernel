@@ -47,3 +47,32 @@ To capture a new one: run the stock `boot.img` for the matching firmware, `adb s
 'cat /proc/config.gz' > config-<BUILD>.stock` (`CONFIG_IKCONFIG_PROC=y` is set in stock), or
 `zcat /proc/config.gz` and keep only `CONFIG_`/`# CONFIG_` lines, sorted — as the existing file
 was made.
+
+## `config-S928BXXU6EZIF.stock` — the current baseline (Android 17)
+
+The **stock config of the firmware the phone runs**, and the reference
+`scripts/check-config-parity.sh` uses by default.
+
+**How it was obtained — and why that matters.** Not captured off a running device, but **extracted
+from the firmware's own `boot.img`** (`Beyond_ROM_OneU9_A17_EXIF_original_boot.img`, the unmodified
+Samsung image the ROM ships):
+
+```
+python3 -c "import struct; d=open('boot.img','rb').read(); print(struct.unpack_from('<4I', d, 8))"
+# header v4, kernel_size=38140416, ramdisk_size=0  -> kernel at offset 4096
+dd if=boot.img of=kernel.img bs=4096 skip=1 count=9312       # or the script's own slice
+bash kernel_platform/common/scripts/extract-ikconfig kernel.img > config-S928BXXU6EZIF.stock
+```
+
+That is a stronger provenance than a `/proc/config.gz` capture: the file is the config Samsung
+actually compiled into the signed image, with no userspace or device state involved. The kernel it
+came from identifies itself as `6.1.162-android14-11-34343818-abS928BXXU6EZIF`, which is why
+`BASELINE_KVER` in the parity script is `6.1.162`.
+
+**The result it produced** (2026-11-12): our built config differs from this one by **48 symbols, all
+in the protection family, and we add none** — see `docs/DECISIONS.md` 2026-11-12.
+
+> Do not pass `config-S928BXXU5DZDP.stock` explicitly when running the script. The mode is chosen from
+> `BASELINE_KVER` versus the tree's `Makefile`, not from the file, so an explicitly-passed older
+> baseline is compared in STRICT mode and reports the vendor's own LTS-era changes as failures. Both
+> files are kept; only the EZIF one is the default.

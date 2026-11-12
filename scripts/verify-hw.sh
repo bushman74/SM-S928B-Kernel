@@ -161,7 +161,7 @@ if [ -s "$TMP/kcfg" ]; then
   # script, as this used to, meant the check silently never ran: the file is in docs/baseline/.)
   base=""
   _d="$(dirname "$0")"
-  for _cand in "$_d/../docs/baseline/config-S928BXXU5DZDP.stock" "$_d/config-S928BXXU5DZDP.stock"; do
+  for _cand in "$_d/../docs/baseline/config-S928BXXU6EZIF.stock" \n               "$_d/config-S928BXXU6EZIF.stock"; do
     if [ -r "$_cand" ]; then base="$_cand"; break; fi
   done
   if [ -n "$base" ] && [ -f "$(dirname "$0")/check-config-parity.sh" ]; then
