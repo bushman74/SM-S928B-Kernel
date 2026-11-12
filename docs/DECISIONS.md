@@ -819,10 +819,23 @@ a synthetic `auto.conf`).
 reconstruct `SEC_LOCALVERSION` from the tree's own `sec_env.mk` when it arrives empty or degenerate
 (`""`, `-ab`, `--ab`, `---ab`), and to leave a correct value untouched.
 
-**Why read `sec_env.mk` instead of hardcoding the two numbers:** the file is Samsung's, ships in every
-drop, and changes when they cut a new firmware. Reading it means the next import updates the string by
-itself; hardcoding means the string silently becomes *wrong* on the next drop — a confident lie about
-which build this is, which is worse than an obviously empty suffix.
+**What actually happens — and it took three CI runs to learn, so it is written down properly.**
+`msm-kernel/build_with_bazel.py::prepare_sec_env_files()` **rewrites** `scripts/sec_env.mk` at the
+start of every build, filling it from `$CL_SYNC` / `$BUILD_NUMBER` / `$TARGET_BUILD_VARIANT` —
+variables our CI does not set. So by compile time the file's own values are gone, `SEC_LOCALVERSION`
+degenerates to `--ab`, and the release string becomes `6.1.162-android14-11---ab`. Consequences that
+cost runs: reading `sec_env.mk` from the *working tree* at gate time reads empty values (read the
+committed file through `git show HEAD:` instead), and a normalisation that depends on that file being
+reachable never fires (hence the inline fallback below).
+
+**So the fix is two-part, and both halves are deliberate:** `setlocalversion` normalises a *degenerate
+tail* (a string ending in `-ab`, or a bare trailing `-`) using `scripts/sec_env.mk` when it can read
+it and the values shipped with the drop as an inline fallback when it cannot; and `scripts/build.sh`
+**gates** the result — it reads the committed `sec_env.mk` through git, prints the parsed values, and
+fails the job if the banner in the built `Image` does not carry `-<CL_SYNC>-ab<BUILD_NUMBER>`. A gate
+that skips itself when its input is unreadable is worse than no gate: that is how a wrong identity
+shipped green once. The inlined fallback is kept honest by that gate, so a future drop that changes
+the numbers fails loudly instead of mislabelling the build.
 
 **Scope:** cosmetic, deliberately. The release token is the first vermagic field and the one
 `same_magic()` skips when a module carries CRCs, which everything here does (`MODVERSIONS=y`), so no
@@ -831,10 +844,11 @@ values it reports are Samsung's own, taken from Samsung's own file in the tree �
 build we did not produce, it is finishing the string the vendor's build would have produced from the
 same source.
 
-**Verified:** in isolation, the patched script prints `-android14-11-34343818-abS928BXXU6EZIF` for the
-degenerate input our build passes, is idempotent for a correct input, and follows a doctored
-`sec_env.mk` to the new numbers. End-to-end verification is the next CI run: the banner inside the
-built `Image` is checked for the stock string.
+**Verified end to end** (CI run `43224898720`): the build log prints
+`Kernel banner: Linux version 6.1.162-android14-11-34343818-abS928BXXU6EZIF` and
+`vendor values from git HEAD … CL_SYNC='34343818' BUILD_NUMBER='S928BXXU6EZIF'`, and the artifact
+was re-checked independently of the log — the stock string occurs 8 times inside the `Image` and the
+degenerate `---ab` zero times. Config parity was unaffected: still 48 symbols, all protection-family.
 
 **Why it might matter beyond cosmetics:** anything that reads the kernel identity — a game's anti-cheat,
 DroidGuard, a support tool — sees "not a Samsung build" with the old string and "the firmware's build"
