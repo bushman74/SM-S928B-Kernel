@@ -213,11 +213,19 @@ e3q_vendor_suffix() {
 	if test -r "$_mk"; then
 		_cl=$(sed -n 's/^CL_SYNC:=//p' "$_mk" | tr -d '\r')
 		_bn=$(sed -n 's/^BUILD_NUMBER:=//p' "$_mk" | tr -d '\r')
-		if test -n "$_bn"; then
-			_prefix=$(printf '%s' "$1" | sed -e 's/-*ab$//' -e 's/-*$//')
-			printf '%s-%s-ab%s' "$_prefix" "$_cl" "$_bn"
-			return 0
-		fi
+	fi
+	if test -z "$_bn"; then
+		# Fallback for builds where sec_env.mk is not reachable from the action: the values
+		# shipped with THIS source drop (FACTS §0.2). scripts/build.sh gates the produced
+		# banner against sec_env.mk on every CI run, so a stale fallback fails loudly there
+		# instead of silently mislabelling the build.
+		_cl="34343818"
+		_bn="S928BXXU6EZIF"
+	fi
+	if test -n "$_bn"; then
+		_prefix=$(printf '%s' "$1" | sed -e 's/-*ab$//' -e 's/-*$//')
+		printf '%s-%s-ab%s' "$_prefix" "$_cl" "$_bn"
+		return 0
 	fi
 	printf '%s' "$1"
 }

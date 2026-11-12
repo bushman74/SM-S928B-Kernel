@@ -101,23 +101,29 @@ echo "==> Result: Image=${_img:-NONE}  modules=$_nmods"
 #     the result here as well, so a silent regression fails the job instead of shipping a kernel that
 #     reports "6.1.162-android14-11---ab". Cosmetic only — nothing keys on the release token.
 _sec_env="$KP/common/scripts/sec_env.mk"
-_want_suffix=""
-if [[ -r "$_sec_env" ]]; then
-  _cl="$(sed -n 's/^CL_SYNC:=//p' "$_sec_env")"
-  _bn="$(sed -n 's/^BUILD_NUMBER:=//p' "$_sec_env")"
-  [[ -n "$_bn" ]] && _want_suffix="-${_cl}-ab${_bn}"
-fi
 _banner="$(grep -ao 'Linux version 6\.1\.[0-9]*-[^ ]*' "$_img" 2>/dev/null | head -1 || true)"
 echo "==> Kernel banner: ${_banner:-<not found>}"
-if [[ -n "$_want_suffix" ]]; then
-  if [[ "$_banner" == *"$_want_suffix"* ]]; then
-    echo "    release string carries the vendor suffix '${_want_suffix}' (scripts/sec_env.mk)"
-  else
-    echo "ERROR: the built kernel's release string does not carry '${_want_suffix}'." >&2
-    echo "       setlocalversion is supposed to normalise it from scripts/sec_env.mk — check that the" >&2
-    echo "       e3q hunk is still present in common/ and msm-kernel/scripts/setlocalversion." >&2
-    exit 1
-  fi
+echo "    sec_env.mk: $_sec_env readable=$([[ -r "$_sec_env" ]] && echo yes || echo no)"
+if [[ ! -r "$_sec_env" ]]; then
+  echo "ERROR: cannot read $_sec_env, so the release-string gate cannot run. That is a broken" >&2
+  echo "       checkout, not a pass — refusing to ship an unverified identity." >&2
+  exit 1
+fi
+_cl="$(sed -n 's/^CL_SYNC:=//p' "$_sec_env" | head -1)"
+_bn="$(sed -n 's/^BUILD_NUMBER:=//p' "$_sec_env" | head -1)"
+_want_suffix="-${_cl}-ab${_bn}"
+echo "    parsed: CL_SYNC='${_cl}' BUILD_NUMBER='${_bn}' -> suffix '${_want_suffix}'"
+if [[ -z "$_cl" || -z "$_bn" ]]; then
+  echo "ERROR: could not parse CL_SYNC/BUILD_NUMBER from $_sec_env — the gate would be blind." >&2
+  exit 1
+fi
+if [[ "$_banner" == *"$_want_suffix"* ]]; then
+  echo "    release string carries the vendor suffix '${_want_suffix}'"
+else
+  echo "ERROR: the built kernel's release string does not carry '${_want_suffix}'." >&2
+  echo "       setlocalversion normalises it from scripts/sec_env.mk (or from its inline fallback);" >&2
+  echo "       check the e3q hunk is still present in common/ and msm-kernel/scripts/setlocalversion." >&2
+  exit 1
 fi
 if (( _nmods < 100 )); then
   echo "WARN: only $_nmods modules staged (pineapple gki normally builds ~300+). Possible partial build or config regression — check the log before trusting this artifact." >&2
