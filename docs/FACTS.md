@@ -4,9 +4,10 @@ Every value here must be **read out of the source tree or off the device**, neve
 from general knowledge. If a value is unknown, leave `TBD` — never fill a field with something
 plausible. Fields marked *(blocking)* must be resolved before Phase 1 starts.
 
-Last updated: `2026-11-11` · By: `re-import of the Android 17 drop (S928BXXS6EZJ1)` — §0.1, §0.2 and
-§0.4/§0.5 were re-read from the new tree; §0.3, §0.6 and §0.7 remain device measurements taken against
-the Android 16 (DZDP) build
+Last updated: `2026-11-12` · By: `first full device verification on Android 17 (§0.8)`. §0.1, §0.2,
+§0.4 and §0.5 are source facts re-read from the `S928BXXS6EZJ1` tree; §0.3, §0.6 and the parts of §0.7
+that quote measurements are device facts from two eras — the Android 16 build (2026-08) and the
+Android 17 build (2026-11) — and each says which. Where the two disagree, the newer one wins.
 
 Evidence convention: paths below are relative to the extracted kernel root
 `<extracted>/kernel/` (the archive's `Kernel.tar.gz`), whose top level is
@@ -121,7 +122,8 @@ Evidence convention: paths below are relative to the extracted kernel root
   mmrm-driver, pal, power, recovery-ext, securemsm-kernel, softap, spu-kernel, synx-kernel, thermal-engine,
   thermal-hal, time-services, tools, touch-drivers, usb, vibrator, video-driver, wfd, wigig, wlan`.
 
-**Device-side (from `/vendor/lib/modules/` on BeyondROM 5.0 DZDP, owner-supplied):** **351** distinct
+**Device-side, Android 16 era (from `/vendor/lib/modules/` on the then-ROM, BeyondROM 5.0 DZDP,
+owner-supplied — kept as history; the Android 17 firmware lists 411 in `modules.load`, §0.8):** **351** distinct
 `.ko`; `modules.load` lists 472 lines (351 distinct — the ROM repeats the audio/wlan blocks in its load
 order, which is harmless).
 
@@ -304,7 +306,8 @@ longer FAIL.
 **Key structural finding:** grep for `select (UH|RKP|KDP|PROCA|SECURITY_DEFEX|FIVE)` across `common/` and
 `msm-kernel/` returned **nothing** — **none of these are force-selected**. Per CLAUDE.md's preference order,
 that means each can be handled at the **defconfig** level (level 1), not a forced C patch. The "chosen level"
-below is the planned Phase-3 approach given that evidence; it is confirmed only when we actually build + boot.
+below is the approach the evidence supports; it is confirmed by the built kernel's own config and by the
+device (§0.8), not by intent.
 
 Enablement is read from `common/arch/arm64/configs/gki_defconfig` (the GKI Image config Samsung ships their
 security in). UH/RKP/KDP are **not** written in that defconfig — they are `default y` in
@@ -418,10 +421,10 @@ optional. The workflow caches `kernel_platform/prebuilts/` so the ~6 GB fetch is
 | Ramdisk compression | **`lz4`** — CONFIRMED by parsing the owner's stock `init_boot.img`: its ramdisk (at page 1) starts with the lz4 legacy magic `02 21 4c 18`. Repack tooling for `init_boot` (Phase 3) must use lz4. |
 | SEANDROIDENFORCE footer present on stock images? | **`boot.img`: YES** — the literal `SEANDROIDENFORCE` string is appended right after the kernel (at byte 38,010,880 of the owner's stock `boot.img`). **`init_boot.img` / `vendor_boot.img`: NO.** So our repacked `boot.img` **must** re-append `SEANDROIDENFORCE`; our repacked `init_boot` (Phase 3) does not need it. Not in kernel source (a packaging/Category-B step). |
 | vbmeta / AVB: what must be disabled to boot a modified image | Source signs `boot.img` via `avbtool add_hash_footer --algorithm SHA256_RSA4096 --partition_name boot` (`msm-kernel/avb_boot_img.bzl`). **Owner-confirmed: the current ROM already ships a patched/disabled vbmeta**, so a self-built `boot`+`init_boot` boots without an extra AVB step — *provided a stock `vbmeta` is never re-flashed over it*. `scripts/package.sh`/`FLASHING.md` will still emit the `--disable-verity --disable-verification` vbmeta guidance as the safety net. *(resolved)* |
-| Does the current custom ROM already disable verity/verification? | **YES** — BeyondROM 5.0 (DZDP) ships with vbmeta already patched (owner-confirmed). *(resolved)* |
+| Does the installed firmware allow a self-built image? | **YES** — a kernel signed by nobody boots on this unlocked unit, and the running kernel is ours (§0.7). What the props *say* (`verifiedbootstate=green`, `flash.locked=1`) is spoofed by the root setup, so treat the fact "it boots" as the evidence, not the properties. *(resolved)* |
 | KMI / Android version string | **`android14-6.1`** (`common/build.config.constants:1` and `msm-kernel/build.config.constants:1`, `BRANCH=android14-6.1`). The KMI generation GKI module-ABI compatibility keys on. (Platform is Android 17, but the KMI generation is android14-6.1 — the new drop did not move it.) *(resolved)* |
 
-**Our `boot.img` rebuild recipe (from parsing the owner's stock images, `BeyondROM_images/`):** the stock
+**Our `boot.img` rebuild recipe (from parsing the owner's stock images, captured in the Android 16 era):** the stock
 `boot.img` is header **v4**, kernel-only (`ramdisk_size=0`), `os_version 14.0.0`, `os_patch_level 2026-04`,
 empty cmdline; the real kernel cmdline lives in `vendor_boot.img`
 (`video=vfb:… printk.devkmsg=on firmware_class.path=/vendor/firmware_mnt/image bootconfig loop.max_part=7`),
@@ -429,10 +432,10 @@ which we keep stock. So `scripts/package.sh` builds our boot image as
 `mkbootimg --header_version 4 --os_version 14.0.0 --os_patch_level 2026-04 --kernel <our Image> -o boot.img`
 then appends the `SEANDROIDENFORCE` footer. **No stock `boot.img` is needed in CI** — these header values are
 the only inputs, and they are recorded here. (`init_boot.img` = kernel-less, lz4 ramdisk ~1.44 MB carrying the
-generic ramdisk + the owner's Magisk, which is where KernelSU's LKM goes in Phase 3.)
+generic ramdisk + the owner's Magisk, which is where a root LKM such as KernelSU's is installed.)
 
-**Phase-3 `init_boot` base — recoverable from the owner's own image (no firmware download).** Unpacking the
-owner's real `init_boot.img` (`BeyondROM_images/`, 8 MiB partition dump) confirms header **v4**,
+**A clean `init_boot` base — recoverable from the owner's own image (no firmware download).** Unpacking the
+owner's real `init_boot.img` (8 MiB partition dump) confirms header **v4**,
 `kernel_size=0`, `ramdisk_size=1,471,776` (~1.44 MB) at page 1 (offset 4096), **lz4-legacy** (magic
 `02 21 4c 18`). The ramdisk is Magisk-patched (`init` = magiskinit; `overlay.d/sbin/{magisk,stub,init-ld}.xz`)
 but **retains an intact embedded `.backup/`**:
@@ -442,11 +445,11 @@ but **retains an intact embedded `.backup/`**:
 - `.backup/.rmlist` shows the only added paths are `overlay.d/*`.
 
 So the clean generic ramdisk is reconstructable **from the owner's image** via `magiskboot cpio ramdisk.cpio
-restore` (restore original `init`, drop `overlay.d`, drop `.backup`). The Phase-3 KSU base therefore needs
+restore` (restore original `init`, drop `overlay.d`, drop `.backup`). A clean base therefore needs
 **no** official-firmware download; the Samsung AP-tar `init_boot.img.lz4` is only a fallback for a future image
 that lacks the backup.
 
-**`/data` encryption is disabled at the VENDOR level, not by Magisk — so switching Magisk→KSU will NOT
+**`/data` encryption is disabled at the VENDOR level, not by Magisk — so switching root method will NOT
 re-encrypt (no wipe risk).** Verified 2026-08-15 from the owner's running device. The disable is persistent,
 in the Samsung/vendor security layer, and survives removing Magisk:
 - `ro.security.vaultkeeper.feature=0`, `init.svc.vaultkeeper=stopped` / `vaultkeeper_hal=stopped` — Samsung's
@@ -458,31 +461,31 @@ in the Samsung/vendor security layer, and survives removing Magisk:
 - `ro.crypto.state=encrypted` is **cosmetic/spoofed** (its `ro.crypto.type` is empty and FBE failed) — almost
   certainly `resetprop`'d for Play Integrity while `/data` is actually plaintext.
 
-Consequence for Phase 3: the KSU `init_boot` restoring the stock init and dropping Magisk's `KEEPFORCEENCRYPT`
+Consequence for any `init_boot` work: restoring the stock init and dropping Magisk's `KEEPFORCEENCRYPT`
 patch is safe — decryption is anchored below the boot ramdisk. **The only re-encryption risk is a ROM/firmware
-update that restores the stock vendor fstab or re-enables Vaultkeeper** (OTA-class, unrelated to Magisk/KSU);
+update that restores the stock vendor fstab or re-enables Vaultkeeper** (OTA-class, unrelated to the root method);
 keep a `/data` backup before any such update.
 
-**KernelSU-Next v3.3.0 LKM is CONFIRMED WORKING on BeyondROM's own kernel — no custom kernel needed for
-root.** The owner patched their `init_boot` with the KSU-Next manager (bundled generic `android14-6.1_kernelsu.ko`),
-flashed via TWRP, and booted (2026-08-16). Verified from the KSU bugreport:
-- BeyondROM's running kernel `6.1.145-android14-11---ab` (built 2026-08-14, clang r487747c, +lto +pgo +bolt)
-  already has the module-load gates open — the config dump showed `KPROBES=y`, `MODULES=y`, `PREEMPT=y`, and
-  **none** of `MODULE_SIG_FORCE`/`MODULE_SIG_PROTECT`/`UH`/`RKP`/`KDP`/`SECURITY_DEFEX`/`PROCA`/`FIVE` set.
-  BeyondROM already strips the Samsung protection stack that Phase 1 removes in source.
-- The **generic** `.ko` loaded despite the `6.1.166` vs `6.1.145` version gap — `modversions` skips the version
-  token (`same_magic`), so only vermagic flags + symbol CRCs must match, and they did: `/proc/modules` shows
-  `kernelsu … Live … (OE)`; `basic.txt` shows `KernelSU: 33214`, `LKM: true`, SELinux **Enforcing**, root granted.
-- Boot session clean: 0 Java FATALs, 0 ANRs, 0 native crashes, 0 SELinux denials, no panic/watchdog bite.
-- **Known minor bug (not device- or kernel-specific):** the manager's in-app *Reboot* action crashes ksud —
-  `libksud.so` SIGSYS / `SYS_SECCOMP` on **syscall 142 (`reboot`)**, because ksud runs in the manager's
-  `untrusted_app` seccomp domain where `reboot` is disallowed on Android 16 (SDK 36). Root is unaffected; use
-  the power-menu reboot. A KSU-Next × Android-16 seccomp quirk, expected to be fixed upstream.
+**Root and SUSFS arrive as LKMs in `init_boot.img`, and this tree is not involved.** KernelSU Next in
+**LKM mode** is installed by its own manager, which patches `init_boot.img` and writes
+`kernelsu.ko` into the ramdisk; SUSFS ships as an LKM in that same image. Nothing under
+`kernel_platform/` is patched for either, and no `CONFIG_KSU` exists in this tree.
 
-**Implication for the project's critical path:** basic KSU root no longer requires our custom kernel — it works
-on the daily-driver BeyondROM kernel today. SUSFS, the one goal that would have needed our own kernel, is paused
-(its author confirmed it is incompatible with KernelSU LKM mode for now — `DECISIONS.md` 2026-08-17). So the
-from-source kernel stands as a complete, device-verified result with no active build task open against it.
+The kernel-side property that makes it possible is the module gate, and we already have it open for a
+different reason: `CONFIG_MODULE_SIG_PROTECT` (#7) was rejecting Samsung's own GKI modules on a kernel
+signed with our key, which is what killed Wi-Fi/BT/NFC (§0.3.1). With it off, a module signed by
+someone else loads, with only a taint notice. `CONFIG_KPROBES=y` (needed for the LKM's hooks) and
+`MODULE_SIG_FORCE` being unset are stock properties of this tree — nothing was added for root.
+
+**Measured on the device, 2026-11-12** (our `6.1.162-android14-11---ab`, Android 17 firmware
+`S928BXXU6EZIF`): `susfs_guard_lkm: loaded`, `id` = `uid=0(root) … context=u:r:ksu:s0`, and the SUSFS
+guard module's own dmesg line confirms it hides itself from `/proc/modules`. The same LKMs also load on
+Samsung's own kernel for the same firmware, so the ability is a property of the platform, not of our
+build.
+
+**What would change this:** `CONFIG_MODULE_SIG_FORCE=y` appearing in a future Samsung defconfig, or
+`MODULE_SIG_PROTECT` becoming unavoidable. Both would break the stock GKI modules first, so they would be
+recorded as an ABI finding under §0.5 — not as "root support".
 
 **Full stock `boot.img` trailer, and why we reproduce only the first part.** Parsing the whole stock
 partition (not just the SEANDROIDENFORCE offset) shows three appended blocks after the page-aligned kernel:
@@ -504,31 +507,66 @@ that), but the mechanism is established, not assumed.
 
 | Field | Value |
 |---|---|
-| Current ROM (name + version) | **BeyondROM 5.0**, firmware base **DZDP** (thread: `xdaforums.com/t/…4654134/`). Base firmware **no longer matches this source drop**: the ROM sits on the Android 16 `S928BXXU5DZDP` base while the source tree moved to the Android 17 `S928BXXS6EZJ1` drop (`DECISIONS.md` 2026-11-11). Module ABI is keyed on the KMI plus vermagic/CRCs, not on the build string (§0.3.1), so the mismatch is expected to be benign — but it is **unverified** until a build from the new tree is flashed. |
-| Current root method | **Magisk Alpha** (`e8a58776-alpha`), a closed-source Magisk fork prepatched into the ROM. Owner plans to remove it before we install KernelSU Next. |
-| Kernel flasher app in use | **TWRP** (`twrp_e3q` 3.7.1, owner-confirmed working via recovery.log 2026-08-14). Simplest method: *Install Image* of the raw `boot.img` → Boot (`FLASHING.md` §3a). The **AnyKernel3** zip also works from **build ≥ #7** — build #6's zip aborted because AK3 ships 32-bit tools and **this device is 64-bit-only** (`ro.product.cpu.abilist32` empty); `package.sh` now overlays arm64 tools from pinned Magisk v28.1 (`DECISIONS.md` 2026-08-14). Odin `boot.tar.md5` = PC fallback. |
-| Stock images backed up? (`boot` / `init_boot` / `vendor_boot` / `vendor_dlkm`) | **No independent backup.** Rollback currently relies on the ROM's own images + Magisk's uninstall/restore. **See the risk note below — this is not yet a complete rollback path.** *(blocking before any flash)* |
-| Location of backups | `TBD` |
-| Coresight/ETM present? | **Present** — `coresight-*.ko` are in `modules.load` (informational only; AutoFDO already dropped). |
+| Firmware on the device | **Samsung Android 17, `S928BXXU6EZIF`** — fingerprint `samsung/e3qxxx/e3q:17/CP2A.260605.016/S928BXXU6EZIF:user/release-keys`, `ro.build.version.release=17`, SDK 37 (measured 2026-11-12). This **matches the source base**: the tree is the `S928BXXU6EZIF` archive plus Samsung's small `S928BXXS6EZJ1` overlay, so the kernel is one vendor increment newer than the firmware it runs on — same Android platform, same KMI. |
+| Kernel on the device | **ours** — `6.1.162-android14-11---ab`, from CI run `43099280819` (commit `067f75528`). Proven from `fsck.f2fs`'s checkpoint trail, which records `from "6.1.145-…"` (the previous build) `to "6.1.162-…"`. |
+| Current root method | **KernelSU Next, LKM mode** — `kernelsu.ko` inside `init_boot.img`, installed by the manager; `id` returns `uid=0 … context=u:r:ksu:s0`. **SUSFS** rides along as an LKM in the same image (`susfs_guard_lkm: loaded`). Neither is part of this tree — see the LKM note in §0.6. |
+| Kernel flasher in use | **TWRP** (`twrp_e3q` 3.7.1). Simplest: *Install Image* of the raw `boot.img` (`FLASHING.md` §3a). The **AnyKernel3** zip also works from build ≥ #7 (build #6 aborted: AK3 shipped 32-bit tools and `ro.product.cpu.abilist32` is empty; `package.sh` now overlays arm64 tools from pinned Magisk v28.1 — `DECISIONS.md` 2026-08-14). Odin `boot.tar.md5` is the PC fallback. |
+| Reported boot state | `ro.boot.verifiedbootstate=green`, `ro.boot.flash.locked=1`, `ro.boot.warranty_bit=0`, `ro.boot.veritymode=enforcing`. These **cannot be literally true** while an unsigned self-built kernel boots, so they are spoofed by the root setup (KSU/SUSFS prop handling) — useful for Play Integrity, and *not* a kernel fact. Read the taint mask and the module list instead of these when you need the truth. |
+| Rollback | The **stock `S928BXXU6EZIF` firmware** (`AP_*.tar.md5`) — the build the phone runs, so a single Odin flash restores everything including `boot`, `init_boot`, `vendor_boot` and `super`→`vendor_dlkm`. A saved stock `boot.img` alone undoes a kernel-only flash. Owner keeps these off-device; locations `TBD` in this file on purpose (not a repo value). |
+| Coresight/ETM present? | **Present** — `coresight-*.ko` are in `modules.load` (informational; AutoFDO dropped). |
 
-> **ROLLBACK-PATH RISK (must resolve before the first flash — not before build work).**
-> The proposed fallback (uninstall Magisk Alpha to "restore original images") only covers **`boot`/`init_boot`**
-> — the partitions Magisk itself patched. Our module pipeline also repacks **`vendor_boot`/`vendor_dlkm`**, and
-> those live inside `super` — **Magisk never backs them up**, so a Magisk restore cannot undo a bad
-> `vendor_dlkm` flash. The complete, reliable rollback is the **stock `S928BXXU5DZDP` firmware** (the build the device
-> actually runs — note the *source* tree has since moved on to `S928BXXS6EZJ1`): download the official
-> 4-file firmware for this exact build and keep the `AP_*.tar.md5` (it
-> contains pristine `boot.img`, `init_boot.img`, `vendor_boot.img`, and `super.img`→`vendor_dlkm`). Odin-flashing
-> that stock AP is the guaranteed recovery. **Recommended owner action before Phase 1's flash step:** obtain and
-> stash that stock DZDP firmware off-device. (Build/CI work in Phase 1 does not need it; the flash step does.)
+> **Why the rollback paragraph is shorter than it used to be.** The earlier version described a
+> BeyondROM base and a Magisk-based restore, and warned that `vendor_boot`/`vendor_dlkm` live inside
+> `super` where Magisk never backs them up. Both still hold as principles, but the device now runs
+> Samsung's own firmware, so the clean rollback is simply that firmware's `AP_*.tar.md5`. The kernel
+> is the only partition this project writes; everything else stays as the vendor shipped it.
+
+## 0.8 Device verification — the 2026-11-12 dump
+
+One run of `kernel_debug.sh` (28 files, `HANDBOOK` §16) on the Android 17 firmware with the
+`S928BXXS6EZJ1` kernel. Every line below is a measurement from that run, not an inference.
+
+| Check | Result |
+|---|---|
+| Kernel running | `6.1.162-android14-11---ab`, uptime 2091 s, `tainted=13828` (§16.2 decodes it) |
+| Protections in the running config | `UH`, `SECURITY_DEFEX`, `FIVE`, `MODULE_SIG_PROTECT`, `MODULE_SIG_FORCE` = *not set*; `RKP`/`KDP`/`PROCA` **absent** because `RKP`/`KDP` `depends on UH` and `PROCA` `depends on FIVE` — off in the cleanest possible way (`HANDBOOK` §16.3) |
+| Modules | **542 loaded**; `in modules.load` = 411, `listed but not loaded` = **3** — `ipclite_test`, `kheaders`, `llcc_perfmon`, the same three stock omits. `module load errors in dmesg: (none)` — no `Unknown symbol`, no `exports protected symbol`, no `vermagic` complaint |
+| Module ABI across the drop | a third-party KMI-matched LKM loads (`susfs_guard_lkm`), so vermagic + CRCs match |
+| Wi-Fi | **associated** — 802.11ax, 5280 MHz, RSSI −61, 288/864 Mbps, `VALIDATED` capability (internet actually flows). The SSID and the LAN address are deliberately **not** written down here: they identify the owner's network and this file is published. |
+| Cellular | **in service** for both voice and data (`mVoiceRegState=0`, `mDataRegState=0`), signal level 3, both SIM radio HALs registered (the operator is left out for the same reason as the SSID) |
+| Audio | card 0 `pineapple-mtp-snd-card`, **49 PCM** devices, PAL handling `screen_state`; the first-boot `AudioFlinger getAudioPolicyConfig … Failed` line is AIDL plumbing, the card itself came up |
+| DSPs | `adsp`, `mss`, `cdsp` = **running**; `spss` = `attached` (normal external-boot state); zero firmware-load failures |
+| Camera | 14 devices added at boot; the camera app **connected to device 20** and disconnected cleanly — a camera session actually ran |
+| Display / GPU | DSI-1 connected; SurfaceFlinger up; KGSL idle at 231 MHz on `msm-adreno-tz` |
+| Input | `sec_touchscreen`, `sec_touchpad`, `sec-e-pen`, `hall`, `range_sensor`, `als_rear`, `sec_vibrator_inputff` all registered |
+| Charging | `Charging`, 88 %, 4.388 V, 2.725 A, `charge_type=Fast`, health Good, 36.5 °C; PD negotiated ~14.6 W |
+| Thermal | 184 zones; no throttling (cluster cooling `0/36`, every `thermal-pause` at `0/1`); governors `walt` |
+| Storage | no `I/O error`, no verity failure, `/data` (f2fs), `/cache`, `/persist`, `/efs` mounted |
+| Services | **452** binder services; every `init.svc.*` not running is a oneshot (modprobe, apexd, bootanim) or ROM-disabled (vaultkeeper) |
+| Kernel faults | `Call trace` 0, `Oops` 0, real `BUG:` 0, real `WARNING:` 0, `hung task` 0, `RCU stall` 0, `Kernel panic` 0; `/sys/fs/pstore` **empty** |
+| Userspace | one `FATAL EXCEPTION` — `com.arslan.shizuwall`, *"SharedPreferences in credential encrypted storage are not available until after user unlock"*, a boot-time app race; 0 ANRs, 0 fatal signals, 0 `avc: denied` in logcat (3 in dmesg, `hal_sensors` setting `sys.sensordebug_enable`, a policy-vs-HAL matter) |
+
+**Two things the dump could not answer, stated rather than guessed:**
+
+1. **`tainted` bit 9 (`W`) means a kernel `WARN` fired at some point this boot, and it is not in any
+   retained log.** The ring is 256 KB (`log_buf_len=256K` in the cmdline) and holds ~50 s of this
+   device's steady-state logging; pstore stays empty without a panic, and logd no longer mirrors kmsg.
+   Only a live `dmesg -w` can catch it. No functional symptom accompanies it.
+2. **Everything requiring ears or eyes** — sound, image quality, a call connecting, a fingerprint
+   unlock, a Bluetooth pair — is still on the manual checklist (`REGRESSION.md`). Bluetooth was not
+   enabled during this dump, so `hci0` was absent because BT was off, not because it failed.
+
+For comparison, the Android 16 build's hardware table (§0.3.3) was produced the same way and reached
+the same conclusion; §0.8 is the same experiment one vendor drop later.
 
 ## Open questions
 
 - Exact internal bazel `_dist` label produced by `prepare_vendor.sh pineapple gki` (non-blocking — the
   documented `prepare_vendor.sh` invocation is the canonical build entry that `scripts/build.sh` will wrap).
-- ~~Effect of `CONFIG_MODULE_SIG_PROTECT=y` on loading the out-of-tree `kernelsu.ko`~~ — **RESOLVED 2026-08-14**:
+- ~~Effect of `CONFIG_MODULE_SIG_PROTECT=y` on loading an out-of-tree module~~ — **RESOLVED 2026-08-14**:
   the protection was rejecting the *stock* GKI modules (Wi-Fi/BT/NFC, 61 of them) on our own-key-signed kernel,
-  which would equally have blocked `kernelsu.ko`. Now disabled in `gki_defconfig` (protection #7, §0.3.1/§0.5).
+  which would equally have blocked any out-of-tree module, such as the LKM root lives in. Now disabled in
+  `gki_defconfig` (protection #7, §0.3.1/§0.5).
 - ~~Effect of disabling `CONFIG_UH` on early boot / secure ADSP load~~ — **RESOLVED** (§0.3.2). `CONFIG_UH`
   fully off boots fine on Build #9 and audio works; the "µH-off breaks the ADSP secure path" lead did not
   pan out (documented in §0.3.2 as reasoning that didn't hold).
@@ -536,9 +574,24 @@ that), but the mechanism is established, not assumed.
   recording work once `MODULE_SIG_PROTECT` is off. The Build-#7 HAL abort ("init audio route and audio mixer")
   was a secondary cascade of the blocked-module state, not an independent audio fault — not an open issue.
 - Doc drift (Android 16 platform vs `android14-6.1` KMI): **recorded in `DECISIONS.md` 2026-08-12.**
-- Stock `init_boot` base for Phase 3: **RESOLVED** (§0.6). Unpacked the owner's real `init_boot.img` — header
+- Stock `init_boot` base: **RESOLVED** (§0.6). Unpacked the owner's real `init_boot.img` — header
   v4, lz4-legacy ramdisk (~1.44 MB). The Magisk-patched ramdisk retains an intact embedded `.backup/`
   (`.backup/init.xz` = stock init ELF, 3.2 MB), so the clean generic ramdisk is recoverable via
-  `magiskboot restore` — no official-firmware download needed for the KSU base.
-- Rollback path: owner has no independent stock backup; the stock DZDP firmware must be stashed before the
-  first flash (`DECISIONS.md` 2026-08-12, §0.7).
+  `magiskboot restore` — no official-firmware download needed for a clean `init_boot` base.
+- Rollback path: the owner keeps the stock `S928BXXU6EZIF` firmware off-device (§0.7); a kernel-only
+  rollback is a single `boot.img` re-flash.
+- ~~Device runs Android 16 / source moved to Android 17~~ — **RESOLVED 2026-11-12**: the phone was
+  moved to Samsung's Android 17 `S928BXXU6EZIF`, which matches the source base; §0.8 is the
+  verification on that combination.
+- **`tainted` bit 9 (`W`) — a `WARN` fired at an unknown time this boot** (§0.8 note 1). Not findable
+  retroactively (256 KB ring, empty pstore, no kmsg mirroring). Needs a live `dmesg -w`; no symptom.
+- **Thermal Guardian reports "Not supported on this phone"** — the app's own log names the decision
+  (`supportThermistor: SUPPORT_LRP false`, i.e. a Samsung SDHMS vendor flag), and every kernel-side
+  input it could need is present (thermistors, `battery/lrp`, DT LRP temp tables). One flash of the
+  stock `boot.img` settles whether it is ours (`DECISIONS.md` 2026-11-12).
+- **Play Integrity returns only `MEETS_BASIC_INTEGRITY` on One UI 9** — began before the kernel was
+  updated, so the five protection changes are excluded by the owner's own timeline; the Device
+  verdict now equals the old Strong verdict and requires an accepted keybox. Evidence and the test
+  that would settle it: `DECISIONS.md` 2026-11-12.
+- Bazel `_dist` label (first bullet above) is still `TBD`; nothing depends on it, because
+  `build_with_bazel.py` is the documented entry and CI uses it.
