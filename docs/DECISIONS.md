@@ -796,3 +796,47 @@ config and vanish against the correct one.
 - **Module ABI**: stock and ours share `6.1.162-android14-11`; only the SCM build token differs, which
   `same_magic()` skips when CRCs are present. The device already proved this by loading the ROM's
   modules and a third-party LKM.
+
+---
+
+## 2026-11-12 — The kernel reports the vendor's release string, not an empty one
+
+**Problem.** `uname -r` said `6.1.162-android14-11---ab`. The firmware's own kernel says
+`6.1.162-android14-11-34343818-abS928BXXU6EZIF`. Three dashes where the vendor has a changelist number
+and a build string, on every surface that reports identity: `uname -r`, `/proc/version`, the kernel
+banner, and each module's vermagic.
+
+**Cause, read out of the tree rather than guessed.** `common/scripts/setlocalversion:189` composes
+`-${android_release}-${kmi_generation}${CONFIG_LOCALVERSION}-${SEC_LOCALVERSION}`, and
+`common/Makefile:292` defines `SEC_LOCALVERSION := $(CL_SYNC)-ab$(BUILD_NUMBER)` (with a
+`$(TARGET_BUILD_VARIANT)` variant for non-`user` builds). Samsung feeds those from
+`scripts/sec_env.mk`, which ships `CL_SYNC:=34343818`, `BUILD_NUMBER:=S928BXXU6EZIF`,
+`TARGET_BUILD_VARIANT:=user`. We do not run `prepare_vendor.sh`, so they arrive empty; the arithmetic
+then yields exactly the observed `-android14-11---ab` (verified by running the tree's own script against
+a synthetic `auto.conf`).
+
+**Decided:** patch `scripts/setlocalversion` — in both kernel trees, since both build a kernel — to
+reconstruct `SEC_LOCALVERSION` from the tree's own `sec_env.mk` when it arrives empty or degenerate
+(`""`, `-ab`, `--ab`, `---ab`), and to leave a correct value untouched.
+
+**Why read `sec_env.mk` instead of hardcoding the two numbers:** the file is Samsung's, ships in every
+drop, and changes when they cut a new firmware. Reading it means the next import updates the string by
+itself; hardcoding means the string silently becomes *wrong* on the next drop — a confident lie about
+which build this is, which is worse than an obviously empty suffix.
+
+**Scope:** cosmetic, deliberately. The release token is the first vermagic field and the one
+`same_magic()` skips when a module carries CRCs, which everything here does (`MODVERSIONS=y`), so no
+module-ABI behaviour depends on it. No config symbol changes; both parity gates are untouched. The
+values it reports are Samsung's own, taken from Samsung's own file in the tree — this is not spoofing a
+build we did not produce, it is finishing the string the vendor's build would have produced from the
+same source.
+
+**Verified:** in isolation, the patched script prints `-android14-11-34343818-abS928BXXU6EZIF` for the
+degenerate input our build passes, is idempotent for a correct input, and follows a doctored
+`sec_env.mk` to the new numbers. End-to-end verification is the next CI run: the banner inside the
+built `Image` is checked for the stock string.
+
+**Why it might matter beyond cosmetics:** anything that reads the kernel identity — a game's anti-cheat,
+DroidGuard, a support tool — sees "not a Samsung build" with the old string and "the firmware's build"
+with the new one. That does not make an integrity verdict pass by itself, but it removes a reason to
+look twice.

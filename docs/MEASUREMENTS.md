@@ -158,4 +158,4 @@ Android 17 one. The gate is back in STRICT mode (`BASELINE_KVER=6.1.162`) and pa
 | `os_patch_level` | 2026-09 | was 2026-04 → corrected |
 
 The 856 KB payload difference is the protection code we do not compile — the first *quantitative*
-confirmation that the five commits remove code rather than merely re-point symbols.
+confirmation that the protection commits remove code rather than merely re-point symbols.

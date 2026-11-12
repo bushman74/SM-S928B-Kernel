@@ -5,8 +5,8 @@ phase begins before the previous gate passes.
 
 The shape of the work is unusual and worth stating once: Samsung ships a tarball, not a git history,
 and the vendor changes its own source between drops. So the project is not a feature roadmap — it is
-a **rebuild loop**: import a drop, replay a five-commit protection series, build it in CI, flash it,
-and read the device back. Phases 0-4 are that loop being built; Phase 5 is the check that runs every
+a **rebuild loop**: import a drop, replay a six-commit series (five protections + one cosmetic
+release-string patch), build it in CI, flash it, and read the device back. Phases 0-4 are that loop being built; Phase 5 is the check that runs every
 time it turns.
 
 ---
@@ -88,8 +88,9 @@ required to make a *self-built* kernel boot on **this** device.
 - [x] The import is reproducible: `scripts/import-vanilla.sh <zip> [overlay.zip]` handles both the
       single-archive shape and the two-part shape Samsung used for Android 17, and makes base and
       overlay separate commits so each archive stays auditable
-- [x] The protection series is five commits that touch one file, so replaying it is a review, not a
-      rewrite (`git diff vanilla HEAD -- kernel_platform vendor` shows exactly two paths)
+- [x] The series is six commits touching three files (the defconfig, plus `setlocalversion` in both
+      kernel trees for the release string), so replaying it is a review, not a rewrite
+      (`git diff vanilla HEAD -- kernel_platform vendor` lists exactly those paths)
 - [x] CI gates the replay mechanically: `check-defconfig-parity.sh` compares the working tree against
       the `vanilla` tag and fails on any non-allowlisted defconfig change
 - [x] `docs/FACTS.md` is re-read off each new tree (version, line numbers, archive hashes) — the
