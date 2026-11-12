@@ -14,25 +14,24 @@ also covers the exact rollback and the vbmeta safety net.
 
 ## 0. What this flash is, in one paragraph
 
-On this phone the `boot` partition is **the kernel only** (Android "init_boot" layout). Your
-Magisk (root), the generic ramdisk, and every hardware driver live in *other* partitions
+On this phone the `boot` partition is **the kernel only** (Android "init_boot" layout). Root, the
+generic ramdisk, and every hardware driver live in *other* partitions
 (`init_boot`, `vendor_boot`, `vendor_dlkm`) that we are **not touching**. So this test changes
 exactly one thing — the kernel — and the way back is to re-flash one file. That is the whole
 point of doing the kernel-only flash first: smallest possible change, one-flash rollback.
 
 **What we built:** a stock Samsung kernel, unmodified except that the six Samsung boot-blocking
 protections (uH/RKP/KDP, DEFEX, PROCA, FIVE) are turned off — which a *self-built* kernel needs
-in order to boot at all on this custom-ROM phone. No root is added by this step; your existing
-Magisk stays exactly where it is.
+in order to boot at all on this phone. No root is added by this step; your existing
+root stays exactly where it is.
 
-> **Which source, and one caveat that is now real.** Until 2026-11-11 the source was firmware
-> `S928BXXU5DZDP` — the same Android 16 base this phone's ROM runs. The current tree is the
-> Android 17 drop `S928BXXS6EZJ1` (kernel 6.1.162), while the ROM is still Android 16. The KMI is
-> unchanged and module ABI is keyed on the KMI plus vermagic/CRCs rather than on the build string
-> (`FACTS §0.3.1`), so the ROM's stock `vendor_dlkm` modules are expected to load — but that is
-> **unverified**, because no kernel from this tree has been on the device yet. The rollback below
-> matters more than usual: if the phone boots to a black screen or a bootloop, re-flash your
-> `boot.img` and report which step failed.
+> **Which source, and what is already known.** The tree is Samsung's Android 17 drop
+> `S928BXXS6EZJ1` (kernel 6.1.162) and the phone runs Samsung's Android 17 firmware
+> `S928BXXU6EZIF` — the same base, one vendor increment apart, same KMI. This combination has been
+> flashed and measured: 542 modules loaded, Wi-Fi associated, cellular in service, audio card up,
+> camera opened, no kernel faults (`FACTS` §0.8). On the previous Android 16 pairing the same five
+> protection changes also booted fully (`FACTS` §0.3.3). The rollback below is still written for the
+> case where a *future* build misbehaves.
 
 **How we flash it:** in a custom recovery (TWRP), the simplest way is **Install Image** of the raw
 `boot.img` straight to the Boot partition (§3a) — no zip, no on-device tools. The **AnyKernel3
@@ -46,16 +45,16 @@ zip** (§3b) is an alternative that swaps just the kernel into the current `boot
 
 | # | Prerequisite | Why | How to confirm |
 |---|---|---|---|
-| 1 | **Bootloader unlocked** | An unsigned custom kernel only flashes on an unlocked bootloader. | You already run BeyondROM — it's unlocked. Nothing to do. |
-| 2 | **Your current `boot.img` saved off-device** | This is your one-file rollback. | You already have it: `BeyondROM_images/boot.img` on your Drive. Keep it somewhere you can find it fast. |
+| 1 | **Bootloader unlocked** | An unsigned custom kernel only flashes on an unlocked bootloader. | It already is — this kernel is running on the phone. Nothing to do. |
+| 2 | **Your current `boot.img` saved off-device** | This is your one-file rollback. | Take it now: `dd if=/dev/block/by-name/boot of=/sdcard/stock-boot.img` as root, or unpack it from the firmware's `AP_*.tar.md5`. Keep it where you can find it fast. |
 | 3 | **A working custom recovery** (TWRP / OrangeFox) that can flash a zip, for the primary method | The AnyKernel3 zip is flashed *from recovery*. If you don't have one, use the Odin/`dd` fallback in §4 instead — those don't need a recovery. | Boot to recovery once and confirm it comes up and has an "Install zip" / "Apply update → sideload" option. |
-| 4 | **Full stock `S928BXXU5DZDP` firmware stashed off-device** *(strongly recommended)* | The ultimate "get me back to normal" if anything unexpected happens. Its `AP_*.tar.md5` holds pristine `boot`, `init_boot`, `vendor_boot`, and `super`. | Download the 4-file firmware for build `S928BXXU5DZDP` (e.g. via Frija/Samfw) and keep the `AP`, `BL`, `CP`, `CSC` files. You do **not** flash them now — they're the safety net. |
+| 4 | **Full stock `S928BXXU6EZIF` firmware stashed off-device** *(strongly recommended)* | The ultimate "get me back to normal" if anything unexpected happens. Its `AP_*.tar.md5` holds pristine `boot`, `init_boot`, `vendor_boot` and `super`. | Keep the 4-file firmware for the build the phone runs (`S928BXXU6EZIF`, e.g. via Frija/SamFirm). You do **not** flash it now — it is the safety net. |
 | 5 | **Battery ≥ 50%, and a USB cable + a PC** (for `adb sideload`, or the Odin/`dd` fallback) | A flash interrupted by a dead battery or bad cable is how avoidable problems happen. | — |
 
 > For **this** kernel-only flash, prerequisite #2 alone is a complete rollback (we only change
 > `boot`). #4 is belt-and-suspenders for peace of mind and for the later phases where we *do*
-> touch `init_boot`/`vendor_dlkm`. **You told me your current rollback is only the BeyondROM
-> `boot.img`** — that is enough to undo *this* kernel-only flash, but I still recommend grabbing
+> touch `init_boot`/`vendor_dlkm`. **A saved stock `boot.img` is enough to undo *this* kernel-only
+> flash** — but keep the full firmware too, because the LKM installs live in `init_boot`.
 > the full stock firmware (#4) before we get to the phases that touch other partitions.
 
 ---
@@ -155,8 +154,8 @@ reboot
 
 ## 5. First boot — what to expect
 
-- **The "unlocked bootloader / custom" warning screen at power-on is normal** — you already see
-  it with BeyondROM. It is not a failure.
+- **The "unlocked bootloader / custom" warning screen at power-on is normal** — it was there
+  before this flash. It is not a failure.
 - First boot after a kernel change can take **a few minutes longer** than usual. Give it up to
   ~5 minutes before treating it as stuck.
 
@@ -185,7 +184,7 @@ Bluetooth") means the module pipeline needs work before we go further — so ple
 - [ ] **Camera** opens and takes a photo (front and rear)
 - [ ] **Fingerprint** unlock works
 - [ ] No *new* warning screens beyond the usual unlocked-bootloader one
-- [ ] Root still works (Magisk app still shows installed — we didn't touch it)
+- [ ] Root still works (the KernelSU Next manager still grants root — `init_boot` was not written)
 
 ---
 
@@ -197,22 +196,23 @@ You changed only `boot`, so rollback is one flash. **Tip:** before you flash in 
 - **Via recovery (TWRP):** *Restore* the Boot backup you made before flashing. (AnyKernel3 also
   keeps a backup of the boot image it replaced, under `/data` — but your own TWRP backup is the
   one to rely on.)
-- **Via Odin:** wrap your saved stock kernel `BeyondROM_images/boot.img` into a `.tar` and
+- **Via Odin:** wrap your saved stock `boot.img` into a `.tar.md5` and
   Odin-flash it to **AP** (Download Mode as in §4a). Or Odin the full stock `AP` from prereq #4.
-- **Via root `dd`:** `dd if=/sdcard/Download/BeyondROM-boot.img of=/dev/block/by-name/boot` then
-  `reboot` (use the backup `dd` made in §4b, or your saved `BeyondROM_images/boot.img`).
+- **Via root `dd`:** `dd if=/sdcard/Download/stock-boot.img of=/dev/block/by-name/boot` then
+  `reboot` (use the backup `dd` made in §4b, or the image you saved per prerequisite #2).
 - **If the phone won't boot at all:** boot into **Download Mode** (power off, Volume-Down +
   Volume-Up, plug in USB) — it's always reachable regardless of kernel state — and Odin-flash the
   stock `boot` (or the full stock `AP` from prereq #4). A bad kernel can always be undone this way.
 
-Rolling back the kernel does **not** touch your data, Magisk, or the ROM.
+Rolling back the kernel does **not** touch your data, the installed firmware, or root (root lives in
+`init_boot`, which this procedure never writes).
 
 ---
 
 ## 8. vbmeta / verified boot (safety net — you should not need it)
 
-Your BeyondROM already ships a **patched vbmeta** with verification disabled, which is why an
-unsigned custom `boot.img` flashes and boots. So for this test you do **nothing** with vbmeta.
+The installed firmware already accepts an unsigned custom `boot.img` — the kernel you are running
+proves it. So for this test you do **nothing** with vbmeta.
 
 - **Do NOT re-flash a stock `vbmeta`** over your setup — that turns verification back on and a
   custom kernel will then be rejected. (This is the one way to turn an easy rollback into a hard
@@ -227,7 +227,7 @@ unsigned custom `boot.img` flashes and boots. So for this test you do **nothing*
 
 ## 9. Logs — capture a baseline now, and the same set after flashing
 
-Your BeyondROM (stock kernel) is our **known-good reference**. We capture the same set of logs
+The stock kernel for the same firmware is our **known-good reference**. We capture the same set of logs
 **now**, then **again after flashing**; the *difference* is the diagnosis — above all, any driver
 that loaded on stock but fails to load on our kernel (that's what "some hardware might not work"
 looks like). Both facilities we rely on are confirmed present in this kernel: `/proc/config.gz`
@@ -246,7 +246,7 @@ single `/sdcard/e3q-logs/<tag>.tar` to upload and share. The manual commands bel
 thing, for reference or if you prefer running them by hand.
 
 **Manual setup (same for every capture):** phone connected to a PC by USB with `adb` working, and
-root (Magisk). Each block is run from `adb shell`, then `su`. (No PC and no Termux? Run the same
+root. Each block is run from `adb shell`, then `su`. (No PC and no Termux? Run the same
 commands in any root terminal app, then share the `/sdcard/e3q-logs` folder.)
 
 ### 9.1 The capture set — run this BOTH times (only `TAG` changes)

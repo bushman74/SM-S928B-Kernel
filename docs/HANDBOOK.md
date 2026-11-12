@@ -29,15 +29,19 @@ ground truth); fix the handbook to match.
 
 We are building a custom Android **kernel** for the Samsung Galaxy S24 Ultra (model
 **SM-S928B**, codename **e3q**, SoC **Qualcomm SM8650 / Snapdragon 8 Gen 3**, Qualcomm target
-name **pineapple**). The end goal, in strict priority order, is: (1) a **reproducible build of
-Samsung's own source that boots with all hardware working**; then (2) **KernelSU Next** root; then
-(3) **SUSFS** on top. Where they landed: goal 1 is **done** (Build #9, device-verified); goal 2
-(root) was **achieved on-device** by patching `init_boot` with the KSU-Next manager on the ROM's
-existing kernel — no custom-kernel change needed; goal 3 (SUSFS) is **paused** (incompatible with
-KernelSU LKM mode for now — see §9 and `DECISIONS.md 2026-08-17`).
+name **pineapple**). The goal is a **reproducible build of Samsung's own source that boots with all
+hardware working**, achieved by disabling a small, documented set of vendor protections and by
+nothing else. It is **met** — device-verified on the Android 16 drop (Build #9) and again on the
+Android 17 drop (`FACTS` §0.8).
 
-The device is bootloader-unlocked, running a custom ROM (**BeyondROM 5.0**, firmware base
-**DZDP**), and already rooted (with Magisk Alpha, which the owner will remove). No warranty/Knox
+Root and SUSFS are **not** part of this project's output. KernelSU Next runs in **LKM mode** — its
+manager patches `init_boot.img` on the device and loads `kernelsu.ko` from there — and SUSFS is
+installed the same way, as an LKM inside that same `init_boot.img`. Neither is compiled, patched or
+referenced by this tree; §9 states the one kernel property that makes them possible and why we
+happen to have it.
+
+The device is bootloader-unlocked, rooted, and runs Samsung's own Android 17 firmware
+(**`S928BXXU6EZIF`**, 2026-11) with this repo's `boot.img`. No warranty/Knox
 warnings are needed.
 
 ---
@@ -57,8 +61,8 @@ warnings are needed.
 | Platform Android version | **Android 17** | `README_Platform.txt` ("version info - Android 17.0"), archive name `..._17_...` |
 | Reference compiler | Clang **`r487747c`** | `build.config.constants:2` (`CLANG_VERSION=`) |
 | Firmware build string | **`S928BXXS6EZJ1`**, on a base archive of `S928BXXU6EZIF` | the OSRC overlay archive name; the base archive (`SM-S928B_17_Opensource`) carries no build string |
-| Current ROM on device | BeyondROM 5.0 (base DZDP) | owner-supplied |
-| Verified boot state | ROM ships **patched vbmeta** (AVB disabled) | owner-confirmed, `FACTS.md §0.6` |
+| Firmware on the device | **Samsung Android 17, `S928BXXU6EZIF`** (SDK 37) — matches this source base | measured 2026-11-12, `FACTS` §0.7 |
+| Verified boot state | an unsigned self-built `boot.img` boots, so the unit permits it; the reported props are spoofed by the root setup | `FACTS` §0.6/§0.7 |
 
 **The Android-14-vs-17 subtlety (important, and a common source of confusion):** the *platform*
 (the Android OS on the phone) is Android **17**. The *kernel* is 6.1 with the KMI
@@ -222,7 +226,7 @@ DSP, sensors, fingerprint, battery, …). **None** must be reused as a stock bin
 module, turning the built `Image` + `.ko` set into flashable `init_boot`/`vendor_boot`/
 `vendor_dlkm` images means repacking those partitions in their exact on-device format (compression,
 layout, footers). The reliable base for that repack is the **stock partition images** from the
-matching firmware (`S928BXXU5DZDP`). That is why the owner obtaining the stock firmware is a
+matching firmware. That is why the owner keeping the stock firmware (today `S928BXXU6EZIF`) is a
 prerequisite for the packaging step — it is both the repack scaffold and the rollback path.
 
 **A legitimate simplest-first path:** because our kernel is built with the same compiler/config as
@@ -255,7 +259,7 @@ modules in §8, which *are* kernel behaviour and are fixed in source.
 
 These are Samsung/Knox protections that block a modified kernel from booting and/or block an
 out-of-tree module (the root LKM) from loading. They are neutralized **in source** (we have it),
-one per commit. **On this custom-ROM device they must be disabled in Phase 1** — a self-built
+one per commit. **On this device they must be disabled** — a self-built
 kernel with them enabled will not boot at all (owner-confirmed; `DECISIONS.md 2026-08-12`), so
 this is not deferred to the root phase. `docs/FACTS.md §0.4` has the exact evidence; the key
 structural finding is that **none of them are force-selected** (`select` grep is empty), so each
@@ -277,18 +281,31 @@ remove the mechanism cleanly and visibly in `git log`.
 
 ---
 
-## 9. Root (and why SUSFS is paused)
+## 9. Root and SUSFS — LKMs in `init_boot.img`, not a kernel feature of ours
 
-- **KernelSU *Next*** (`github.com/KernelSU-Next/KernelSU-Next`), **not** upstream KernelSU, in
-  **LKM mode**: root is a loadable `.ko` injected into `init_boot.img`, keeping root updatable
-  without a kernel rebuild. **Achieved** (2026-08-16) by patching `init_boot` with the KSU-Next
-  manager and flashing it — running on **BeyondROM's own kernel**, which already has `KPROBES=y`,
-  module signing off, and the Samsung protections off (`FACTS §0.6`). So root needed **no**
-  custom-kernel change, and the from-source KSU pipeline we had built (in-tree `.ko` +
-  `patch-init-boot.sh` + a `kernelsu` workflow input) was removed as unused (`DECISIONS.md 2026-08-17`).
-- **SUSFS** — **paused.** Its author confirmed SUSFS is incompatible with KernelSU's LKM mode for
-  now (a performance trade-off) and will revisit later. Since root here is LKM, SUSFS is dropped
-  from scope until that changes; all its artifacts were removed (`DECISIONS.md 2026-08-17`).
+Both are **loadable kernel modules installed into `init_boot.img`** by their own installers; neither
+is a change to this source tree.
+
+- **KernelSU Next** (`github.com/KernelSU-Next/KernelSU-Next`) in **LKM mode**: the manager patches
+  `init_boot.img`, writes `kernelsu.ko` into the ramdisk, and the module hooks the kernel at boot.
+  Root is therefore updatable without a kernel rebuild.
+- **SUSFS** ships alongside it as its own LKM in the same `init_boot.img`.
+
+**The only kernel property that matters** is whether a module Samsung did not sign may load. That is
+exactly what `CONFIG_MODULE_SIG_PROTECT` (protection #7) gates, and we already turn it off for an
+independent reason — Samsung's own GKI modules are signed with Samsung's key, and on a kernel signed
+with ours they were rejected until the gate came off, which is what killed Wi-Fi/BT/NFC
+(`FACTS` §0.3.1). Root is a *side effect* of that decision, not its motivation. `CONFIG_KPROBES=y`
+(hooks) and `MODULE_SIG_FORCE` being unset (signing) are stock properties of this tree — nothing was
+added for root.
+
+**Evidence from the device** (2026-11-12): `susfs_guard_lkm: loaded`, root shell in `u:r:ksu:s0`, on
+our `6.1.162-android14-11---ab` kernel. The same LKMs load on Samsung's own kernel for the same
+firmware, which is the cleanest demonstration that this tree is not the variable.
+
+If a future Samsung drop ever made foreign-signed modules unloadable (e.g. `MODULE_SIG_FORCE=y`
+appearing in the defconfig), that would be recorded as a **hardware/ABI** finding under protection #7
+— it would break the stock GKI modules first.
 
 ---
 
@@ -426,19 +443,20 @@ clang id from a constant that must match the new drop.
 ## 12. The phase plan and where we are now
 
 Phases are sequential; each has an **exit gate that requires a real flash on real hardware**
-(full detail: `docs/PLAN.md`). Current status in **bold**.
+(full detail and checklists: `docs/PLAN.md`).
 
-| Phase | Goal | Exit gate | Status |
-|---|---|---|---|
-| 0 — Discovery | Know the tree with zero assumptions | Owner reads `FACTS.md`; no `TBD` in blocking fields | ✅ **done** |
-| 1 — Reproducible stock build that boots | Compile Samsung source; boot with all hardware working | Device boots; Wi-Fi/BT/data/S-Pen/camera/fingerprint all confirmed | ✅ **done** — Build #9 boots with all hardware working, audio included (`FACTS §0.3.2`). |
-| 2 — Reproducibility hardening | Deterministic builds; documented flash+rollback | Owner can flash, break, and recover unaided | ✅ **done** — `FLASHING.md` + rollback tested; regression baseline captured. |
-| 3 — KernelSU Next root | Root on the device | KSU Next shows active + grants root; hardware checklist passes | ✅ **done** — via the KSU-Next manager on BeyondROM's kernel (no custom-kernel change). |
-| 4 — SUSFS | SUSFS on a working KSU Next | SUSFS active; root works; hardware checklist passes | ⏸ **paused** — incompatible with KernelSU LKM mode for now (`DECISIONS.md 2026-08-17`). |
-| 5 — Regression checklist | Guard against silent breakage at every gate | Recorded per commit SHA | ✅ **set up** — `REGRESSION.md`, Build #9 baseline. |
+| Phase | Goal | Status |
+|---|---|---|
+| 0 — Discovery | Know the tree with zero assumptions | done — `FACTS.md` has no open blocking field |
+| 1 — A reproducible build that boots | Compile Samsung source; boot with all hardware working | **done twice** — Build #9 (Android 16, audio included) and the Android 17 build (`FACTS` §0.8) |
+| 2 — Reproducibility hardening | Deterministic builds; documented flash + rollback | done — `FLASHING.md`, rollback exercised, regression baseline captured |
+| 3 — Stay current with Samsung's drops | A new vendor release costs an afternoon, never a blind force-push | ongoing — the Android 17 import is the worked example (§11.1) |
+| 4 — Read the device back | Replace "it booted" with evidence, in one run | done — `kernel_debug.sh` + §16, which is what §0.8 rests on |
+| 5 — Regression checklist | Guard against silent breakage at every gate | runs at every flash — `REGRESSION.md` |
 
-**Explicitly out of scope** (reopen only via a new `DECISIONS.md` entry): Qualcomm CLO
-backporting; AutoFDO; kernel version bumps beyond the LTS SUBLEVEL.
+**Explicitly out of scope** (reopen only via a new `DECISIONS.md` entry): Qualcomm CLO backporting;
+AutoFDO; kernel version bumps beyond the vendor's LTS SUBLEVEL; and building root or SUSFS into the
+kernel image, which is not how either is installed.
 
 ---
 
@@ -502,7 +520,79 @@ from the same commit uses the same compiler and tools.
 | The build invocation / LTO handling / artifact staging | `scripts/build.sh` |
 | Repack into flashable images | `scripts/package.sh` |
 | The CI job (steps, caching, inputs) | `.github/workflows/build.yml` |
-| A Samsung protection off-switch | the relevant defconfig / Kconfig / C file, one commit each (Phase 3) |
+| A Samsung protection off-switch | the relevant defconfig / Kconfig / C file, **one commit each** — then re-check `FACTS.md §0.4` and the built config |
+| What the device is really doing | run `kernel_debug.sh`, then read §16 |
 | A settled decision | append to `docs/DECISIONS.md` |
 | A newly learned fact about the tree | `docs/FACTS.md` (then reconcile this handbook) |
 | The rules for how work is done | `CLAUDE.md` |
+
+---
+
+## 16. Reading the device back — how to interpret a `kernel_debug` dump
+
+"Did it come up correctly?" is a question about evidence, not about feelings. One run of
+`kernel_debug.sh` (kept in the owner's project folder; 28 files, `sh`-compatible, root required)
+answers almost all of it without a PC: it writes `/sdcard/kernel_debug/<timestamp>/` plus one
+tarball. This section is the reading guide, so the next session does not have to rediscover what each
+line means.
+
+### 16.1 The four files that decide most questions
+
+| File | Question it answers | What "good" looks like |
+|---|---|---|
+| `02-modules.txt` | Did every module load? | `in modules.load but NOT loaded` contains only `kheaders`, `*_test`, `*_perfmon` — the three stock also omits. A *functional* driver in that list is the Build-#7 failure mode |
+| `03-config-summary.txt` | Is this our kernel, with the protections off? | `UH`/`SECURITY_DEFEX`/`FIVE`/`MODULE_SIG_PROTECT` = *not set*; `RKP`/`KDP`/`PROCA` **absent** (see 16.3); `LTO_NONE=y`, `CFI_CLANG=y`, `MODVERSIONS=y`, `KPROBES=y` |
+| `15-dmesg-coverage.txt` | Does the dmesg still contain boot? | `boot_banner: PRESENT`. `ABSENT` is normal on this device (16.4), not a fault |
+| `16-dmesg-signatures.txt` | Any kernel fault? | `Call trace`, `BUG:`, `WARNING:`, `hung task`, `RCU stall` all **0** |
+
+### 16.2 Taint flags — the honest summary of everything the kernel noticed
+
+`/proc/sys/kernel/tainted` is a bitmask; decode it rather than quoting it:
+
+| Bit | Value | Flag | Means | On this device |
+|---|---|---|---|---|
+| 2 | 4 | `S` | CPU out of spec | set — a vendor-kernel property |
+| 9 | 512 | `W` | **a `WARN` fired** | set — see 16.5 |
+| 10 | 1024 | `C` | staging ("CRAP") driver loaded | set — Samsung's own staging drivers |
+| 12 | 4096 | `O` | out-of-tree module | expected: every vendor `.ko` |
+| 13 | 8192 | `E` | unsigned / foreign-signed module | expected: `MODULE_SIG_PROTECT` off |
+
+`tainted=13828` = 4 + 512 + 1024 + 4096 + 8192, i.e. exactly that set. Source of the bit numbers:
+`include/linux/panic.h` in this tree — never from memory.
+
+### 16.3 A protection symbol can be *absent* rather than `=n`
+
+`RKP` and `KDP` `depends on UH`, and `PROCA` `depends on FIVE` (`proca/Kconfig`). Turn the parent
+off and Kconfig never asks the child, so the symbol disappears from the final `.config` entirely —
+that is still "off", and it is the cleanest possible form of it. This is why the protection loop
+prints `absent from the built config` instead of an empty value.
+
+### 16.4 Why the kernel log only holds ~50 seconds
+
+The bootloader passes `log_buf_len=256K`, so the ring is 256 KB, and steady-state logging here is
+loud (`cnss` alone produced ~900 lines in 50 s during the 2026-11-12 dump). Consequences:
+
+- Any boot-time question must be answered **at boot time**. pstore (`/sys/fs/pstore`) only fills on a
+  panic, and logd no longer mirrors kmsg into logcat, so `logcat -b kernel` is empty by design on
+  modern Android.
+- `15-dmesg.txt` is therefore a *tail*, and the boot banner is usually gone. That is expected.
+
+### 16.5 Counters that lie, and the three that lied here
+
+The first collector run printed `BUG: 5` and `watchdog 6` on a perfectly healthy device. Cause:
+
+- `BUG:` matched the fingerprint driver's periodic `fps_qfs4008_work_func_debug:` line — `bug:` is
+  inside `debug:`. Fixed with `\bBUG:`.
+- `watchdog` matched `msm_watchdog_data - pet: …` — the watchdog *being fed* every 9.5 s. Fixed by
+  counting `watchdog bite|soft lockup|hard LOCKUP` instead.
+- the `/proc/interrupts` ranking summed the trailing numeric hwirq column, so it ranked by address,
+  not by interrupt count. Fixed by summing only the leading run of per-CPU counts.
+
+A counter that cries wolf is worse than no counter: it costs a session to disprove.
+
+### 16.6 What a dump cannot answer
+
+Sound actually coming out of the speaker; whether a photo looked right; whether a call connected;
+whether a fingerprint unlocked; whether Bluetooth paired. Those stay on the manual checklist in
+`docs/REGRESSION.md`. Everything else — module set, protection state, subsystem bring-up, radios,
+charging, thermal, services, faults — is in the dump.

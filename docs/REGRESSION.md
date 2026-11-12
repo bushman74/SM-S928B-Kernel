@@ -40,9 +40,10 @@ device hot and sluggish briefly. A userspace VPN/proxy stack (clash/protonvpn/wi
 separate, kernel-independent heat source. To attribute heat to the kernel, compare **idle,
 settled** (30+ min post-boot, same apps) against stock — not a just-booted capture.
 
-## Baseline — Build #9 (`aedaf28`, protections off, no KernelSU)
+## Baseline — Build #9 (`aedaf28`, Android 16 drop, protections off)
 
-Recorded 2026-08-15. This is the reference every later gate is compared against.
+Recorded 2026-08-15 on the Android 16 drop. Superseded by the Android 17 table below for builds from
+`S928BXXS6EZJ1` onward; kept because it is the only exhaustive A/B against a known stock kernel.
 
 | Item | Result |
 |---|---|
@@ -66,3 +67,33 @@ Recorded 2026-08-15. This is the reference every later gate is compared against.
 
 **Phase-1 exit gate: MET** — reproducible build of unmodified Samsung source (protections-off
 only) boots with all hardware working.
+
+## Baseline — Android 17 build (`6.1.162`, CI run `43099280819`, protections off)
+
+Recorded 2026-11-12 from `kernel_debug.sh` (`FACTS` §0.8). This is the reference every later gate on
+the Android 17 line is compared against; the Build #9 table above remains the Android 16 reference.
+
+| Item | Result | Evidence |
+|---|---|---|
+| 1 Boots | ✅ | uptime 2091 s; `fsck.f2fs` shows the checkpoint moving to `6.1.162` |
+| 2 Modules loaded | ✅ 542, and the only three absent are the ones stock also omits | `02-modules.txt` |
+| 3 Protections off in the running config | ✅ all seven | `03-config-summary.txt` |
+| 4 Wi-Fi associate + internet | ✅ associated, `VALIDATED`, IPv4 present | `09-network-wifi-bt.txt` |
+| 5 Mobile data | ✅ `IN_SERVICE` on PS | `13-telephony.txt` |
+| 6 Calls | ⏳ owner-confirmed pending — radios were in service, no call placed during the dump | manual |
+| 7 Audio play + record | ⏳ pending — sound card + 49 PCMs present, nothing played | manual |
+| 8 Camera capture | ✅ session opened on device 20 (image quality is manual) | `08-camera.txt` |
+| 9 Fingerprint unlock | ⏳ pending (service up, no unlock during the dump) | manual |
+| 10 S-Pen | ⏳ pending (input device registered; hover/write manual) | manual |
+| 11 Sensors | ✅ multihal up, modules initialised | `10-sensors-input.txt` |
+| 12 GPS | ⏳ pending | manual |
+| 13 Bluetooth | ⏳ not exercised — BT was off, so `hci0` was absent by choice | manual |
+| 14 DSPs up | ✅ ADSP/MSS/CDSP running, SPSS attached | `06-dsp-remoteproc.txt` |
+| 15 No native crashes since boot | ✅ pstore empty, no `Fatal signal`, no HAL death loop | `17-logcat-summary.txt` |
+| 16 Kernel faults | ✅ `Call trace`/`BUG:`/`WARNING:`/`hung task` all 0 | `16-dmesg-signatures.txt` |
+| 17 Battery/thermals at steady state | ✅ no throttling (cooling `0/36`), 36.5 °C, 2.7 A charging | `04-cpu-thermal-battery.txt` |
+| 18 Play Integrity | ⚠ `MEETS_BASIC_INTEGRITY` only — investigated, not attributable to this kernel (`DECISIONS` 2026-11-12) | manual |
+
+The ⏳ rows are exactly the ones a dump cannot answer. They are not failures and they are not
+"surely fine" — they are untested until someone does them, which is the whole point of keeping this
+table next to `FLASHING.md`.

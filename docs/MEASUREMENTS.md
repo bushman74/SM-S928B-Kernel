@@ -55,3 +55,58 @@ modules, and DSP subsystems are present and in the same state as stock. Owner ha
 spot-checks still pending to close the last mile: camera capture, fingerprint unlock, call
 audio (both directions), GPS lock, auto-rotate/proximity. (Voice recording: owner-confirmed
 working.)
+
+---
+
+## 2026-11-12 — Android 17 build, first full read-back (dump, not A/B)
+
+**Setup.** One run of `kernel_debug.sh` (28 files) on the phone: Samsung Android 17 firmware
+`S928BXXU6EZIF` (SDK 37), kernel `6.1.162-android14-11---ab` from CI run `43099280819`, our five
+protection commits applied, uptime 2091 s at capture. Unlike the 2026-08-15 entry this is **not** an
+A/B against stock — it is the first measurement of a build whose reference point (the Android 17 stock
+config) does not exist yet, so every line is an absolute check rather than a difference.
+
+**Method.** `00-SUMMARY.txt` and the per-subsystem files read directly; the dmesg error counters
+recomputed with `\b` anchors after three of them turned out to be false positives (see below);
+logcat scanned for `FATAL EXCEPTION`, `ANR`, `Fatal signal`, `avc: denied`, HAL death loops and
+keystore/attestation errors.
+
+### Absolute checks that passed
+
+| Check | Measured |
+|---|---|
+| Kernel identity | `6.1.162-android14-11---ab`; `fsck.f2fs` records the checkpoint moving `from "6.1.145-…"` `to "6.1.162-…"` |
+| Protections | `UH`/`SECURITY_DEFEX`/`FIVE`/`MODULE_SIG_PROTECT`/`MODULE_SIG_FORCE` not set; `RKP`/`KDP`/`PROCA` absent via Kconfig dependencies — all seven off |
+| Modules | 542 loaded; 411 in `modules.load`; exactly 3 not loaded (`ipclite_test`, `kheaders`, `llcc_perfmon`); zero load errors |
+| Wi-Fi | associated, 802.11ax/5280 MHz/RSSI −61, capability `VALIDATED` (SSID and LAN address omitted — they identify the owner's network) |
+| Cellular | voice + data `IN_SERVICE`, signal 3, both SIM HALs (carrier omitted) |
+| Audio | `pineapple-mtp-snd-card`, 49 PCM devices, PAL handling screen-state parameters |
+| DSPs | ADSP/MSS/CDSP running, SPSS attached, no firmware failures |
+| Camera | 14 devices; the camera app connected to device 20 and disconnected cleanly |
+| Input | touchscreen, touchpad, e-pen, hall, range, light sensor, vibrator |
+| Charging | 88 %, 4.388 V, 2.725 A, Fast, health Good, 36.5 °C |
+| Services | 452 binder services; all non-running `init.svc.*` are oneshots or ROM-disabled |
+| Faults | `Call trace`/`Oops`/`BUG:`/`WARNING:`/`hung task`/`RCU stall`/panic all **0**; pstore empty |
+
+### Differences from the Android 16 reading, and why
+
+| Item | Android 16 (2026-08) | Android 17 (2026-11) | Explanation |
+|---|---|---|---|
+| `modules.load` size | 472 lines / 351 distinct | 411 | different vendor firmware contents, not our kernel |
+| Loaded modules | 541 | **542** | one more module (the LKM root uses); the three omissions are the same |
+| Config vs stock baseline | 48 differing symbols, all protection family | **57** differing, 48 protection + 9 attributed | the vendor moved its own defconfig and four LTS sublevels landed — table in `DECISIONS.md` 2026-11-11 |
+| Wi-Fi/BT modules | blocked until protection #7 came off | loaded first try | the fix is in the tree and in the running config |
+
+### Three counters in my own collector that lied — and the fix
+
+`BUG:` matched `fps_qfs4008_work_func_debug:` (the fingerprint driver's 11-second debug print) and
+reported five phantom kernel bugs; `watchdog` matched `msm_watchdog_data - pet:` (the dog being fed)
+six times; the `/proc/interrupts` ranking summed the trailing hwirq column and ranked by address.
+Fixed the same day (`\bBUG:`, `watchdog bite|soft lockup|hard LOCKUP`, leading-numeric-run only). The
+lesson is recorded in `HANDBOOK` §16.5 because a counter that cries wolf costs a whole session.
+
+### Verdict
+
+Same conclusion as 2026-08-15, one vendor drop later: the build behaves like the stock kernel for
+every subsystem a dump can see. The two things it cannot see — a kernel `WARN` at an unknown time
+(taint bit 9) and anything needing ears or eyes — are named in `FACTS` §0.8 rather than smoothed over.

@@ -1,25 +1,26 @@
 # Samsung Galaxy S24 Ultra — custom GKI kernel (SM-S928B / e3q)
 
-A from-source rebuild of Samsung's own kernel for the **Galaxy S24 Ultra (SM-S928B)**, changed
-as little as possible to boot on a custom ROM. The guiding rule of the project is *conservatism*:
-build Samsung's **unmodified** source, add only a small, reviewable patch series, and never claim
-something works until it has been flashed and checked on the actual device. (Root and SUSFS were
-later goals; see the status and roadmap below for where they landed.)
+A from-source rebuild of Samsung's own kernel for the **Galaxy S24 Ultra (SM-S928B)**, changed as
+little as possible so that a *self-built* kernel boots on a phone whose firmware is otherwise stock.
+The guiding rule is *conservatism*: compile Samsung's **unmodified** source, add only a small,
+reviewable patch series, and never claim something works until it has been flashed and checked on
+the actual device.
 
-> **Status — custom kernel device-verified · KernelSU Next root working · SUSFS paused.**
-> The self-built kernel (Build #9, the six Samsung protections off) **boots on hardware with all
-> hardware working — Wi-Fi, Bluetooth, mobile data, S-Pen, camera, fingerprint, and audio** (see
-> `docs/FACTS.md` §0.3.2). A tested flash/rollback procedure and a regression baseline are in place.
-> **KernelSU Next root works on the device**, achieved by patching `init_boot` with the KSU-Next
-> manager on the ROM's existing kernel — independent of this from-source build. **SUSFS is paused:**
-> its author confirmed it is incompatible with KernelSU's LKM mode for now. The custom kernel stands
-> as a complete, verified result; no active build task is open against it.
+> **Status — device-verified on Android 17 (2026-11-12).**
+> The tree is Samsung's Android 17 drop `S928BXXS6EZJ1` (kernel **6.1.162**, KMI unchanged at
+> `android14-6.1`). The kernel it produces — the seven Samsung/Android protections off, nothing else
+> changed — **boots on the phone, and a full on-device dump verified it** (`docs/FACTS.md` §0.8):
+> 542 modules loaded with only the three test modules that stock also leaves out; Wi-Fi associated
+> (802.11ax, 5 GHz, valid IPv4, internet validated); cellular *in service* for both voice and data;
+> sound card with 49 PCM devices; ADSP/MSS/CDSP running; camera opened by the camera app; S-Pen,
+> touch and both card slots present; PD fast charging at 2.7 A; and no kernel fault of any kind
+> (`Call trace`, `BUG:`, `WARNING:`, `hung task` all zero, pstore empty).
 >
-> **Source tree: Android 17 (2026-11-11).** The tree was re-imported onto Samsung's newer OSRC drop
-> `S928BXXS6EZJ1` (Android 17, kernel **6.1.162**, KMI unchanged at `android14-6.1`) and the
-> five-commit protection series was replayed onto it — see `docs/DECISIONS.md` 2026-11-11. Build #9
-> stays the last *device-verified* result and was produced from the previous drop (`S928BXXU5DZDP`,
-> 6.1.145); nothing built from the new tree has been flashed yet.
+> **Root and SUSFS are not part of this tree.** KernelSU Next runs in **LKM mode** — its manager
+> patches `init_boot.img` on the device and loads `kernelsu.ko` from there — and SUSFS is installed
+> the same way, as an LKM inside that same `init_boot.img`. Nothing under `kernel_platform/` is
+> patched for either, and the kernel needs no change to host them: the gate that would reject a
+> module signed by someone else is already open (`MODULE_SIG_PROTECT` off, protection #7).
 
 This repository is a work log as much as a kernel tree: every change is a small commit with its
 reasoning, so a boot failure can be bisected to one decision. If you are reading it to learn how a
@@ -36,7 +37,7 @@ This produces a **kernel that replaces part of your phone's firmware.** Treat it
 - **Compiling is not testing.** No build here is promised to boot. Each build's flashing guide
   states the expected good outcome *and* the failure signature for every step.
 - **Keep a rollback ready** — at minimum your current stock `boot.img`, ideally the full stock
-  `S928BXXU5DZDP` firmware — *before* you flash. The kernel-only first flash is designed so that
+  `S928BXXU6EZIF` firmware (the build the phone now runs) — *before* you flash. The kernel-only first flash is designed so that
   rollback is a single re-flash.
 - Do **not** flash the `vendor_*`/`system_dlkm*` images that appear in build logs — they are
   byproducts, not release artifacts.
@@ -69,8 +70,10 @@ inventory — lives in [`docs/FACTS.md`](docs/FACTS.md), which is the project's 
   defconfig level, one protection per commit. These accept only Samsung's own signed kernel and
   bootloop a modified one; they are the minimum removal required to boot our build.
 
-Root (KernelSU Next) is **not** a change to this source tree — it is applied on-device by patching
-`init_boot` with the KSU-Next manager, and works on the ROM's existing kernel. SUSFS is paused.
+Root (KernelSU Next) and SUSFS are **not** changes to this source tree: both are kernel modules
+installed into `init_boot.img` by their own installers, in LKM mode (see the status block above).
+The tree is compiled, flashed and verified without them, and neither is referenced by any script
+here.
 
 **We deliberately don't touch:**
 
@@ -153,10 +156,13 @@ longer applies is treated as a signal to investigate, not to force.
 
 | Phase | Goal | State |
 |---|---|---|
-| **1** | Reproducible build of Samsung's source that boots with all hardware working (protections off, otherwise unmodified). | **Done — device-verified.** Build #9 boots; all hardware works, audio included (FACTS §0.3.2). |
-| **2** | Reproducibility hardening; a tested flash/rollback procedure. | **Done.** `docs/FLASHING.md` written + rollback tested; regression baseline in `docs/REGRESSION.md`. |
-| **3** | KernelSU Next root. | **Done — root working.** Achieved on-device by patching `init_boot` with the KSU-Next manager (on the ROM's existing kernel); not a change to this source tree. |
-| **4** | ~~SUSFS~~ | **Paused.** Its author confirmed SUSFS is incompatible with KernelSU's LKM mode for now; dropped from scope until that changes (see `docs/DECISIONS.md`). |
+| **1** | Reproducible build of Samsung's source that boots with all hardware working (protections off, otherwise unmodified). | **Done — device-verified twice.** Build #9 on the Android 16 drop (`S928BXXU5DZDP`, 6.1.145) and the Android 17 build (`S928BXXS6EZJ1`, 6.1.162, dump of 2026-11-12) both boot; hardware parity is recorded in `docs/FACTS.md` §0.3.3 and §0.8. |
+| **2** | Reproducibility hardening; a tested flash/rollback procedure. | **Done.** `docs/FLASHING.md` written and rollback exercised; regression baseline in `docs/REGRESSION.md`; config-parity gates in `scripts/`. |
+| **3** | Keep the tree current with Samsung's releases. | **Ongoing.** Each OSRC drop is imported as two commits when Samsung ships it in two parts, the protection series is replayed, `docs/FACTS.md` is re-read off the new tree, and the result is built in CI before it is trusted. The Android 17 import (2026-11-11) is the worked example. |
+| **4** | Read the device back. | **Done.** `kernel_debug.sh` collects 28 files of evidence in one run and `docs/HANDBOOK.md` §16 explains how to read them. This is what turned "it booted" into the hardware table in `FACTS.md` §0.8. |
+
+Root and SUSFS do not appear here as phases: they are installed into `init_boot.img` as kernel
+modules, independently of this tree, and neither requires a kernel change from us.
 
 Each phase has an **exit gate that requires a real flash on real hardware** — see
 [`docs/PLAN.md`](docs/PLAN.md) for the gates and the per-phase checklist.
@@ -168,8 +174,10 @@ Each phase has an **exit gate that requires a real flash on real hardware** — 
 - **Samsung Open Source Release Center** — the kernel and driver source (`S928BXXS6EZJ1`).
 - **[osm0sis/AnyKernel3](https://github.com/osm0sis/AnyKernel3)** — the flashing engine, vendored
   as a pinned submodule and used unmodified.
-- **[KernelSU Next](https://github.com/KernelSU-Next/KernelSU-Next)** — root, applied on-device via
-  the manager (LKM mode), independent of this kernel build.
+- **[KernelSU Next](https://github.com/KernelSU-Next/KernelSU-Next)** — root, delivered as an LKM
+  inside `init_boot.img` by its own manager. Not built, patched or linked by this tree; mentioned
+  because the kernel has to tolerate a foreign-signed module, which it does (§0.8: the SUSFS guard
+  LKM loads).
 
 ## License
 

@@ -8,11 +8,11 @@
 # so there is a single thing to upload and share.
 #
 # Usage (run each one at the right moment):
-#   sh collect-logs.sh stock       # NOW, on the working BeyondROM — the baseline
+#   sh collect-logs.sh stock       # on the vendor kernel for the same firmware — the baseline
 #   sh collect-logs.sh newkernel   # AFTER flashing our kernel, IF it boots — to compare
 #   sh collect-logs.sh bootfail    # after a bootloop + rollback — grabs the saved panic
 #
-# Why a baseline: BeyondROM (stock kernel) is the known-good reference. The difference
+# Why a baseline: the vendor kernel for the same firmware is the known-good reference. The difference
 # between the "stock" and "newkernel" captures is the diagnosis — above all, any driver
 # that loads on stock but not on our kernel (that is what missing hardware looks like).
 #
