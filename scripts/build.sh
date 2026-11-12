@@ -100,31 +100,35 @@ echo "==> Result: Image=${_img:-NONE}  modules=$_nmods"
 #     tree is patched to fall back to them because this build does not run prepare_vendor.sh. Check
 #     the result here as well, so a silent regression fails the job instead of shipping a kernel that
 #     reports "6.1.162-android14-11---ab". Cosmetic only — nothing keys on the release token.
-_sec_env="$KP/common/scripts/sec_env.mk"
+_sec_env_rel="kernel_platform/common/scripts/sec_env.mk"
 _banner="$(grep -ao 'Linux version 6\.1\.[0-9]*-[^ ]*' "$_img" 2>/dev/null | head -1 || true)"
 echo "==> Kernel banner: ${_banner:-<not found>}"
-echo "    sec_env.mk: $_sec_env readable=$([[ -r "$_sec_env" ]] && echo yes || echo no)"
-if [[ ! -r "$_sec_env" ]]; then
-  echo "ERROR: cannot read $_sec_env, so the release-string gate cannot run. That is a broken" >&2
-  echo "       checkout, not a pass — refusing to ship an unverified identity." >&2
+
+# Read the vendor's values from git, not from the working tree: build_with_bazel.py's
+# prepare_sec_env_files() REWRITES scripts/sec_env.mk at the start of every build, filling it from
+# build-environment variables we do not set — so the file on disk is empty of meaning by now.
+# (That is also why the release string needed an inline fallback.) HEAD is what CI checked out.
+_sec_env_git="$(git -C "$ROOT" show "HEAD:$_sec_env_rel" 2>/dev/null || true)"
+if [[ -z "$_sec_env_git" ]]; then
+  echo "ERROR: cannot read $_sec_env_rel from git (HEAD) — the release-string gate would be blind." >&2
   exit 1
 fi
-_cl="$(sed -n 's/^CL_SYNC:=//p' "$_sec_env" | head -1)"
-_bn="$(sed -n 's/^BUILD_NUMBER:=//p' "$_sec_env" | head -1)"
+_cl="$(sed -n 's/^CL_SYNC:=//p' <<< "$_sec_env_git" | head -1)"
+_bn="$(sed -n 's/^BUILD_NUMBER:=//p' <<< "$_sec_env_git" | head -1)"
 _want_suffix="-${_cl}-ab${_bn}"
-echo "    parsed: CL_SYNC='${_cl}' BUILD_NUMBER='${_bn}' -> suffix '${_want_suffix}'"
+echo "    vendor values from git HEAD ($_sec_env_rel): CL_SYNC='${_cl}' BUILD_NUMBER='${_bn}'"
 if [[ -z "$_cl" || -z "$_bn" ]]; then
-  echo "ERROR: could not parse CL_SYNC/BUILD_NUMBER from $_sec_env — the gate would be blind." >&2
+  echo "ERROR: could not parse CL_SYNC/BUILD_NUMBER out of the committed $_sec_env_rel." >&2
   exit 1
 fi
-if [[ "$_banner" == *"$_want_suffix"* ]]; then
-  echo "    release string carries the vendor suffix '${_want_suffix}'"
-else
-  echo "ERROR: the built kernel's release string does not carry '${_want_suffix}'." >&2
-  echo "       setlocalversion normalises it from scripts/sec_env.mk (or from its inline fallback);" >&2
-  echo "       check the e3q hunk is still present in common/ and msm-kernel/scripts/setlocalversion." >&2
+if [[ "$_banner" != *"$_want_suffix"* ]]; then
+  echo "ERROR: the built kernel reports '${_banner}', which does not carry '${_want_suffix}'." >&2
+  echo "       setlocalversion normalises the release suffix to the vendor's; check that the e3q" >&2
+  echo "       hunk is still present in common/ and msm-kernel/scripts/setlocalversion and that its" >&2
+  echo "       inline fallback matches the values above." >&2
   exit 1
 fi
+echo "    release string carries the vendor suffix '${_want_suffix}'"
 if (( _nmods < 100 )); then
   echo "WARN: only $_nmods modules staged (pineapple gki normally builds ~300+). Possible partial build or config regression — check the log before trusting this artifact." >&2
 fi

@@ -207,7 +207,8 @@ sec_scm_version()
 # ---------------------------------------------------------------------------
 e3q_vendor_suffix() {
 	case "$1" in
-	*-ab?*) printf '%s' "$1"; return 0 ;;
+	*-ab|*-) ;;                                # degenerate tail: normalise it
+	*) printf '%s' "$1"; return 0 ;;            # anything else is already meaningful
 	esac
 	_mk="${srctree}/scripts/sec_env.mk"
 	if test -r "$_mk"; then
