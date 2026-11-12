@@ -9,6 +9,11 @@ Last updated: `2026-11-12` · By: `first full device verification on Android 17 
 that quote measurements are device facts from two eras — the Android 16 build (2026-08) and the
 Android 17 build (2026-11) — and each says which. Where the two disagree, the newer one wins.
 
+**Redaction rule.** Values read off the device are redacted per `CLAUDE.md` before they are written here:
+no SSID, BSSID, MAC, LAN address, carrier, number, IMEI or serial. Where such a value would have
+been quoted, the technical property is stated instead — and the omission says so, so that it does
+not look like an oversight to a later reader.
+
 Evidence convention: paths below are relative to the extracted kernel root
 `<extracted>/kernel/` (the archive's `Kernel.tar.gz`), whose top level is
 `build_kernel_GKI.sh`, `kernel_platform/`, `vendor/`. `file:line` citations are from that tree.

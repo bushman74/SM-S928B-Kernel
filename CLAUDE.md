@@ -89,6 +89,25 @@ Note: **SEANDROIDENFORCE and vbmeta/AVB are not in this list.** They are not ker
 — see the packaging rules in the skill — and correctly live as post-build steps regardless of
 source access.
 
+### Device data is redacted before it enters this repository
+
+**This repository is published.** Everything read off the phone passes a filter before it is written
+into a doc, a commit message or a code comment:
+
+- **Never record** an SSID, BSSID, Wi-Fi/Ethernet MAC, LAN or public IP, carrier name, phone number,
+  IMEI/serial, account e-mail, or the list of installed apps.
+- Record the *property* instead of the identifier: "Wi-Fi associated, `VALIDATED` capability, 802.11ax
+  on 5 GHz, RSSI −61" is the technical fact; the SSID and the address are the owner's private data and
+  add nothing a reader needs.
+- If a value is genuinely load-bearing, write `<redacted>` and say why. Anyone who needs the real
+  value can read it off their own device.
+- Applies to log excerpts and screenshots too, not only to `docs/`. A `kernel_debug` dump is raw
+  personal data: quote from it, never paste it.
+
+**Why this rule exists:** on 2026-11-12 an SSID and a LAN address went into `FACTS`/`MEASUREMENTS`/
+`DECISIONS` straight from a device dump, the repository was public, and the history had to be
+rewritten to remove them. The check is cheap; the rewrite is not.
+
 ### One change per commit — quantise as finely as possible
 No omnibus commits. Every commit is the **smallest self-contained unit** that still makes
 sense on its own — split whenever you can, not merely when you must. When two changes could
