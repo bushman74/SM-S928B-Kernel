@@ -94,6 +94,31 @@ _nmods="$(find "$DIST_DIR" -maxdepth 1 -name '*.ko' | wc -l)"
 echo "==> Result: Image=${_img:-NONE}  modules=$_nmods"
 [[ -n "$_img" ]] || { echo "ERROR: no kernel Image staged — the build produced no Image." >&2; exit 1; }
 [[ -s "$_img" ]] || { echo "ERROR: staged Image is zero bytes." >&2; exit 1; }
+
+# --- Release-string parity: `uname -r` must read like the firmware's own kernel. Samsung's values
+#     live in the tree (scripts/sec_env.mk feeds SEC_LOCALVERSION in Samsung's own build); the kernel
+#     tree is patched to fall back to them because this build does not run prepare_vendor.sh. Check
+#     the result here as well, so a silent regression fails the job instead of shipping a kernel that
+#     reports "6.1.162-android14-11---ab". Cosmetic only — nothing keys on the release token.
+_sec_env="$KP/common/scripts/sec_env.mk"
+_want_suffix=""
+if [[ -r "$_sec_env" ]]; then
+  _cl="$(sed -n 's/^CL_SYNC:=//p' "$_sec_env")"
+  _bn="$(sed -n 's/^BUILD_NUMBER:=//p' "$_sec_env")"
+  [[ -n "$_bn" ]] && _want_suffix="-${_cl}-ab${_bn}"
+fi
+_banner="$(grep -ao 'Linux version 6\.1\.[0-9]*-[^ ]*' "$_img" 2>/dev/null | head -1 || true)"
+echo "==> Kernel banner: ${_banner:-<not found>}"
+if [[ -n "$_want_suffix" ]]; then
+  if [[ "$_banner" == *"$_want_suffix"* ]]; then
+    echo "    release string carries the vendor suffix '${_want_suffix}' (scripts/sec_env.mk)"
+  else
+    echo "ERROR: the built kernel's release string does not carry '${_want_suffix}'." >&2
+    echo "       setlocalversion is supposed to normalise it from scripts/sec_env.mk — check that the" >&2
+    echo "       e3q hunk is still present in common/ and msm-kernel/scripts/setlocalversion." >&2
+    exit 1
+  fi
+fi
 if (( _nmods < 100 )); then
   echo "WARN: only $_nmods modules staged (pineapple gki normally builds ~300+). Possible partial build or config regression — check the log before trusting this artifact." >&2
 fi
