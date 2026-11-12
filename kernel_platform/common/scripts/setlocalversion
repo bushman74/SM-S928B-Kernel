@@ -181,6 +181,31 @@ if test -n "${BUILD_NUMBER}"; then
 	res="$res-ab${BUILD_NUMBER}"
 fi
 
+# ---------------------------------------------------------------------------
+# e3q: keep the release string identical to the vendor's.
+#
+# Samsung derives SEC_LOCALVERSION from its build environment
+# ($CL_SYNC / $TARGET_BUILD_VARIANT / $BUILD_NUMBER). Our build does not run
+# Samsung's prepare_vendor.sh, so those arrive empty and the release string
+# degenerates to "6.1.162-android14-11---ab" instead of the stock
+# "6.1.162-android14-11-34343818-abS928BXXU6EZIF". Reconstruct it from the
+# values the tree already ships in scripts/sec_env.mk, so uname -r,
+# /proc/version and the module vermagic report what the firmware reports.
+# Cosmetic only: the release token is what same_magic() skips when CRCs are
+# present, so no module-ABI behaviour depends on it.
+# ---------------------------------------------------------------------------
+case "${SEC_LOCALVERSION}" in
+""|"-ab"|"--ab"|"---ab")
+	if test -r "${srctree}/scripts/sec_env.mk"; then
+		_cl_sync=$(sed -n 's/^CL_SYNC:=//p' "${srctree}/scripts/sec_env.mk" | tr -d '\r')
+		_build_number=$(sed -n 's/^BUILD_NUMBER:=//p' "${srctree}/scripts/sec_env.mk" | tr -d '\r')
+		if test -n "${_build_number}"; then
+			SEC_LOCALVERSION="${_cl_sync}-ab${_build_number}"
+		fi
+	fi
+	;;
+esac
+
 sec_scm_version()
 {
 	# Forcely use android_release and kmi_generation.
