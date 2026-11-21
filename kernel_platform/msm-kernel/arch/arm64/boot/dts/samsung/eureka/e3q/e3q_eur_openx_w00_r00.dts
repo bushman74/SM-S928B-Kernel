@@ -18400,237 +18400,237 @@
 	};
 
 	__symbols__ {
-		cs35l43_l = "/fragment@178/__overlay__/cs35l43-left@41";
-		cs35l43_r = "/fragment@178/__overlay__/cs35l43-right@40";
-		dummy_vreg = "/fragment@176/__overlay__/dummy_vreg";
-		cdc_sec_mi2s_gpios = "/fragment@172/__overlay__/sec_mi2s_pinctrl";
-		tdm0_dout_active = "/fragment@166/__overlay__/tdm0_dout_active";
-		tdm0_din_active = "/fragment@166/__overlay__/tdm0_din_active";
-		tdm0_ws_active = "/fragment@166/__overlay__/tdm0_ws_active";
-		tdm0_clk_active = "/fragment@166/__overlay__/tdm0_clk_active";
-		cs35l43_gpio_default = "/fragment@166/__overlay__/cs35l43_gpio_default";
-		clock_audio_rx_mclk2_2x_clk = "/fragment@164/__overlay__/rx_mclk2_2x_clk";
-		clock_audio_wsa2_tx = "/fragment@164/__overlay__/wsa2_core_tx_clk";
-		clock_audio_wsa_tx = "/fragment@164/__overlay__/wsa_core_tx_clk";
-		clock_audio_tx_1 = "/fragment@164/__overlay__/tx_core_clk";
-		clock_audio_rx_tx = "/fragment@164/__overlay__/rx_core_tx_clk";
-		clock_audio_rx_1 = "/fragment@164/__overlay__/rx_core_clk";
-		clock_audio_wsa_2 = "/fragment@164/__overlay__/wsa2_core_clk";
-		clock_audio_wsa_1 = "/fragment@164/__overlay__/wsa_core_clk";
-		clock_audio_va_1 = "/fragment@164/__overlay__/va_core_clk";
-		wcd939x_rst_gpio = "/fragment@164/__overlay__/msm_cdc_pinctrl@32";
-		wsa_spkr_en13 = "/fragment@164/__overlay__/wsa_spkr_en2_pinctrl";
-		wsa_spkr_en02 = "/fragment@164/__overlay__/wsa_spkr_en1_pinctrl";
-		cdc_dmic67_gpios = "/fragment@162/__overlay__/cdc_dmic67_pinctrl";
-		cdc_dmic45_gpios = "/fragment@162/__overlay__/cdc_dmic45_pinctrl";
-		cdc_dmic23_gpios = "/fragment@162/__overlay__/cdc_dmic23_pinctrl";
-		cdc_dmic01_gpios = "/fragment@162/__overlay__/cdc_dmic01_pinctrl";
-		va_swr_gpios = "/fragment@162/__overlay__/tx_swr_clk_data_pinctrl";
-		rx_swr_gpios = "/fragment@162/__overlay__/rx_swr_clk_data_pinctrl";
-		wsa2_swr_gpios = "/fragment@162/__overlay__/wsa2_swr_clk_data_pinctrl";
-		wsa_swr_gpios = "/fragment@162/__overlay__/wsa_swr_clk_data_pinctrl";
-		cdc_sep_mi2s_gpios = "/fragment@162/__overlay__/sep_mi2s_pinctrl";
-		cdc_sen_mi2s_gpios = "/fragment@162/__overlay__/sen_mi2s_pinctrl";
-		cdc_quin_mi2s_gpios = "/fragment@162/__overlay__/quin_mi2s_pinctrl";
-		cdc_quat_mi2s_gpios = "/fragment@162/__overlay__/quat_mi2s_pinctrl";
-		cdc_tert_mi2s_gpios = "/fragment@162/__overlay__/tert_mi2s_pinctrl";
-		fm_i2s1_gpios = "/fragment@162/__overlay__/fm_i2s1_pinctrl";
-		cdc_pri_mi2s_gpios = "/fragment@162/__overlay__/pri_mi2s_pinctrl";
-		pineapple_snd = "/fragment@162/__overlay__/sound";
-		wcd939x_codec = "/fragment@160/__overlay__/wcd939x-codec";
-		wsa884x_2_0221 = "/fragment@160/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa884x@02170221";
-		wsa884x_2_0220 = "/fragment@160/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa884x@02170220";
-		swr3 = "/fragment@160/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master";
-		wsa2_macro = "/fragment@160/__overlay__/wsa2-macro@6AA0000";
-		wsa884x_0221 = "/fragment@160/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa884x@02170221";
-		wsa884x_0220 = "/fragment@160/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa884x@02170220";
-		swr0 = "/fragment@160/__overlay__/wsa-macro@6B00000/wsa_swr_master";
-		wsa_macro = "/fragment@160/__overlay__/wsa-macro@6B00000";
-		wcd939x_rx_slave = "/fragment@160/__overlay__/rx-macro@6AC0000/rx_swr_master/wcd939x-rx-slave";
-		swr_haptics = "/fragment@160/__overlay__/rx-macro@6AC0000/rx_swr_master/swr_haptics@f0170220";
-		swr1 = "/fragment@160/__overlay__/rx-macro@6AC0000/rx_swr_master";
-		rx_macro = "/fragment@160/__overlay__/rx-macro@6AC0000";
-		tx_macro = "/fragment@160/__overlay__/tx-macro@6AE0000";
-		swr_dmic_01 = "/fragment@160/__overlay__/va-macro@6D44000/va_swr_master/dmic_swr@58350220";
-		swr_dmic_02 = "/fragment@160/__overlay__/va-macro@6D44000/va_swr_master/dmic_swr@58350221";
-		swr_dmic_03 = "/fragment@160/__overlay__/va-macro@6D44000/va_swr_master/dmic_swr@58350222";
-		swr_dmic_04 = "/fragment@160/__overlay__/va-macro@6D44000/va_swr_master/dmic_swr@58350223";
-		wcd939x_tx_slave = "/fragment@160/__overlay__/va-macro@6D44000/va_swr_master/wcd939x-tx-slave";
-		swr2 = "/fragment@160/__overlay__/va-macro@6D44000/va_swr_master";
-		va_macro = "/fragment@160/__overlay__/va-macro@6D44000";
-		cdc_dmic67_data_sleep = "/fragment@158/__overlay__/dmic67_data_sleep";
-		cdc_dmic67_data_active = "/fragment@158/__overlay__/dmic67_data_active";
-		cdc_dmic67_clk_sleep = "/fragment@158/__overlay__/dmic67_clk_sleep";
-		cdc_dmic67_clk_active = "/fragment@158/__overlay__/dmic67_clk_active";
-		cdc_dmic45_data_sleep = "/fragment@158/__overlay__/dmic45_data_sleep";
-		cdc_dmic45_data_active = "/fragment@158/__overlay__/dmic45_data_active";
-		cdc_dmic45_clk_sleep = "/fragment@158/__overlay__/dmic45_clk_sleep";
-		cdc_dmic45_clk_active = "/fragment@158/__overlay__/dmic45_clk_active";
-		cdc_dmic23_data_sleep = "/fragment@158/__overlay__/dmic23_data_sleep";
-		cdc_dmic23_data_active = "/fragment@158/__overlay__/dmic23_data_active";
-		cdc_dmic23_clk_sleep = "/fragment@158/__overlay__/dmic23_clk_sleep";
-		cdc_dmic23_clk_active = "/fragment@158/__overlay__/dmic23_clk_active";
-		cdc_dmic01_data_sleep = "/fragment@158/__overlay__/dmic01_data_sleep";
-		cdc_dmic01_data_active = "/fragment@158/__overlay__/dmic01_data_active";
-		cdc_dmic01_clk_sleep = "/fragment@158/__overlay__/dmic01_clk_sleep";
-		cdc_dmic01_clk_active = "/fragment@158/__overlay__/dmic01_clk_active";
-		rx_swr_data1_active = "/fragment@158/__overlay__/rx_swr_data1_active";
-		rx_swr_data1_sleep = "/fragment@158/__overlay__/rx_swr_data1_sleep";
-		rx_swr_data_active = "/fragment@158/__overlay__/rx_swr_data_active";
-		rx_swr_data_sleep = "/fragment@158/__overlay__/rx_swr_data_sleep";
-		rx_swr_clk_active = "/fragment@158/__overlay__/rx_swr_clk_active";
-		rx_swr_clk_sleep = "/fragment@158/__overlay__/rx_swr_clk_sleep";
-		tx_swr_data2_active = "/fragment@158/__overlay__/tx_swr_data2_active";
-		tx_swr_data2_sleep = "/fragment@158/__overlay__/tx_swr_data2_sleep";
-		tx_swr_data1_active = "/fragment@158/__overlay__/tx_swr_data1_active";
-		tx_swr_data1_sleep = "/fragment@158/__overlay__/tx_swr_data1_sleep";
-		tx_swr_data0_active = "/fragment@158/__overlay__/tx_swr_data0_active";
-		tx_swr_data0_sleep = "/fragment@158/__overlay__/tx_swr_data0_sleep";
-		tx_swr_clk_active = "/fragment@158/__overlay__/tx_swr_clk_active";
-		tx_swr_clk_sleep = "/fragment@158/__overlay__/tx_swr_clk_sleep";
-		wsa2_swr_data_active = "/fragment@158/__overlay__/wsa2_swr_data_pin/wsa2_swr_data_active";
-		wsa2_swr_data_sleep = "/fragment@158/__overlay__/wsa2_swr_data_pin/wsa2_swr_data_sleep";
-		wsa2_swr_clk_active = "/fragment@158/__overlay__/wsa2_swr_clk_pin/wsa2_swr_clk_active";
-		wsa2_swr_clk_sleep = "/fragment@158/__overlay__/wsa2_swr_clk_pin/wsa2_swr_clk_sleep";
-		wsa_swr_data_active = "/fragment@158/__overlay__/wsa_swr_data_pin/wsa_swr_data_active";
-		wsa_swr_data_sleep = "/fragment@158/__overlay__/wsa_swr_data_pin/wsa_swr_data_sleep";
-		wsa_swr_clk_active = "/fragment@158/__overlay__/wsa_swr_clk_pin/wsa_swr_clk_active";
-		wsa_swr_clk_sleep = "/fragment@158/__overlay__/wsa_swr_clk_pin/wsa_swr_clk_sleep";
-		spkr_02_sd_n_active = "/fragment@158/__overlay__/spkr_02_sd_n/spkr_02_sd_n_active";
-		spkr_02_sd_n_sleep = "/fragment@158/__overlay__/spkr_02_sd_n/spkr_02_sd_n_sleep";
-		lpi_aux4_sd1_active = "/fragment@158/__overlay__/lpi_aux4_sd1/lpi_aux4_sd1_active";
-		lpi_aux4_sd1_sleep = "/fragment@158/__overlay__/lpi_aux4_sd1/lpi_aux4_sd1_sleep";
-		lpi_aux4_sd0_active = "/fragment@158/__overlay__/lpi_aux4_sd0/lpi_aux4_sd0_active";
-		lpi_aux4_sd0_sleep = "/fragment@158/__overlay__/lpi_aux4_sd0/lpi_aux4_sd0_sleep";
-		lpi_aux4_ws_active = "/fragment@158/__overlay__/lpi_aux4_ws/lpi_aux4_ws_active";
-		lpi_aux4_ws_sleep = "/fragment@158/__overlay__/lpi_aux4_ws/lpi_aux4_ws_sleep";
-		lpi_aux4_sck_active = "/fragment@158/__overlay__/lpi_aux4_sck/lpi_aux4_sck_active";
-		lpi_aux4_sck_sleep = "/fragment@158/__overlay__/lpi_aux4_sck/lpi_aux4_sck_sleep";
-		lpi_aux3_sd1_active = "/fragment@158/__overlay__/lpi_aux3_sd1/lpi_aux3_sd1_active";
-		lpi_aux3_sd1_sleep = "/fragment@158/__overlay__/lpi_aux3_sd1/lpi_aux3_sd1_sleep";
-		lpi_aux3_sd0_active = "/fragment@158/__overlay__/lpi_aux3_sd0/lpi_aux3_sd0_active";
-		lpi_aux3_sd0_sleep = "/fragment@158/__overlay__/lpi_aux3_sd0/lpi_aux3_sd0_sleep";
-		lpi_aux3_ws_active = "/fragment@158/__overlay__/lpi_aux3_ws/lpi_aux3_ws_active";
-		lpi_aux3_ws_sleep = "/fragment@158/__overlay__/lpi_aux3_ws/lpi_aux3_ws_sleep";
-		lpi_aux3_sck_active = "/fragment@158/__overlay__/lpi_aux3_sck/lpi_aux3_sck_active";
-		lpi_aux3_sck_sleep = "/fragment@158/__overlay__/lpi_aux3_sck/lpi_aux3_sck_sleep";
-		lpi_aux2_sd1_active = "/fragment@158/__overlay__/lpi_aux2_sd1/lpi_aux2_sd1_active";
-		lpi_aux2_sd1_sleep = "/fragment@158/__overlay__/lpi_aux2_sd1/lpi_aux2_sd1_sleep";
-		lpi_aux2_sd0_active = "/fragment@158/__overlay__/lpi_aux2_sd0/lpi_aux2_sd0_active";
-		lpi_aux2_sd0_sleep = "/fragment@158/__overlay__/lpi_aux2_sd0/lpi_aux2_sd0_sleep";
-		lpi_aux2_ws_active = "/fragment@158/__overlay__/lpi_aux2_ws/lpi_aux2_ws_active";
-		lpi_aux2_ws_sleep = "/fragment@158/__overlay__/lpi_aux2_ws/lpi_aux2_ws_sleep";
-		lpi_aux2_sck_active = "/fragment@158/__overlay__/lpi_aux2_sck/lpi_aux2_sck_active";
-		lpi_aux2_sck_sleep = "/fragment@158/__overlay__/lpi_aux2_sck/lpi_aux2_sck_sleep";
-		lpi_aux1_sd1_active = "/fragment@158/__overlay__/lpi_aux1_sd1/lpi_aux1_sd1_active";
-		lpi_aux1_sd1_sleep = "/fragment@158/__overlay__/lpi_aux1_sd1/lpi_aux1_sd1_sleep";
-		lpi_aux1_sd0_active = "/fragment@158/__overlay__/lpi_aux1_sd0/lpi_aux1_sd0_active";
-		lpi_aux1_sd0_sleep = "/fragment@158/__overlay__/lpi_aux1_sd0/lpi_aux1_sd0_sleep";
-		lpi_aux1_ws_active = "/fragment@158/__overlay__/lpi_aux1_ws/lpi_aux1_ws_active";
-		lpi_aux1_ws_sleep = "/fragment@158/__overlay__/lpi_aux1_ws/lpi_aux1_ws_sleep";
-		lpi_aux1_sck_active = "/fragment@158/__overlay__/lpi_aux1_sck/lpi_aux1_sck_active";
-		lpi_aux1_sck_sleep = "/fragment@158/__overlay__/lpi_aux1_sck/lpi_aux1_sck_sleep";
-		quat_aux_sd3_active = "/fragment@158/__overlay__/quat_aux_sd3/quat_aux_sd3_active";
-		quat_aux_sd3_sleep = "/fragment@158/__overlay__/quat_aux_sd3/quat_aux_sd3_sleep";
-		quat_aux_sd2_active = "/fragment@158/__overlay__/quat_aux_sd2/quat_aux_sd2_active";
-		quat_aux_sd2_sleep = "/fragment@158/__overlay__/quat_aux_sd2/quat_aux_sd2_sleep";
-		quat_aux_sd1_active = "/fragment@158/__overlay__/quat_aux_sd1/quat_aux_sd1_active";
-		quat_aux_sd1_sleep = "/fragment@158/__overlay__/quat_aux_sd1/quat_aux_sd1_sleep";
-		quat_aux_sd0_active = "/fragment@158/__overlay__/quat_aux_sd0/quat_aux_sd0_active";
-		quat_aux_sd0_sleep = "/fragment@158/__overlay__/quat_aux_sd0/quat_aux_sd0_sleep";
-		quat_aux_ws_active = "/fragment@158/__overlay__/quat_aux_ws/quat_aux_ws_active";
-		quat_aux_ws_sleep = "/fragment@158/__overlay__/quat_aux_ws/quat_aux_ws_sleep";
-		quat_aux_sck_active = "/fragment@158/__overlay__/quat_aux_sck/quat_aux_sck_active";
-		quat_aux_sck_sleep = "/fragment@158/__overlay__/quat_aux_sck/quat_aux_sck_sleep";
-		lpi_tdm4_sd1_active = "/fragment@158/__overlay__/lpi_tdm4_sd1/lpi_tdm4_sd1_active";
-		lpi_tdm4_sd1_sleep = "/fragment@158/__overlay__/lpi_tdm4_sd1/lpi_tdm4_sd1_sleep";
-		lpi_tdm4_sd0_active = "/fragment@158/__overlay__/lpi_tdm4_sd0/lpi_tdm4_sd0_active";
-		lpi_tdm4_sd0_sleep = "/fragment@158/__overlay__/lpi_tdm4_sd0/lpi_tdm4_sd0_sleep";
-		lpi_tdm4_ws_active = "/fragment@158/__overlay__/lpi_tdm4_ws/lpi_tdm4_ws_active";
-		lpi_tdm4_ws_sleep = "/fragment@158/__overlay__/lpi_tdm4_ws/lpi_tdm4_ws_sleep";
-		lpi_tdm4_sck_active = "/fragment@158/__overlay__/lpi_tdm4_sck/lpi_tdm4_sck_active";
-		lpi_tdm4_sck_sleep = "/fragment@158/__overlay__/lpi_tdm4_sck/lpi_tdm4_sck_sleep";
-		lpi_tdm3_sd1_active = "/fragment@158/__overlay__/lpi_tdm3_sd1/lpi_tdm3_sd1_active";
-		lpi_tdm3_sd1_sleep = "/fragment@158/__overlay__/lpi_tdm3_sd1/lpi_tdm3_sd1_sleep";
-		lpi_tdm3_sd0_active = "/fragment@158/__overlay__/lpi_tdm3_sd0/lpi_tdm3_sd0_active";
-		lpi_tdm3_sd0_sleep = "/fragment@158/__overlay__/lpi_tdm3_sd0/lpi_tdm3_sd0_sleep";
-		lpi_tdm3_ws_active = "/fragment@158/__overlay__/lpi_tdm3_ws/lpi_tdm3_ws_active";
-		lpi_tdm3_ws_sleep = "/fragment@158/__overlay__/lpi_tdm3_ws/lpi_tdm3_ws_sleep";
-		lpi_tdm3_sck_active = "/fragment@158/__overlay__/lpi_tdm3_sck/lpi_tdm3_sck_active";
-		lpi_tdm3_sck_sleep = "/fragment@158/__overlay__/lpi_tdm3_sck/lpi_tdm3_sck_sleep";
-		lpi_tdm2_sd1_active = "/fragment@158/__overlay__/lpi_tdm2_sd1/lpi_tdm2_sd1_active";
-		lpi_tdm2_sd1_sleep = "/fragment@158/__overlay__/lpi_tdm2_sd1/lpi_tdm2_sd1_sleep";
-		lpi_tdm2_sd0_active = "/fragment@158/__overlay__/lpi_tdm2_sd0/lpi_tdm2_sd0_active";
-		lpi_tdm2_sd0_sleep = "/fragment@158/__overlay__/lpi_tdm2_sd0/lpi_tdm2_sd0_sleep";
-		lpi_tdm2_ws_active = "/fragment@158/__overlay__/lpi_tdm2_ws/lpi_tdm2_ws_active";
-		lpi_tdm2_ws_sleep = "/fragment@158/__overlay__/lpi_tdm2_ws/lpi_tdm2_ws_sleep";
-		lpi_tdm2_sck_active = "/fragment@158/__overlay__/lpi_tdm2_sck/lpi_tdm2_sck_active";
-		lpi_tdm2_sck_sleep = "/fragment@158/__overlay__/lpi_tdm2_sck/lpi_tdm2_sck_sleep";
-		lpi_tdm1_sd1_active = "/fragment@158/__overlay__/lpi_tdm1_sd1/lpi_tdm1_sd1_active";
-		lpi_tdm1_sd1_sleep = "/fragment@158/__overlay__/lpi_tdm1_sd1/lpi_tdm1_sd1_sleep";
-		lpi_tdm1_sd0_active = "/fragment@158/__overlay__/lpi_tdm1_sd0/lpi_tdm1_sd0_active";
-		lpi_tdm1_sd0_sleep = "/fragment@158/__overlay__/lpi_tdm1_sd0/lpi_tdm1_sd0_sleep";
-		lpi_tdm1_ws_active = "/fragment@158/__overlay__/lpi_tdm1_ws/lpi_tdm1_ws_active";
-		lpi_tdm1_ws_sleep = "/fragment@158/__overlay__/lpi_tdm1_ws/lpi_tdm1_ws_sleep";
-		lpi_tdm1_sck_active = "/fragment@158/__overlay__/lpi_tdm1_sck/lpi_tdm1_sck_active";
-		lpi_tdm1_sck_sleep = "/fragment@158/__overlay__/lpi_tdm1_sck/lpi_tdm1_sck_sleep";
-		quat_tdm_sd3_active = "/fragment@158/__overlay__/quat_tdm_sd3/quat_tdm_sd3_active";
-		quat_tdm_sd3_sleep = "/fragment@158/__overlay__/quat_tdm_sd3/quat_tdm_sd3_sleep";
-		quat_tdm_sd2_active = "/fragment@158/__overlay__/quat_tdm_sd2/quat_tdm_sd2_active";
-		quat_tdm_sd2_sleep = "/fragment@158/__overlay__/quat_tdm_sd2/quat_tdm_sd2_sleep";
-		quat_tdm_sd1_active = "/fragment@158/__overlay__/quat_tdm_sd1/quat_tdm_sd1_active";
-		quat_tdm_sd1_sleep = "/fragment@158/__overlay__/quat_tdm_sd1/quat_tdm_sd1_sleep";
-		quat_tdm_sd0_active = "/fragment@158/__overlay__/quat_tdm_sd0/quat_tdm_sd0_active";
-		quat_tdm_sd0_sleep = "/fragment@158/__overlay__/quat_tdm_sd0/quat_tdm_sd0_sleep";
-		quat_tdm_ws_active = "/fragment@158/__overlay__/quat_tdm_ws/quat_tdm_ws_active";
-		quat_tdm_ws_sleep = "/fragment@158/__overlay__/quat_tdm_ws/quat_tdm_ws_sleep";
-		quat_tdm_sck_active = "/fragment@158/__overlay__/quat_tdm_sck/quat_tdm_sck_active";
-		quat_tdm_sck_sleep = "/fragment@158/__overlay__/quat_tdm_sck/quat_tdm_sck_sleep";
-		lpi_i2s4_sd1_active = "/fragment@158/__overlay__/lpi_i2s4_sd1/lpi_i2s4_sd1_active";
-		lpi_i2s4_sd1_sleep = "/fragment@158/__overlay__/lpi_i2s4_sd1/lpi_i2s4_sd1_sleep";
-		lpi_i2s4_sd0_active = "/fragment@158/__overlay__/lpi_i2s4_sd0/lpi_i2s4_sd0_active";
-		lpi_i2s4_sd0_sleep = "/fragment@158/__overlay__/lpi_i2s4_sd0/lpi_i2s4_sd0_sleep";
-		lpi_i2s4_ws_active = "/fragment@158/__overlay__/lpi_i2s4_ws/lpi_i2s4_ws_active";
-		lpi_i2s4_ws_sleep = "/fragment@158/__overlay__/lpi_i2s4_ws/lpi_i2s4_ws_sleep";
-		lpi_i2s4_sck_active = "/fragment@158/__overlay__/lpi_i2s4_sck/lpi_i2s4_sck_active";
-		lpi_i2s4_sck_sleep = "/fragment@158/__overlay__/lpi_i2s4_sck/lpi_i2s4_sck_sleep";
-		lpi_i2s3_sd1_active = "/fragment@158/__overlay__/lpi_i2s3_sd1/lpi_i2s3_sd1_active";
-		lpi_i2s3_sd1_sleep = "/fragment@158/__overlay__/lpi_i2s3_sd1/lpi_i2s3_sd1_sleep";
-		lpi_i2s3_sd0_active = "/fragment@158/__overlay__/lpi_i2s3_sd0/lpi_i2s3_sd0_active";
-		lpi_i2s3_sd0_sleep = "/fragment@158/__overlay__/lpi_i2s3_sd0/lpi_i2s3_sd0_sleep";
-		lpi_i2s3_ws_active = "/fragment@158/__overlay__/lpi_i2s3_ws/lpi_i2s3_ws_active";
-		lpi_i2s3_ws_sleep = "/fragment@158/__overlay__/lpi_i2s3_ws/lpi_i2s3_ws_sleep";
-		lpi_i2s3_sck_active = "/fragment@158/__overlay__/lpi_i2s3_sck/lpi_i2s3_sck_active";
-		lpi_i2s3_sck_sleep = "/fragment@158/__overlay__/lpi_i2s3_sck/lpi_i2s3_sck_sleep";
-		lpi_i2s2_sd1_active = "/fragment@158/__overlay__/lpi_i2s2_sd1/lpi_i2s2_sd1_active";
-		lpi_i2s2_sd1_sleep = "/fragment@158/__overlay__/lpi_i2s2_sd1/lpi_i2s2_sd1_sleep";
-		lpi_i2s2_sd0_active = "/fragment@158/__overlay__/lpi_i2s2_sd0/lpi_i2s2_sd0_active";
-		lpi_i2s2_sd0_sleep = "/fragment@158/__overlay__/lpi_i2s2_sd0/lpi_i2s2_sd0_sleep";
-		lpi_i2s2_ws_active = "/fragment@158/__overlay__/lpi_i2s2_ws/lpi_i2s2_ws_active";
-		lpi_i2s2_ws_sleep = "/fragment@158/__overlay__/lpi_i2s2_ws/lpi_i2s2_ws_sleep";
-		lpi_i2s2_sck_active = "/fragment@158/__overlay__/lpi_i2s2_sck/lpi_i2s2_sck_active";
-		lpi_i2s2_sck_sleep = "/fragment@158/__overlay__/lpi_i2s2_sck/lpi_i2s2_sck_sleep";
-		lpi_i2s1_sd1_active = "/fragment@158/__overlay__/lpi_i2s1_sd1/lpi_i2s1_sd1_active";
-		lpi_i2s1_sd1_sleep = "/fragment@158/__overlay__/lpi_i2s1_sd1/lpi_i2s1_sd1_sleep";
-		lpi_i2s1_sd0_active = "/fragment@158/__overlay__/lpi_i2s1_sd0/lpi_i2s1_sd0_active";
-		lpi_i2s1_sd0_sleep = "/fragment@158/__overlay__/lpi_i2s1_sd0/lpi_i2s1_sd0_sleep";
-		lpi_i2s1_ws_active = "/fragment@158/__overlay__/lpi_i2s1_ws/lpi_i2s1_ws_active";
-		lpi_i2s1_ws_sleep = "/fragment@158/__overlay__/lpi_i2s1_ws/lpi_i2s1_ws_sleep";
-		lpi_i2s1_sck_active = "/fragment@158/__overlay__/lpi_i2s1_sck/lpi_i2s1_sck_active";
-		lpi_i2s1_sck_sleep = "/fragment@158/__overlay__/lpi_i2s1_sck/lpi_i2s1_sck_sleep";
-		quat_mi2s_sd3_active = "/fragment@158/__overlay__/quat_mi2s_sd3/quat_mi2s_sd3_active";
-		quat_mi2s_sd3_sleep = "/fragment@158/__overlay__/quat_mi2s_sd3/quat_mi2s_sd3_sleep";
-		quat_mi2s_sd2_active = "/fragment@158/__overlay__/quat_mi2s_sd2/quat_mi2s_sd2_active";
-		quat_mi2s_sd2_sleep = "/fragment@158/__overlay__/quat_mi2s_sd2/quat_mi2s_sd2_sleep";
-		quat_mi2s_sd1_active = "/fragment@158/__overlay__/quat_mi2s_sd1/quat_mi2s_sd1_active";
-		quat_mi2s_sd1_sleep = "/fragment@158/__overlay__/quat_mi2s_sd1/quat_mi2s_sd1_sleep";
-		quat_mi2s_sd0_active = "/fragment@158/__overlay__/quat_mi2s_sd0/quat_mi2s_sd0_active";
-		quat_mi2s_sd0_sleep = "/fragment@158/__overlay__/quat_mi2s_sd0/quat_mi2s_sd0_sleep";
-		quat_mi2s_ws_active = "/fragment@158/__overlay__/quat_mi2s_ws/quat_mi2s_ws_active";
-		quat_mi2s_ws_sleep = "/fragment@158/__overlay__/quat_mi2s_ws/quat_mi2s_ws_sleep";
-		quat_mi2s_sck_active = "/fragment@158/__overlay__/quat_mi2s_sck/quat_mi2s_sck_active";
-		quat_mi2s_sck_sleep = "/fragment@158/__overlay__/quat_mi2s_sck/quat_mi2s_sck_sleep";
-		msm_hw_fence = "/fragment@157/__overlay__/qcom,hw-fence";
+		msm_hw_fence = "/fragment@178/__overlay__/qcom,hw-fence";
+		cs35l43_l = "/fragment@177/__overlay__/cs35l43-left@41";
+		cs35l43_r = "/fragment@177/__overlay__/cs35l43-right@40";
+		dummy_vreg = "/fragment@175/__overlay__/dummy_vreg";
+		cdc_sec_mi2s_gpios = "/fragment@171/__overlay__/sec_mi2s_pinctrl";
+		tdm0_dout_active = "/fragment@165/__overlay__/tdm0_dout_active";
+		tdm0_din_active = "/fragment@165/__overlay__/tdm0_din_active";
+		tdm0_ws_active = "/fragment@165/__overlay__/tdm0_ws_active";
+		tdm0_clk_active = "/fragment@165/__overlay__/tdm0_clk_active";
+		cs35l43_gpio_default = "/fragment@165/__overlay__/cs35l43_gpio_default";
+		clock_audio_rx_mclk2_2x_clk = "/fragment@163/__overlay__/rx_mclk2_2x_clk";
+		clock_audio_wsa2_tx = "/fragment@163/__overlay__/wsa2_core_tx_clk";
+		clock_audio_wsa_tx = "/fragment@163/__overlay__/wsa_core_tx_clk";
+		clock_audio_tx_1 = "/fragment@163/__overlay__/tx_core_clk";
+		clock_audio_rx_tx = "/fragment@163/__overlay__/rx_core_tx_clk";
+		clock_audio_rx_1 = "/fragment@163/__overlay__/rx_core_clk";
+		clock_audio_wsa_2 = "/fragment@163/__overlay__/wsa2_core_clk";
+		clock_audio_wsa_1 = "/fragment@163/__overlay__/wsa_core_clk";
+		clock_audio_va_1 = "/fragment@163/__overlay__/va_core_clk";
+		wcd939x_rst_gpio = "/fragment@163/__overlay__/msm_cdc_pinctrl@32";
+		wsa_spkr_en13 = "/fragment@163/__overlay__/wsa_spkr_en2_pinctrl";
+		wsa_spkr_en02 = "/fragment@163/__overlay__/wsa_spkr_en1_pinctrl";
+		cdc_dmic67_gpios = "/fragment@161/__overlay__/cdc_dmic67_pinctrl";
+		cdc_dmic45_gpios = "/fragment@161/__overlay__/cdc_dmic45_pinctrl";
+		cdc_dmic23_gpios = "/fragment@161/__overlay__/cdc_dmic23_pinctrl";
+		cdc_dmic01_gpios = "/fragment@161/__overlay__/cdc_dmic01_pinctrl";
+		va_swr_gpios = "/fragment@161/__overlay__/tx_swr_clk_data_pinctrl";
+		rx_swr_gpios = "/fragment@161/__overlay__/rx_swr_clk_data_pinctrl";
+		wsa2_swr_gpios = "/fragment@161/__overlay__/wsa2_swr_clk_data_pinctrl";
+		wsa_swr_gpios = "/fragment@161/__overlay__/wsa_swr_clk_data_pinctrl";
+		cdc_sep_mi2s_gpios = "/fragment@161/__overlay__/sep_mi2s_pinctrl";
+		cdc_sen_mi2s_gpios = "/fragment@161/__overlay__/sen_mi2s_pinctrl";
+		cdc_quin_mi2s_gpios = "/fragment@161/__overlay__/quin_mi2s_pinctrl";
+		cdc_quat_mi2s_gpios = "/fragment@161/__overlay__/quat_mi2s_pinctrl";
+		cdc_tert_mi2s_gpios = "/fragment@161/__overlay__/tert_mi2s_pinctrl";
+		fm_i2s1_gpios = "/fragment@161/__overlay__/fm_i2s1_pinctrl";
+		cdc_pri_mi2s_gpios = "/fragment@161/__overlay__/pri_mi2s_pinctrl";
+		pineapple_snd = "/fragment@161/__overlay__/sound";
+		wcd939x_codec = "/fragment@159/__overlay__/wcd939x-codec";
+		wsa884x_2_0221 = "/fragment@159/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa884x@02170221";
+		wsa884x_2_0220 = "/fragment@159/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa884x@02170220";
+		swr3 = "/fragment@159/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master";
+		wsa2_macro = "/fragment@159/__overlay__/wsa2-macro@6AA0000";
+		wsa884x_0221 = "/fragment@159/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa884x@02170221";
+		wsa884x_0220 = "/fragment@159/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa884x@02170220";
+		swr0 = "/fragment@159/__overlay__/wsa-macro@6B00000/wsa_swr_master";
+		wsa_macro = "/fragment@159/__overlay__/wsa-macro@6B00000";
+		wcd939x_rx_slave = "/fragment@159/__overlay__/rx-macro@6AC0000/rx_swr_master/wcd939x-rx-slave";
+		swr_haptics = "/fragment@159/__overlay__/rx-macro@6AC0000/rx_swr_master/swr_haptics@f0170220";
+		swr1 = "/fragment@159/__overlay__/rx-macro@6AC0000/rx_swr_master";
+		rx_macro = "/fragment@159/__overlay__/rx-macro@6AC0000";
+		tx_macro = "/fragment@159/__overlay__/tx-macro@6AE0000";
+		swr_dmic_01 = "/fragment@159/__overlay__/va-macro@6D44000/va_swr_master/dmic_swr@58350220";
+		swr_dmic_02 = "/fragment@159/__overlay__/va-macro@6D44000/va_swr_master/dmic_swr@58350221";
+		swr_dmic_03 = "/fragment@159/__overlay__/va-macro@6D44000/va_swr_master/dmic_swr@58350222";
+		swr_dmic_04 = "/fragment@159/__overlay__/va-macro@6D44000/va_swr_master/dmic_swr@58350223";
+		wcd939x_tx_slave = "/fragment@159/__overlay__/va-macro@6D44000/va_swr_master/wcd939x-tx-slave";
+		swr2 = "/fragment@159/__overlay__/va-macro@6D44000/va_swr_master";
+		va_macro = "/fragment@159/__overlay__/va-macro@6D44000";
+		cdc_dmic67_data_sleep = "/fragment@157/__overlay__/dmic67_data_sleep";
+		cdc_dmic67_data_active = "/fragment@157/__overlay__/dmic67_data_active";
+		cdc_dmic67_clk_sleep = "/fragment@157/__overlay__/dmic67_clk_sleep";
+		cdc_dmic67_clk_active = "/fragment@157/__overlay__/dmic67_clk_active";
+		cdc_dmic45_data_sleep = "/fragment@157/__overlay__/dmic45_data_sleep";
+		cdc_dmic45_data_active = "/fragment@157/__overlay__/dmic45_data_active";
+		cdc_dmic45_clk_sleep = "/fragment@157/__overlay__/dmic45_clk_sleep";
+		cdc_dmic45_clk_active = "/fragment@157/__overlay__/dmic45_clk_active";
+		cdc_dmic23_data_sleep = "/fragment@157/__overlay__/dmic23_data_sleep";
+		cdc_dmic23_data_active = "/fragment@157/__overlay__/dmic23_data_active";
+		cdc_dmic23_clk_sleep = "/fragment@157/__overlay__/dmic23_clk_sleep";
+		cdc_dmic23_clk_active = "/fragment@157/__overlay__/dmic23_clk_active";
+		cdc_dmic01_data_sleep = "/fragment@157/__overlay__/dmic01_data_sleep";
+		cdc_dmic01_data_active = "/fragment@157/__overlay__/dmic01_data_active";
+		cdc_dmic01_clk_sleep = "/fragment@157/__overlay__/dmic01_clk_sleep";
+		cdc_dmic01_clk_active = "/fragment@157/__overlay__/dmic01_clk_active";
+		rx_swr_data1_active = "/fragment@157/__overlay__/rx_swr_data1_active";
+		rx_swr_data1_sleep = "/fragment@157/__overlay__/rx_swr_data1_sleep";
+		rx_swr_data_active = "/fragment@157/__overlay__/rx_swr_data_active";
+		rx_swr_data_sleep = "/fragment@157/__overlay__/rx_swr_data_sleep";
+		rx_swr_clk_active = "/fragment@157/__overlay__/rx_swr_clk_active";
+		rx_swr_clk_sleep = "/fragment@157/__overlay__/rx_swr_clk_sleep";
+		tx_swr_data2_active = "/fragment@157/__overlay__/tx_swr_data2_active";
+		tx_swr_data2_sleep = "/fragment@157/__overlay__/tx_swr_data2_sleep";
+		tx_swr_data1_active = "/fragment@157/__overlay__/tx_swr_data1_active";
+		tx_swr_data1_sleep = "/fragment@157/__overlay__/tx_swr_data1_sleep";
+		tx_swr_data0_active = "/fragment@157/__overlay__/tx_swr_data0_active";
+		tx_swr_data0_sleep = "/fragment@157/__overlay__/tx_swr_data0_sleep";
+		tx_swr_clk_active = "/fragment@157/__overlay__/tx_swr_clk_active";
+		tx_swr_clk_sleep = "/fragment@157/__overlay__/tx_swr_clk_sleep";
+		wsa2_swr_data_active = "/fragment@157/__overlay__/wsa2_swr_data_pin/wsa2_swr_data_active";
+		wsa2_swr_data_sleep = "/fragment@157/__overlay__/wsa2_swr_data_pin/wsa2_swr_data_sleep";
+		wsa2_swr_clk_active = "/fragment@157/__overlay__/wsa2_swr_clk_pin/wsa2_swr_clk_active";
+		wsa2_swr_clk_sleep = "/fragment@157/__overlay__/wsa2_swr_clk_pin/wsa2_swr_clk_sleep";
+		wsa_swr_data_active = "/fragment@157/__overlay__/wsa_swr_data_pin/wsa_swr_data_active";
+		wsa_swr_data_sleep = "/fragment@157/__overlay__/wsa_swr_data_pin/wsa_swr_data_sleep";
+		wsa_swr_clk_active = "/fragment@157/__overlay__/wsa_swr_clk_pin/wsa_swr_clk_active";
+		wsa_swr_clk_sleep = "/fragment@157/__overlay__/wsa_swr_clk_pin/wsa_swr_clk_sleep";
+		spkr_02_sd_n_active = "/fragment@157/__overlay__/spkr_02_sd_n/spkr_02_sd_n_active";
+		spkr_02_sd_n_sleep = "/fragment@157/__overlay__/spkr_02_sd_n/spkr_02_sd_n_sleep";
+		lpi_aux4_sd1_active = "/fragment@157/__overlay__/lpi_aux4_sd1/lpi_aux4_sd1_active";
+		lpi_aux4_sd1_sleep = "/fragment@157/__overlay__/lpi_aux4_sd1/lpi_aux4_sd1_sleep";
+		lpi_aux4_sd0_active = "/fragment@157/__overlay__/lpi_aux4_sd0/lpi_aux4_sd0_active";
+		lpi_aux4_sd0_sleep = "/fragment@157/__overlay__/lpi_aux4_sd0/lpi_aux4_sd0_sleep";
+		lpi_aux4_ws_active = "/fragment@157/__overlay__/lpi_aux4_ws/lpi_aux4_ws_active";
+		lpi_aux4_ws_sleep = "/fragment@157/__overlay__/lpi_aux4_ws/lpi_aux4_ws_sleep";
+		lpi_aux4_sck_active = "/fragment@157/__overlay__/lpi_aux4_sck/lpi_aux4_sck_active";
+		lpi_aux4_sck_sleep = "/fragment@157/__overlay__/lpi_aux4_sck/lpi_aux4_sck_sleep";
+		lpi_aux3_sd1_active = "/fragment@157/__overlay__/lpi_aux3_sd1/lpi_aux3_sd1_active";
+		lpi_aux3_sd1_sleep = "/fragment@157/__overlay__/lpi_aux3_sd1/lpi_aux3_sd1_sleep";
+		lpi_aux3_sd0_active = "/fragment@157/__overlay__/lpi_aux3_sd0/lpi_aux3_sd0_active";
+		lpi_aux3_sd0_sleep = "/fragment@157/__overlay__/lpi_aux3_sd0/lpi_aux3_sd0_sleep";
+		lpi_aux3_ws_active = "/fragment@157/__overlay__/lpi_aux3_ws/lpi_aux3_ws_active";
+		lpi_aux3_ws_sleep = "/fragment@157/__overlay__/lpi_aux3_ws/lpi_aux3_ws_sleep";
+		lpi_aux3_sck_active = "/fragment@157/__overlay__/lpi_aux3_sck/lpi_aux3_sck_active";
+		lpi_aux3_sck_sleep = "/fragment@157/__overlay__/lpi_aux3_sck/lpi_aux3_sck_sleep";
+		lpi_aux2_sd1_active = "/fragment@157/__overlay__/lpi_aux2_sd1/lpi_aux2_sd1_active";
+		lpi_aux2_sd1_sleep = "/fragment@157/__overlay__/lpi_aux2_sd1/lpi_aux2_sd1_sleep";
+		lpi_aux2_sd0_active = "/fragment@157/__overlay__/lpi_aux2_sd0/lpi_aux2_sd0_active";
+		lpi_aux2_sd0_sleep = "/fragment@157/__overlay__/lpi_aux2_sd0/lpi_aux2_sd0_sleep";
+		lpi_aux2_ws_active = "/fragment@157/__overlay__/lpi_aux2_ws/lpi_aux2_ws_active";
+		lpi_aux2_ws_sleep = "/fragment@157/__overlay__/lpi_aux2_ws/lpi_aux2_ws_sleep";
+		lpi_aux2_sck_active = "/fragment@157/__overlay__/lpi_aux2_sck/lpi_aux2_sck_active";
+		lpi_aux2_sck_sleep = "/fragment@157/__overlay__/lpi_aux2_sck/lpi_aux2_sck_sleep";
+		lpi_aux1_sd1_active = "/fragment@157/__overlay__/lpi_aux1_sd1/lpi_aux1_sd1_active";
+		lpi_aux1_sd1_sleep = "/fragment@157/__overlay__/lpi_aux1_sd1/lpi_aux1_sd1_sleep";
+		lpi_aux1_sd0_active = "/fragment@157/__overlay__/lpi_aux1_sd0/lpi_aux1_sd0_active";
+		lpi_aux1_sd0_sleep = "/fragment@157/__overlay__/lpi_aux1_sd0/lpi_aux1_sd0_sleep";
+		lpi_aux1_ws_active = "/fragment@157/__overlay__/lpi_aux1_ws/lpi_aux1_ws_active";
+		lpi_aux1_ws_sleep = "/fragment@157/__overlay__/lpi_aux1_ws/lpi_aux1_ws_sleep";
+		lpi_aux1_sck_active = "/fragment@157/__overlay__/lpi_aux1_sck/lpi_aux1_sck_active";
+		lpi_aux1_sck_sleep = "/fragment@157/__overlay__/lpi_aux1_sck/lpi_aux1_sck_sleep";
+		quat_aux_sd3_active = "/fragment@157/__overlay__/quat_aux_sd3/quat_aux_sd3_active";
+		quat_aux_sd3_sleep = "/fragment@157/__overlay__/quat_aux_sd3/quat_aux_sd3_sleep";
+		quat_aux_sd2_active = "/fragment@157/__overlay__/quat_aux_sd2/quat_aux_sd2_active";
+		quat_aux_sd2_sleep = "/fragment@157/__overlay__/quat_aux_sd2/quat_aux_sd2_sleep";
+		quat_aux_sd1_active = "/fragment@157/__overlay__/quat_aux_sd1/quat_aux_sd1_active";
+		quat_aux_sd1_sleep = "/fragment@157/__overlay__/quat_aux_sd1/quat_aux_sd1_sleep";
+		quat_aux_sd0_active = "/fragment@157/__overlay__/quat_aux_sd0/quat_aux_sd0_active";
+		quat_aux_sd0_sleep = "/fragment@157/__overlay__/quat_aux_sd0/quat_aux_sd0_sleep";
+		quat_aux_ws_active = "/fragment@157/__overlay__/quat_aux_ws/quat_aux_ws_active";
+		quat_aux_ws_sleep = "/fragment@157/__overlay__/quat_aux_ws/quat_aux_ws_sleep";
+		quat_aux_sck_active = "/fragment@157/__overlay__/quat_aux_sck/quat_aux_sck_active";
+		quat_aux_sck_sleep = "/fragment@157/__overlay__/quat_aux_sck/quat_aux_sck_sleep";
+		lpi_tdm4_sd1_active = "/fragment@157/__overlay__/lpi_tdm4_sd1/lpi_tdm4_sd1_active";
+		lpi_tdm4_sd1_sleep = "/fragment@157/__overlay__/lpi_tdm4_sd1/lpi_tdm4_sd1_sleep";
+		lpi_tdm4_sd0_active = "/fragment@157/__overlay__/lpi_tdm4_sd0/lpi_tdm4_sd0_active";
+		lpi_tdm4_sd0_sleep = "/fragment@157/__overlay__/lpi_tdm4_sd0/lpi_tdm4_sd0_sleep";
+		lpi_tdm4_ws_active = "/fragment@157/__overlay__/lpi_tdm4_ws/lpi_tdm4_ws_active";
+		lpi_tdm4_ws_sleep = "/fragment@157/__overlay__/lpi_tdm4_ws/lpi_tdm4_ws_sleep";
+		lpi_tdm4_sck_active = "/fragment@157/__overlay__/lpi_tdm4_sck/lpi_tdm4_sck_active";
+		lpi_tdm4_sck_sleep = "/fragment@157/__overlay__/lpi_tdm4_sck/lpi_tdm4_sck_sleep";
+		lpi_tdm3_sd1_active = "/fragment@157/__overlay__/lpi_tdm3_sd1/lpi_tdm3_sd1_active";
+		lpi_tdm3_sd1_sleep = "/fragment@157/__overlay__/lpi_tdm3_sd1/lpi_tdm3_sd1_sleep";
+		lpi_tdm3_sd0_active = "/fragment@157/__overlay__/lpi_tdm3_sd0/lpi_tdm3_sd0_active";
+		lpi_tdm3_sd0_sleep = "/fragment@157/__overlay__/lpi_tdm3_sd0/lpi_tdm3_sd0_sleep";
+		lpi_tdm3_ws_active = "/fragment@157/__overlay__/lpi_tdm3_ws/lpi_tdm3_ws_active";
+		lpi_tdm3_ws_sleep = "/fragment@157/__overlay__/lpi_tdm3_ws/lpi_tdm3_ws_sleep";
+		lpi_tdm3_sck_active = "/fragment@157/__overlay__/lpi_tdm3_sck/lpi_tdm3_sck_active";
+		lpi_tdm3_sck_sleep = "/fragment@157/__overlay__/lpi_tdm3_sck/lpi_tdm3_sck_sleep";
+		lpi_tdm2_sd1_active = "/fragment@157/__overlay__/lpi_tdm2_sd1/lpi_tdm2_sd1_active";
+		lpi_tdm2_sd1_sleep = "/fragment@157/__overlay__/lpi_tdm2_sd1/lpi_tdm2_sd1_sleep";
+		lpi_tdm2_sd0_active = "/fragment@157/__overlay__/lpi_tdm2_sd0/lpi_tdm2_sd0_active";
+		lpi_tdm2_sd0_sleep = "/fragment@157/__overlay__/lpi_tdm2_sd0/lpi_tdm2_sd0_sleep";
+		lpi_tdm2_ws_active = "/fragment@157/__overlay__/lpi_tdm2_ws/lpi_tdm2_ws_active";
+		lpi_tdm2_ws_sleep = "/fragment@157/__overlay__/lpi_tdm2_ws/lpi_tdm2_ws_sleep";
+		lpi_tdm2_sck_active = "/fragment@157/__overlay__/lpi_tdm2_sck/lpi_tdm2_sck_active";
+		lpi_tdm2_sck_sleep = "/fragment@157/__overlay__/lpi_tdm2_sck/lpi_tdm2_sck_sleep";
+		lpi_tdm1_sd1_active = "/fragment@157/__overlay__/lpi_tdm1_sd1/lpi_tdm1_sd1_active";
+		lpi_tdm1_sd1_sleep = "/fragment@157/__overlay__/lpi_tdm1_sd1/lpi_tdm1_sd1_sleep";
+		lpi_tdm1_sd0_active = "/fragment@157/__overlay__/lpi_tdm1_sd0/lpi_tdm1_sd0_active";
+		lpi_tdm1_sd0_sleep = "/fragment@157/__overlay__/lpi_tdm1_sd0/lpi_tdm1_sd0_sleep";
+		lpi_tdm1_ws_active = "/fragment@157/__overlay__/lpi_tdm1_ws/lpi_tdm1_ws_active";
+		lpi_tdm1_ws_sleep = "/fragment@157/__overlay__/lpi_tdm1_ws/lpi_tdm1_ws_sleep";
+		lpi_tdm1_sck_active = "/fragment@157/__overlay__/lpi_tdm1_sck/lpi_tdm1_sck_active";
+		lpi_tdm1_sck_sleep = "/fragment@157/__overlay__/lpi_tdm1_sck/lpi_tdm1_sck_sleep";
+		quat_tdm_sd3_active = "/fragment@157/__overlay__/quat_tdm_sd3/quat_tdm_sd3_active";
+		quat_tdm_sd3_sleep = "/fragment@157/__overlay__/quat_tdm_sd3/quat_tdm_sd3_sleep";
+		quat_tdm_sd2_active = "/fragment@157/__overlay__/quat_tdm_sd2/quat_tdm_sd2_active";
+		quat_tdm_sd2_sleep = "/fragment@157/__overlay__/quat_tdm_sd2/quat_tdm_sd2_sleep";
+		quat_tdm_sd1_active = "/fragment@157/__overlay__/quat_tdm_sd1/quat_tdm_sd1_active";
+		quat_tdm_sd1_sleep = "/fragment@157/__overlay__/quat_tdm_sd1/quat_tdm_sd1_sleep";
+		quat_tdm_sd0_active = "/fragment@157/__overlay__/quat_tdm_sd0/quat_tdm_sd0_active";
+		quat_tdm_sd0_sleep = "/fragment@157/__overlay__/quat_tdm_sd0/quat_tdm_sd0_sleep";
+		quat_tdm_ws_active = "/fragment@157/__overlay__/quat_tdm_ws/quat_tdm_ws_active";
+		quat_tdm_ws_sleep = "/fragment@157/__overlay__/quat_tdm_ws/quat_tdm_ws_sleep";
+		quat_tdm_sck_active = "/fragment@157/__overlay__/quat_tdm_sck/quat_tdm_sck_active";
+		quat_tdm_sck_sleep = "/fragment@157/__overlay__/quat_tdm_sck/quat_tdm_sck_sleep";
+		lpi_i2s4_sd1_active = "/fragment@157/__overlay__/lpi_i2s4_sd1/lpi_i2s4_sd1_active";
+		lpi_i2s4_sd1_sleep = "/fragment@157/__overlay__/lpi_i2s4_sd1/lpi_i2s4_sd1_sleep";
+		lpi_i2s4_sd0_active = "/fragment@157/__overlay__/lpi_i2s4_sd0/lpi_i2s4_sd0_active";
+		lpi_i2s4_sd0_sleep = "/fragment@157/__overlay__/lpi_i2s4_sd0/lpi_i2s4_sd0_sleep";
+		lpi_i2s4_ws_active = "/fragment@157/__overlay__/lpi_i2s4_ws/lpi_i2s4_ws_active";
+		lpi_i2s4_ws_sleep = "/fragment@157/__overlay__/lpi_i2s4_ws/lpi_i2s4_ws_sleep";
+		lpi_i2s4_sck_active = "/fragment@157/__overlay__/lpi_i2s4_sck/lpi_i2s4_sck_active";
+		lpi_i2s4_sck_sleep = "/fragment@157/__overlay__/lpi_i2s4_sck/lpi_i2s4_sck_sleep";
+		lpi_i2s3_sd1_active = "/fragment@157/__overlay__/lpi_i2s3_sd1/lpi_i2s3_sd1_active";
+		lpi_i2s3_sd1_sleep = "/fragment@157/__overlay__/lpi_i2s3_sd1/lpi_i2s3_sd1_sleep";
+		lpi_i2s3_sd0_active = "/fragment@157/__overlay__/lpi_i2s3_sd0/lpi_i2s3_sd0_active";
+		lpi_i2s3_sd0_sleep = "/fragment@157/__overlay__/lpi_i2s3_sd0/lpi_i2s3_sd0_sleep";
+		lpi_i2s3_ws_active = "/fragment@157/__overlay__/lpi_i2s3_ws/lpi_i2s3_ws_active";
+		lpi_i2s3_ws_sleep = "/fragment@157/__overlay__/lpi_i2s3_ws/lpi_i2s3_ws_sleep";
+		lpi_i2s3_sck_active = "/fragment@157/__overlay__/lpi_i2s3_sck/lpi_i2s3_sck_active";
+		lpi_i2s3_sck_sleep = "/fragment@157/__overlay__/lpi_i2s3_sck/lpi_i2s3_sck_sleep";
+		lpi_i2s2_sd1_active = "/fragment@157/__overlay__/lpi_i2s2_sd1/lpi_i2s2_sd1_active";
+		lpi_i2s2_sd1_sleep = "/fragment@157/__overlay__/lpi_i2s2_sd1/lpi_i2s2_sd1_sleep";
+		lpi_i2s2_sd0_active = "/fragment@157/__overlay__/lpi_i2s2_sd0/lpi_i2s2_sd0_active";
+		lpi_i2s2_sd0_sleep = "/fragment@157/__overlay__/lpi_i2s2_sd0/lpi_i2s2_sd0_sleep";
+		lpi_i2s2_ws_active = "/fragment@157/__overlay__/lpi_i2s2_ws/lpi_i2s2_ws_active";
+		lpi_i2s2_ws_sleep = "/fragment@157/__overlay__/lpi_i2s2_ws/lpi_i2s2_ws_sleep";
+		lpi_i2s2_sck_active = "/fragment@157/__overlay__/lpi_i2s2_sck/lpi_i2s2_sck_active";
+		lpi_i2s2_sck_sleep = "/fragment@157/__overlay__/lpi_i2s2_sck/lpi_i2s2_sck_sleep";
+		lpi_i2s1_sd1_active = "/fragment@157/__overlay__/lpi_i2s1_sd1/lpi_i2s1_sd1_active";
+		lpi_i2s1_sd1_sleep = "/fragment@157/__overlay__/lpi_i2s1_sd1/lpi_i2s1_sd1_sleep";
+		lpi_i2s1_sd0_active = "/fragment@157/__overlay__/lpi_i2s1_sd0/lpi_i2s1_sd0_active";
+		lpi_i2s1_sd0_sleep = "/fragment@157/__overlay__/lpi_i2s1_sd0/lpi_i2s1_sd0_sleep";
+		lpi_i2s1_ws_active = "/fragment@157/__overlay__/lpi_i2s1_ws/lpi_i2s1_ws_active";
+		lpi_i2s1_ws_sleep = "/fragment@157/__overlay__/lpi_i2s1_ws/lpi_i2s1_ws_sleep";
+		lpi_i2s1_sck_active = "/fragment@157/__overlay__/lpi_i2s1_sck/lpi_i2s1_sck_active";
+		lpi_i2s1_sck_sleep = "/fragment@157/__overlay__/lpi_i2s1_sck/lpi_i2s1_sck_sleep";
+		quat_mi2s_sd3_active = "/fragment@157/__overlay__/quat_mi2s_sd3/quat_mi2s_sd3_active";
+		quat_mi2s_sd3_sleep = "/fragment@157/__overlay__/quat_mi2s_sd3/quat_mi2s_sd3_sleep";
+		quat_mi2s_sd2_active = "/fragment@157/__overlay__/quat_mi2s_sd2/quat_mi2s_sd2_active";
+		quat_mi2s_sd2_sleep = "/fragment@157/__overlay__/quat_mi2s_sd2/quat_mi2s_sd2_sleep";
+		quat_mi2s_sd1_active = "/fragment@157/__overlay__/quat_mi2s_sd1/quat_mi2s_sd1_active";
+		quat_mi2s_sd1_sleep = "/fragment@157/__overlay__/quat_mi2s_sd1/quat_mi2s_sd1_sleep";
+		quat_mi2s_sd0_active = "/fragment@157/__overlay__/quat_mi2s_sd0/quat_mi2s_sd0_active";
+		quat_mi2s_sd0_sleep = "/fragment@157/__overlay__/quat_mi2s_sd0/quat_mi2s_sd0_sleep";
+		quat_mi2s_ws_active = "/fragment@157/__overlay__/quat_mi2s_ws/quat_mi2s_ws_active";
+		quat_mi2s_ws_sleep = "/fragment@157/__overlay__/quat_mi2s_ws/quat_mi2s_ws_sleep";
+		quat_mi2s_sck_active = "/fragment@157/__overlay__/quat_mi2s_sck/quat_mi2s_sck_active";
+		quat_mi2s_sck_sleep = "/fragment@157/__overlay__/quat_mi2s_sck/quat_mi2s_sck_sleep";
 		non_secure_cb_group = "/fragment@156/__overlay__/qcom,cvp@ab00000/cvp_non_secure_cb_group";
 		msm_cvp = "/fragment@156/__overlay__/qcom,cvp@ab00000";
 		smd = "/fragment@smd/__overlay__/samsung_mobile_device";
@@ -19270,43 +19270,43 @@
 	};
 
 	__fixups__ {
-		qupv3_hub_i2c0 = "/fragment@178:target:0";
-		adsp_sleepmon = "/fragment@174:target:0";
-		i2s1_sd1_sleep = "/fragment@172/__overlay__/sec_mi2s_pinctrl:pinctrl-1:8";
-		i2s1_sd1_active = "/fragment@172/__overlay__/sec_mi2s_pinctrl:pinctrl-0:8";
-		wcd939x_reset_sleep = "/fragment@164/__overlay__/msm_cdc_pinctrl@32:pinctrl-1:0";
-		wcd939x_reset_active = "/fragment@164/__overlay__/msm_cdc_pinctrl@32:pinctrl-0:0";
-		spkr_13_sd_n_sleep = "/fragment@164/__overlay__/wsa_spkr_en2_pinctrl:pinctrl-1:0";
-		spkr_13_sd_n_active = "/fragment@164/__overlay__/wsa_spkr_en2_pinctrl:pinctrl-0:0";
-		i2s1_sd0_sleep = "/fragment@162/__overlay__/fm_i2s1_pinctrl:pinctrl-1:8";
-		i2s1_ws_sleep = "/fragment@162/__overlay__/fm_i2s1_pinctrl:pinctrl-1:4\0/fragment@172/__overlay__/sec_mi2s_pinctrl:pinctrl-1:4";
-		i2s1_sck_sleep = "/fragment@162/__overlay__/fm_i2s1_pinctrl:pinctrl-1:0\0/fragment@172/__overlay__/sec_mi2s_pinctrl:pinctrl-1:0";
-		i2s1_sd0_active = "/fragment@162/__overlay__/fm_i2s1_pinctrl:pinctrl-0:8";
-		i2s1_ws_active = "/fragment@162/__overlay__/fm_i2s1_pinctrl:pinctrl-0:4\0/fragment@172/__overlay__/sec_mi2s_pinctrl:pinctrl-0:4";
-		i2s1_sck_active = "/fragment@162/__overlay__/fm_i2s1_pinctrl:pinctrl-0:0\0/fragment@172/__overlay__/sec_mi2s_pinctrl:pinctrl-0:0";
-		tdm0_dout_sleep = "/fragment@162/__overlay__/pri_mi2s_pinctrl:pinctrl-1:12";
-		tdm0_din_sleep = "/fragment@162/__overlay__/pri_mi2s_pinctrl:pinctrl-1:8";
-		tdm0_ws_sleep = "/fragment@162/__overlay__/pri_mi2s_pinctrl:pinctrl-1:4";
-		tdm0_clk_sleep = "/fragment@162/__overlay__/pri_mi2s_pinctrl:pinctrl-1:0";
-		audio_gpr = "/fragment@162/__overlay__/sound:qcom,msm_audio_ssr_devs:0";
-		stub_codec = "/fragment@162/__overlay__/sound:asoc-codec:0";
-		spf_core_platform = "/fragment@162:target:0\0/fragment@172:target:0";
-		lpass_core_hw_vote = "/fragment@160/__overlay__/va-macro@6D44000/va_swr_master:clocks:0\0/fragment@160/__overlay__/rx-macro@6AC0000/rx_swr_master:clocks:0\0/fragment@160/__overlay__/wsa-macro@6B00000/wsa_swr_master:clocks:0\0/fragment@160/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master:clocks:0";
-		lpass_audio_hw_vote = "/fragment@160/__overlay__/va-macro@6D44000:clocks:0\0/fragment@160/__overlay__/va-macro@6D44000/va_swr_master:clocks:8\0/fragment@160/__overlay__/rx-macro@6AC0000/rx_swr_master:clocks:8\0/fragment@160/__overlay__/wsa-macro@6B00000/wsa_swr_master:clocks:8\0/fragment@160/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master:clocks:8";
-		lpass_cdc = "/fragment@160:target:0\0/fragment@160/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa884x@02170220:qcom,lpass-cdc-handle:0\0/fragment@160/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa884x@02170221:qcom,lpass-cdc-handle:0\0/fragment@160/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa884x@02170220:qcom,lpass-cdc-handle:0\0/fragment@160/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa884x@02170221:qcom,lpass-cdc-handle:0\0/fragment@162/__overlay__/sound:asoc-codec:4\0/fragment@162/__overlay__/sound:qcom,msm_audio_ssr_devs:8\0/fragment@170:target:0";
-		lpi_tlmm = "/fragment@158:target:0\0/fragment@162/__overlay__/sound:qcom,msm_audio_ssr_devs:4";
-		hwfence_shbuf = "/fragment@157/__overlay__/qcom,hw-fence/hw_fence@1:shared-buffer:0";
+		hwfence_shbuf = "/fragment@178/__overlay__/qcom,hw-fence/hw_fence@1:shared-buffer:0";
+		qupv3_hub_i2c0 = "/fragment@177:target:0";
+		adsp_sleepmon = "/fragment@173:target:0";
+		i2s1_sd1_sleep = "/fragment@171/__overlay__/sec_mi2s_pinctrl:pinctrl-1:8";
+		i2s1_sd1_active = "/fragment@171/__overlay__/sec_mi2s_pinctrl:pinctrl-0:8";
+		wcd939x_reset_sleep = "/fragment@163/__overlay__/msm_cdc_pinctrl@32:pinctrl-1:0";
+		wcd939x_reset_active = "/fragment@163/__overlay__/msm_cdc_pinctrl@32:pinctrl-0:0";
+		spkr_13_sd_n_sleep = "/fragment@163/__overlay__/wsa_spkr_en2_pinctrl:pinctrl-1:0";
+		spkr_13_sd_n_active = "/fragment@163/__overlay__/wsa_spkr_en2_pinctrl:pinctrl-0:0";
+		i2s1_sd0_sleep = "/fragment@161/__overlay__/fm_i2s1_pinctrl:pinctrl-1:8";
+		i2s1_ws_sleep = "/fragment@161/__overlay__/fm_i2s1_pinctrl:pinctrl-1:4\0/fragment@171/__overlay__/sec_mi2s_pinctrl:pinctrl-1:4";
+		i2s1_sck_sleep = "/fragment@161/__overlay__/fm_i2s1_pinctrl:pinctrl-1:0\0/fragment@171/__overlay__/sec_mi2s_pinctrl:pinctrl-1:0";
+		i2s1_sd0_active = "/fragment@161/__overlay__/fm_i2s1_pinctrl:pinctrl-0:8";
+		i2s1_ws_active = "/fragment@161/__overlay__/fm_i2s1_pinctrl:pinctrl-0:4\0/fragment@171/__overlay__/sec_mi2s_pinctrl:pinctrl-0:4";
+		i2s1_sck_active = "/fragment@161/__overlay__/fm_i2s1_pinctrl:pinctrl-0:0\0/fragment@171/__overlay__/sec_mi2s_pinctrl:pinctrl-0:0";
+		tdm0_dout_sleep = "/fragment@161/__overlay__/pri_mi2s_pinctrl:pinctrl-1:12";
+		tdm0_din_sleep = "/fragment@161/__overlay__/pri_mi2s_pinctrl:pinctrl-1:8";
+		tdm0_ws_sleep = "/fragment@161/__overlay__/pri_mi2s_pinctrl:pinctrl-1:4";
+		tdm0_clk_sleep = "/fragment@161/__overlay__/pri_mi2s_pinctrl:pinctrl-1:0";
+		audio_gpr = "/fragment@161/__overlay__/sound:qcom,msm_audio_ssr_devs:0";
+		stub_codec = "/fragment@161/__overlay__/sound:asoc-codec:0";
+		spf_core_platform = "/fragment@161:target:0\0/fragment@171:target:0";
+		lpass_core_hw_vote = "/fragment@159/__overlay__/va-macro@6D44000/va_swr_master:clocks:0\0/fragment@159/__overlay__/rx-macro@6AC0000/rx_swr_master:clocks:0\0/fragment@159/__overlay__/wsa-macro@6B00000/wsa_swr_master:clocks:0\0/fragment@159/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master:clocks:0";
+		lpass_audio_hw_vote = "/fragment@159/__overlay__/va-macro@6D44000:clocks:0\0/fragment@159/__overlay__/va-macro@6D44000/va_swr_master:clocks:8\0/fragment@159/__overlay__/rx-macro@6AC0000/rx_swr_master:clocks:8\0/fragment@159/__overlay__/wsa-macro@6B00000/wsa_swr_master:clocks:8\0/fragment@159/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master:clocks:8";
+		lpass_cdc = "/fragment@159:target:0\0/fragment@159/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa884x@02170220:qcom,lpass-cdc-handle:0\0/fragment@159/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa884x@02170221:qcom,lpass-cdc-handle:0\0/fragment@159/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa884x@02170220:qcom,lpass-cdc-handle:0\0/fragment@159/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa884x@02170221:qcom,lpass-cdc-handle:0\0/fragment@161/__overlay__/sound:asoc-codec:4\0/fragment@161/__overlay__/sound:qcom,msm_audio_ssr_devs:8\0/fragment@169:target:0";
+		lpi_tlmm = "/fragment@157:target:0\0/fragment@161/__overlay__/sound:qcom,msm_audio_ssr_devs:4";
 		cdsp_eva_mem = "/fragment@156/__overlay__/qcom,cvp@ab00000/qcom,msm-cvp,mem_cdsp:memory-region:0";
 		cvp_mem = "/fragment@156/__overlay__/qcom,cvp@ab00000:memory-region:0";
 		videocc = "/fragment@156/__overlay__/qcom,cvp@ab00000:clocks:8\0/fragment@156/__overlay__/qcom,cvp@ab00000:clocks:16\0/fragment@156/__overlay__/qcom,cvp@ab00000:clocks:24\0/fragment@156/__overlay__/qcom,cvp@ab00000:clocks:32\0/fragment@156/__overlay__/qcom,cvp@ab00000:resets:8\0/fragment@156/__overlay__/qcom,cvp@ab00000:resets:16";
 		video_cc_mvs1_gdsc = "/fragment@156/__overlay__/qcom,cvp@ab00000:cvp-core-supply:0";
 		video_cc_mvs1c_gdsc = "/fragment@156/__overlay__/qcom,cvp@ab00000:cvp-supply:0";
-		tlmm = "/fragment@smd/__overlay__/samsung_mobile_device/sec_abc_detect_conn:sec,det_conn_gpios:0\0/fragment@smd/__overlay__/samsung_mobile_device/max77705-fuelgauge:fuelgauge,jig_gpio:0\0/fragment@smd/__overlay__/samsung_mobile_device/max77705-fuelgauge:fuelgauge,bat_id_gpio:0\0/fragment@smd/__overlay__/samsung_mobile_device/max77705-fuelgauge:fuelgauge,bat_id_gpio:12\0/fragment@smd/__overlay__/samsung_mobile_device/fixed_regulator@0:gpio:0\0/fragment@smd/__overlay__/samsung_mobile_device/sec-cisd:ovp_power:0\0/fragment@smd/__overlay__/samsung_mobile_device/sec-cisd:ovp_signal:0\0/fragment@20/__overlay__:reset-gpios:0\0/fragment@27/__overlay__/goodix-berlin@0:interrupt-parent:0\0/fragment@27/__overlay__/goodix-berlin@0:goodix,reset-gpio:0\0/fragment@27/__overlay__/goodix-berlin@0:goodix,irq-gpio:0\0/fragment@27/__overlay__/goodix-berlin@0:qts,trusted-touch-vm-gpio-list:0\0/fragment@27/__overlay__/goodix-berlin@0:qts,trusted-touch-vm-gpio-list:12\0/fragment@27/__overlay__/goodix-berlin@0:qts,trusted-touch-vm-gpio-list:24\0/fragment@27/__overlay__/goodix-berlin@0:qts,trusted-touch-vm-gpio-list:36\0/fragment@27/__overlay__/goodix-berlin@0:qts,trusted-touch-vm-gpio-list:48\0/fragment@27/__overlay__/goodix-berlin@0:qts,trusted-touch-vm-gpio-list:60\0/fragment@29/__overlay__/qcom,mdss_mdp@ae00000/E3_S6E3HAE_AMB681AZ01:qcom,platform-te-gpio:0\0/fragment@29/__overlay__/qcom,mdss_mdp@ae00000/E3_S6E3HAE_AMB681AZ01:samsung,ub-con-det:0\0/fragment@29/__overlay__/qcom,mdss_mdp@ae00000/E3_S6E3HAE_AMB681AZ01:samsung,esd-irq-gpio1:0\0/fragment@29/__overlay__/qcom,mdss_mdp@ae00000/E3_S6E3HAE_AMB681AZ01/power_on_pre_lp11_seq/reset:pwr,gpio:0\0/fragment@29/__overlay__/qcom,mdss_mdp@ae00000/E3_S6E3HAE_AMB681AZ01/power_off_post_lp11_seq/reset:pwr,gpio:0\0/fragment@30/__overlay__/qcom,dp_display@ae154000:qcom,usbplug-cc-gpio:0\0/fragment@32:target:0\0/fragment@33/__overlay__/qcom,dsi-display-primary:qcom,platform-te-gpio:0\0/fragment@33/__overlay__/qcom,dsi-display-secondary:qcom,platform-te-gpio:0\0/fragment@36:target:0\0/fragment@37:target:0\0/fragment@model/__overlay__/i2c@50:gpios:0\0/fragment@model/__overlay__/i2c@50:gpios:12\0/fragment@model/__overlay__/i2c@50/s2dos05_pmic@60:s2dos05,s2dos05_int:0\0/fragment@model/__overlay__/i2c@51:gpios:0\0/fragment@model/__overlay__/i2c@51:gpios:12\0/fragment@model/__overlay__/i2c@52:gpios:0\0/fragment@model/__overlay__/i2c@52:gpios:12\0/fragment@38:target:0\0/fragment@39:target:0\0/fragment@40:target:0\0/fragment@41:target:0\0/fragment@42:target:0\0/fragment@43:target:0\0/fragment@44/__overlay__/cs40l26a@40:irq-gpio:0\0/fragment@44/__overlay__/cs40l26a@40:reset-gpios:0\0/fragment@45:target:0\0/fragment@47:target:0\0/fragment@48/__overlay__/max77705@66:max77705,irq-gpio:0\0/fragment@49:target:0\0/fragment@49/__overlay__/flicker_test:flicker_test,torch-gpio:0\0/fragment@53:target:0\0/fragment@54:target:0\0/fragment@56:target:0\0/fragment@57:target:0\0/fragment@58/__overlay__/wacom@56:sec,irq_gpio:0\0/fragment@58/__overlay__/wacom@56:wacom,fwe-gpio:0\0/fragment@58/__overlay__/wacom@56:wacom,pdct-gpio:0\0/fragment@59:target:0\0/fragment@61:target:0\0/fragment@62:target:0\0/fragment@63:target:0\0/fragment@64/__overlay__/nu1668-charger@41:battery,wpc_int:0\0/fragment@64/__overlay__/nu1668-charger@41:battery,wpc_en:0\0/fragment@65:target:0\0/fragment@66/__overlay__/pn547@28:pn547,irq-gpio:0\0/fragment@66/__overlay__/pn547@28:pn547,ven-gpio:0\0/fragment@66/__overlay__/pn547@28:pn547,clk_req-gpio:0\0/fragment@67/__overlay__/nfc_platform:pn547,ven-gpio:0\0/fragment@68:target:0\0/fragment@70/__overlay__/ese_spi@0:p61,gpio-rst:0\0/fragment@71:target:0\0/fragment@72:target:0\0/fragment@73:target:0\0/fragment@74/__overlay__/uwb_spi@0:nxp,sr200-irq:0\0/fragment@74/__overlay__/uwb_spi@0:nxp,sr200-reset:0\0/fragment@75:target:0\0/fragment@76:target:0\0/fragment@77:target:0\0/fragment@78/__overlay__/touchscreen@0:sec,irq_gpio:0\0/fragment@78/__overlay__/touchscreen@0:sec,gpio_spi_cs:0\0/fragment@78/__overlay__/touchscreen@0:trusted-touch-vm-gpio-list:0\0/fragment@78/__overlay__/touchscreen@0:trusted-touch-vm-gpio-list:12\0/fragment@78/__overlay__/touchscreen@0:trusted-touch-vm-gpio-list:24\0/fragment@78/__overlay__/touchscreen@0:trusted-touch-vm-gpio-list:36\0/fragment@78/__overlay__/touchscreen@0:trusted-touch-vm-gpio-list:48\0/fragment@78/__overlay__/touchscreen@0:trusted-touch-vm-gpio-list:60\0/fragment@80:target:0\0/fragment@83:target:0\0/fragment@85/__overlay__/vl53l8-spi@0:interrupt-parent:0\0/fragment@85/__overlay__/vl53l8-spi@0:stm,interrupt:0\0/fragment@86:target:0\0/fragment@87:target:0\0/fragment@88:target:0\0/fragment@89:target:0\0/fragment@109:target:0\0/fragment@118:target:0\0/fragment@119/__overlay__/qcom,cci0@ac15000/qcom,cam-sensor0:gpios:0\0/fragment@119/__overlay__/qcom,cci0@ac15000/qcom,cam-sensor0:gpios:12\0/fragment@119/__overlay__/qcom,cci0@ac15000/qcom,cam-sensor0:gpios:24\0/fragment@119/__overlay__/qcom,cci0@ac15000/qcom,cam-sensor2:gpios:0\0/fragment@119/__overlay__/qcom,cci0@ac15000/qcom,cam-sensor2:gpios:12\0/fragment@119/__overlay__/qcom,cci0@ac15000/qcom,cam-sensor2:gpios:24\0/fragment@119/__overlay__/qcom,cci1@ac16000/qcom,cam-sensor1:gpios:0\0/fragment@119/__overlay__/qcom,cci1@ac16000/qcom,cam-sensor1:gpios:12\0/fragment@119/__overlay__/qcom,cci1@ac16000/qcom,cam-sensor1:gpios:24\0/fragment@119/__overlay__/qcom,cci1@ac16000/qcom,cam-sensor12:gpios:0\0/fragment@119/__overlay__/qcom,cci1@ac16000/qcom,cam-sensor12:gpios:12\0/fragment@119/__overlay__/qcom,cci1@ac16000/qcom,cam-sensor12:gpios:24\0/fragment@119/__overlay__/qcom,cci1@ac16000/qcom,cam-sensor3:gpios:0\0/fragment@119/__overlay__/qcom,cci1@ac16000/qcom,cam-sensor3:gpios:12\0/fragment@119/__overlay__/qcom,cci1@ac16000/qcom,cam-sensor3:gpios:24\0/fragment@119/__overlay__/qcom,cci2@ac17000/qcom,cam-sensor6:gpios:0\0/fragment@119/__overlay__/qcom,cci2@ac17000/qcom,cam-sensor6:gpios:12\0/fragment@119/__overlay__/qcom,cci2@ac17000/qcom,cam-sensor6:gpios:36\0/fragment@121:target:0\0/fragment@122/__overlay__:samsung,cc_dir:0\0/fragment@127:target:0\0/fragment@132:target:0\0/fragment@134:target:0\0/fragment@135/__overlay__/bt_kiwi:qcom,bt-reset-gpio:0\0/fragment@135/__overlay__/bt_kiwi:qcom,wl-reset-gpio:0\0/fragment@135/__overlay__/bt_kiwi:qcom,bt-sw-ctrl-gpio:0\0/fragment@137:target:0\0/fragment@139/__overlay__/qcom,cnss-kiwi@b0000000:qcom,wlan-sw-ctrl-gpio:0\0/fragment@139/__overlay__/qcom,cnss-kiwi@b0000000:wlan-en-gpio:0\0/fragment@139/__overlay__/qcom,cnss-kiwi@b0000000:qcom,bt-en-gpio:0\0/fragment@139/__overlay__/qcom,cnss-kiwi@b0000000:qcom,sw-ctrl-gpio:0\0/fragment@148/__overlay__/qcom,ois@62:gpios:0\0/fragment@148/__overlay__/qcom,ois@62:gpios:12\0/fragment@148/__overlay__/qcom,actuator6:gpios:0\0/fragment@150:target:0\0/fragment@166:target:0\0/fragment@178/__overlay__/cs35l43-right@40:interrupt-parent:0\0/fragment@178/__overlay__/cs35l43-right@40:reset-gpios:0\0/fragment@178/__overlay__/cs35l43-left@41:interrupt-parent:0\0/fragment@178/__overlay__/cs35l43-left@41:reset-gpios:0";
+		tlmm = "/fragment@smd/__overlay__/samsung_mobile_device/sec_abc_detect_conn:sec,det_conn_gpios:0\0/fragment@smd/__overlay__/samsung_mobile_device/max77705-fuelgauge:fuelgauge,jig_gpio:0\0/fragment@smd/__overlay__/samsung_mobile_device/max77705-fuelgauge:fuelgauge,bat_id_gpio:0\0/fragment@smd/__overlay__/samsung_mobile_device/max77705-fuelgauge:fuelgauge,bat_id_gpio:12\0/fragment@smd/__overlay__/samsung_mobile_device/fixed_regulator@0:gpio:0\0/fragment@smd/__overlay__/samsung_mobile_device/sec-cisd:ovp_power:0\0/fragment@smd/__overlay__/samsung_mobile_device/sec-cisd:ovp_signal:0\0/fragment@20/__overlay__:reset-gpios:0\0/fragment@27/__overlay__/goodix-berlin@0:interrupt-parent:0\0/fragment@27/__overlay__/goodix-berlin@0:goodix,reset-gpio:0\0/fragment@27/__overlay__/goodix-berlin@0:goodix,irq-gpio:0\0/fragment@27/__overlay__/goodix-berlin@0:qts,trusted-touch-vm-gpio-list:0\0/fragment@27/__overlay__/goodix-berlin@0:qts,trusted-touch-vm-gpio-list:12\0/fragment@27/__overlay__/goodix-berlin@0:qts,trusted-touch-vm-gpio-list:24\0/fragment@27/__overlay__/goodix-berlin@0:qts,trusted-touch-vm-gpio-list:36\0/fragment@27/__overlay__/goodix-berlin@0:qts,trusted-touch-vm-gpio-list:48\0/fragment@27/__overlay__/goodix-berlin@0:qts,trusted-touch-vm-gpio-list:60\0/fragment@29/__overlay__/qcom,mdss_mdp@ae00000/E3_S6E3HAE_AMB681AZ01:qcom,platform-te-gpio:0\0/fragment@29/__overlay__/qcom,mdss_mdp@ae00000/E3_S6E3HAE_AMB681AZ01:samsung,ub-con-det:0\0/fragment@29/__overlay__/qcom,mdss_mdp@ae00000/E3_S6E3HAE_AMB681AZ01:samsung,esd-irq-gpio1:0\0/fragment@29/__overlay__/qcom,mdss_mdp@ae00000/E3_S6E3HAE_AMB681AZ01/power_on_pre_lp11_seq/reset:pwr,gpio:0\0/fragment@29/__overlay__/qcom,mdss_mdp@ae00000/E3_S6E3HAE_AMB681AZ01/power_off_post_lp11_seq/reset:pwr,gpio:0\0/fragment@30/__overlay__/qcom,dp_display@ae154000:qcom,usbplug-cc-gpio:0\0/fragment@32:target:0\0/fragment@33/__overlay__/qcom,dsi-display-primary:qcom,platform-te-gpio:0\0/fragment@33/__overlay__/qcom,dsi-display-secondary:qcom,platform-te-gpio:0\0/fragment@36:target:0\0/fragment@37:target:0\0/fragment@model/__overlay__/i2c@50:gpios:0\0/fragment@model/__overlay__/i2c@50:gpios:12\0/fragment@model/__overlay__/i2c@50/s2dos05_pmic@60:s2dos05,s2dos05_int:0\0/fragment@model/__overlay__/i2c@51:gpios:0\0/fragment@model/__overlay__/i2c@51:gpios:12\0/fragment@model/__overlay__/i2c@52:gpios:0\0/fragment@model/__overlay__/i2c@52:gpios:12\0/fragment@38:target:0\0/fragment@39:target:0\0/fragment@40:target:0\0/fragment@41:target:0\0/fragment@42:target:0\0/fragment@43:target:0\0/fragment@44/__overlay__/cs40l26a@40:irq-gpio:0\0/fragment@44/__overlay__/cs40l26a@40:reset-gpios:0\0/fragment@45:target:0\0/fragment@47:target:0\0/fragment@48/__overlay__/max77705@66:max77705,irq-gpio:0\0/fragment@49:target:0\0/fragment@49/__overlay__/flicker_test:flicker_test,torch-gpio:0\0/fragment@53:target:0\0/fragment@54:target:0\0/fragment@56:target:0\0/fragment@57:target:0\0/fragment@58/__overlay__/wacom@56:sec,irq_gpio:0\0/fragment@58/__overlay__/wacom@56:wacom,fwe-gpio:0\0/fragment@58/__overlay__/wacom@56:wacom,pdct-gpio:0\0/fragment@59:target:0\0/fragment@61:target:0\0/fragment@62:target:0\0/fragment@63:target:0\0/fragment@64/__overlay__/nu1668-charger@41:battery,wpc_int:0\0/fragment@64/__overlay__/nu1668-charger@41:battery,wpc_en:0\0/fragment@65:target:0\0/fragment@66/__overlay__/pn547@28:pn547,irq-gpio:0\0/fragment@66/__overlay__/pn547@28:pn547,ven-gpio:0\0/fragment@66/__overlay__/pn547@28:pn547,clk_req-gpio:0\0/fragment@67/__overlay__/nfc_platform:pn547,ven-gpio:0\0/fragment@68:target:0\0/fragment@70/__overlay__/ese_spi@0:p61,gpio-rst:0\0/fragment@71:target:0\0/fragment@72:target:0\0/fragment@73:target:0\0/fragment@74/__overlay__/uwb_spi@0:nxp,sr200-irq:0\0/fragment@74/__overlay__/uwb_spi@0:nxp,sr200-reset:0\0/fragment@75:target:0\0/fragment@76:target:0\0/fragment@77:target:0\0/fragment@78/__overlay__/touchscreen@0:sec,irq_gpio:0\0/fragment@78/__overlay__/touchscreen@0:sec,gpio_spi_cs:0\0/fragment@78/__overlay__/touchscreen@0:trusted-touch-vm-gpio-list:0\0/fragment@78/__overlay__/touchscreen@0:trusted-touch-vm-gpio-list:12\0/fragment@78/__overlay__/touchscreen@0:trusted-touch-vm-gpio-list:24\0/fragment@78/__overlay__/touchscreen@0:trusted-touch-vm-gpio-list:36\0/fragment@78/__overlay__/touchscreen@0:trusted-touch-vm-gpio-list:48\0/fragment@78/__overlay__/touchscreen@0:trusted-touch-vm-gpio-list:60\0/fragment@80:target:0\0/fragment@83:target:0\0/fragment@85/__overlay__/vl53l8-spi@0:interrupt-parent:0\0/fragment@85/__overlay__/vl53l8-spi@0:stm,interrupt:0\0/fragment@86:target:0\0/fragment@87:target:0\0/fragment@88:target:0\0/fragment@89:target:0\0/fragment@109:target:0\0/fragment@118:target:0\0/fragment@119/__overlay__/qcom,cci0@ac15000/qcom,cam-sensor0:gpios:0\0/fragment@119/__overlay__/qcom,cci0@ac15000/qcom,cam-sensor0:gpios:12\0/fragment@119/__overlay__/qcom,cci0@ac15000/qcom,cam-sensor0:gpios:24\0/fragment@119/__overlay__/qcom,cci0@ac15000/qcom,cam-sensor2:gpios:0\0/fragment@119/__overlay__/qcom,cci0@ac15000/qcom,cam-sensor2:gpios:12\0/fragment@119/__overlay__/qcom,cci0@ac15000/qcom,cam-sensor2:gpios:24\0/fragment@119/__overlay__/qcom,cci1@ac16000/qcom,cam-sensor1:gpios:0\0/fragment@119/__overlay__/qcom,cci1@ac16000/qcom,cam-sensor1:gpios:12\0/fragment@119/__overlay__/qcom,cci1@ac16000/qcom,cam-sensor1:gpios:24\0/fragment@119/__overlay__/qcom,cci1@ac16000/qcom,cam-sensor12:gpios:0\0/fragment@119/__overlay__/qcom,cci1@ac16000/qcom,cam-sensor12:gpios:12\0/fragment@119/__overlay__/qcom,cci1@ac16000/qcom,cam-sensor12:gpios:24\0/fragment@119/__overlay__/qcom,cci1@ac16000/qcom,cam-sensor3:gpios:0\0/fragment@119/__overlay__/qcom,cci1@ac16000/qcom,cam-sensor3:gpios:12\0/fragment@119/__overlay__/qcom,cci1@ac16000/qcom,cam-sensor3:gpios:24\0/fragment@119/__overlay__/qcom,cci2@ac17000/qcom,cam-sensor6:gpios:0\0/fragment@119/__overlay__/qcom,cci2@ac17000/qcom,cam-sensor6:gpios:12\0/fragment@119/__overlay__/qcom,cci2@ac17000/qcom,cam-sensor6:gpios:36\0/fragment@121:target:0\0/fragment@122/__overlay__:samsung,cc_dir:0\0/fragment@127:target:0\0/fragment@132:target:0\0/fragment@134:target:0\0/fragment@135/__overlay__/bt_kiwi:qcom,bt-reset-gpio:0\0/fragment@135/__overlay__/bt_kiwi:qcom,wl-reset-gpio:0\0/fragment@135/__overlay__/bt_kiwi:qcom,bt-sw-ctrl-gpio:0\0/fragment@137:target:0\0/fragment@139/__overlay__/qcom,cnss-kiwi@b0000000:qcom,wlan-sw-ctrl-gpio:0\0/fragment@139/__overlay__/qcom,cnss-kiwi@b0000000:wlan-en-gpio:0\0/fragment@139/__overlay__/qcom,cnss-kiwi@b0000000:qcom,bt-en-gpio:0\0/fragment@139/__overlay__/qcom,cnss-kiwi@b0000000:qcom,sw-ctrl-gpio:0\0/fragment@148/__overlay__/qcom,ois@62:gpios:0\0/fragment@148/__overlay__/qcom,ois@62:gpios:12\0/fragment@148/__overlay__/qcom,actuator6:gpios:0\0/fragment@150:target:0\0/fragment@165:target:0\0/fragment@177/__overlay__/cs35l43-right@40:interrupt-parent:0\0/fragment@177/__overlay__/cs35l43-right@40:reset-gpios:0\0/fragment@177/__overlay__/cs35l43-left@41:interrupt-parent:0\0/fragment@177/__overlay__/cs35l43-left@41:reset-gpios:0";
 		spmi_bus = "/fragment@0:target:0\0/fragment@2:target:0\0/fragment@4:target:0\0/fragment@6:target:0\0/fragment@8:target:0\0/fragment@10:target:0\0/fragment@11:target:0\0/fragment@15/__overlay__/regulator-ocp-notifier:interrupt-parent:0\0/fragment@28/__overlay__:interrupt-parent:0";
 		thermal_zones = "/fragment@1:target:0\0/fragment@3:target:0\0/fragment@5:target:0\0/fragment@7:target:0\0/fragment@9:target:0\0/fragment@12:target:0\0/fragment@14:target:0\0/fragment@16:target:0\0/fragment@93:target:0";
 		pm_humu_l15 = "/fragment@4/__overlay__/qcom,pm8550b@7/qcom,eusb2-repeater@fd00:vdd18-supply:0\0/fragment@123/__overlay__/eusb2_repeater@4f:vdd18-supply:0";
 		pm_humu_l5 = "/fragment@4/__overlay__/qcom,pm8550b@7/qcom,eusb2-repeater@fd00:vdd3-supply:0\0/fragment@30/__overlay__/qcom,dp_display@ae154000:aux-pullup-supply:0\0/fragment@123/__overlay__/eusb2_repeater@4f:vdd3-supply:0";
-		soc = "/fragment@13:target:0\0/fragment@15:target:0\0/fragment@18:target:0\0/fragment@29:target:0\0/fragment@30:target:0\0/fragment@33:target:0\0/fragment@34:target:0\0/fragment@67:target:0\0/fragment@69:target:0\0/fragment@79:target:0\0/fragment@90:target:0\0/fragment@91:target:0\0/fragment@92:target:0\0/fragment@98:target:0\0/fragment@99:target:0\0/fragment@101:target:0\0/fragment@103:target:0\0/fragment@110:target:0\0/fragment@119:target:0\0/fragment@126:target:0\0/fragment@128:target:0\0/fragment@135:target:0\0/fragment@139:target:0\0/fragment@141:target:0\0/fragment@144:target:0\0/fragment@156:target:0\0/fragment@157:target:0\0/fragment@164:target:0\0/fragment@176:target:0";
+		soc = "/fragment@13:target:0\0/fragment@15:target:0\0/fragment@18:target:0\0/fragment@29:target:0\0/fragment@30:target:0\0/fragment@33:target:0\0/fragment@34:target:0\0/fragment@67:target:0\0/fragment@69:target:0\0/fragment@79:target:0\0/fragment@90:target:0\0/fragment@91:target:0\0/fragment@92:target:0\0/fragment@98:target:0\0/fragment@99:target:0\0/fragment@101:target:0\0/fragment@103:target:0\0/fragment@110:target:0\0/fragment@119:target:0\0/fragment@126:target:0\0/fragment@128:target:0\0/fragment@135:target:0\0/fragment@139:target:0\0/fragment@141:target:0\0/fragment@144:target:0\0/fragment@156:target:0\0/fragment@163:target:0\0/fragment@175:target:0\0/fragment@178:target:0";
 		gh_watchdog = "/fragment@15/__overlay__/pmic-pon-log:depends-on-supply:0";
 		L1B = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-1c1-supply:0\0/fragment@141/__overlay__/remoteproc-adsp@03000000:sensor_vdd-supply:0";
 		L2B = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-1c2-supply:0";
@@ -19316,15 +19316,15 @@
 		L7B = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-1c7-supply:0";
 		L8B = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-1c8-supply:0";
 		L9B = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-1c9-supply:0";
-		L10B = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-1ca-supply:0\0/fragment@160/__overlay__/va-macro@6D44000:va-vdd-micb-supply:0\0/fragment@160/__overlay__/va-macro@6D44000:va-vdd-micb:0";
+		L10B = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-1ca-supply:0\0/fragment@159/__overlay__/va-macro@6D44000:va-vdd-micb-supply:0\0/fragment@159/__overlay__/va-macro@6D44000:va-vdd-micb:0";
 		L11B = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-1cb-supply:0\0/fragment@33/__overlay__/qcom,dsi-display-primary:vdd-supply:0\0/fragment@33/__overlay__/qcom,dsi-display-secondary:vdd-supply:0";
 		L12B = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-1cc-supply:0\0/fragment@27/__overlay__/goodix-berlin@0:iovdd-supply:0\0/fragment@33/__overlay__/qcom,dsi-display-primary:vddio-supply:0\0/fragment@33/__overlay__/qcom,dsi-display-secondary:vddio-supply:0";
 		L13B = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-1cd-supply:0\0/fragment@33/__overlay__/qcom,dsi-display-primary:vci-supply:0\0/fragment@33/__overlay__/qcom,dsi-display-secondary:vci-supply:0";
 		L14B = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-1ce-supply:0\0/fragment@27/__overlay__/goodix-berlin@0:avdd-supply:0";
-		L15B = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-1cf-supply:0\0/fragment@135/__overlay__/bt_kiwi:qcom,bt-vdd18-aon-supply:0\0/fragment@139/__overlay__/qcom,cnss-kiwi@b0000000:vdd-wlan-io-supply:0\0/fragment@160/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa884x@02170220:cdc-vdd-1p8-supply:0\0/fragment@160/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa884x@02170221:cdc-vdd-1p8-supply:0\0/fragment@160/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa884x@02170220:cdc-vdd-1p8-supply:0\0/fragment@160/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa884x@02170221:cdc-vdd-1p8-supply:0\0/fragment@160/__overlay__/wcd939x-codec:cdc-vdd-rx-supply:0\0/fragment@160/__overlay__/wcd939x-codec:cdc-vdd-tx-supply:0\0/fragment@160/__overlay__/wcd939x-codec:cdc-vdd-buck-supply:0";
+		L15B = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-1cf-supply:0\0/fragment@135/__overlay__/bt_kiwi:qcom,bt-vdd18-aon-supply:0\0/fragment@139/__overlay__/qcom,cnss-kiwi@b0000000:vdd-wlan-io-supply:0\0/fragment@159/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa884x@02170220:cdc-vdd-1p8-supply:0\0/fragment@159/__overlay__/wsa-macro@6B00000/wsa_swr_master/wsa884x@02170221:cdc-vdd-1p8-supply:0\0/fragment@159/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa884x@02170220:cdc-vdd-1p8-supply:0\0/fragment@159/__overlay__/wsa2-macro@6AA0000/wsa2_swr_master/wsa884x@02170221:cdc-vdd-1p8-supply:0\0/fragment@159/__overlay__/wcd939x-codec:cdc-vdd-rx-supply:0\0/fragment@159/__overlay__/wcd939x-codec:cdc-vdd-tx-supply:0\0/fragment@159/__overlay__/wcd939x-codec:cdc-vdd-buck-supply:0";
 		L16B = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-1d0-supply:0";
 		L17B = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-1d1-supply:0";
-		BOB1 = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-1e4-supply:0\0/fragment@160/__overlay__/wcd939x-codec:cdc-vdd-mic-bias-supply:0";
+		BOB1 = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-1e4-supply:0\0/fragment@159/__overlay__/wcd939x-codec:cdc-vdd-mic-bias-supply:0";
 		S1C = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-29b-supply:0\0/fragment@135/__overlay__/bt_kiwi:qcom,bt-vdd-rfa1-supply:0\0/fragment@139/__overlay__/qcom,cnss-kiwi@b0000000:vdd-wlan-rfa2-supply:0";
 		S2C = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-29e-supply:0\0/fragment@139/__overlay__/qcom,cnss-kiwi@b0000000:vdd-wlan-aon-supply:0";
 		S3C = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-2a1-supply:0\0/fragment@135/__overlay__/bt_kiwi:qcom,bt-vdd-dig-supply:0\0/fragment@135/__overlay__/bt_kiwi:qcom,bt-vdd-aon-supply:0\0/fragment@135/__overlay__/bt_kiwi:qcom,bt-vdd-rfaOp8-supply:0\0/fragment@139/__overlay__/qcom,cnss-kiwi@b0000000:vdd-wlan-dig-supply:0";
@@ -19333,7 +19333,7 @@
 		S6C = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-2aa-supply:0\0/fragment@135/__overlay__/bt_kiwi:qcom,bt-vdd-rfa2-supply:0\0/fragment@139/__overlay__/qcom,cnss-kiwi@b0000000:vdd-wlan-rfa1-supply:0";
 		L1C = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-2c1-supply:0";
 		L2C = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-2c2-supply:0";
-		L3C = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-2c3-supply:0\0/fragment@135/__overlay__/bt_kiwi:qcom,bt-vdd12-io-supply:0\0/fragment@139/__overlay__/qcom,cnss-kiwi@b0000000:vdd-wlan-io12-supply:0\0/fragment@160/__overlay__/wcd939x-codec:cdc-vdd-px-supply:0";
+		L3C = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-2c3-supply:0\0/fragment@135/__overlay__/bt_kiwi:qcom,bt-vdd12-io-supply:0\0/fragment@139/__overlay__/qcom,cnss-kiwi@b0000000:vdd-wlan-io12-supply:0\0/fragment@159/__overlay__/wcd939x-codec:cdc-vdd-px-supply:0";
 		S3D_LEVEL = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-3a1-supply:0";
 		S4D_LEVEL = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-3a4-supply:0";
 		S5D_LEVEL = "/fragment@15/__overlay__/regulator-ocp-notifier:periph-3a7-supply:0";
@@ -19460,7 +19460,7 @@
 		pcie0 = "/fragment@104:target:0\0/fragment@149:target:0";
 		pcie0_msi = "/fragment@105:target:0";
 		pcie1 = "/fragment@106:target:0";
-		aliases = "/fragment@107:target:0\0/fragment@168:target:0";
+		aliases = "/fragment@107:target:0\0/fragment@167:target:0";
 		qupv3_2 = "/fragment@108:target:0";
 		clk_virt = "/fragment@108/__overlay__/qcom,qup_hsuart@89c000:interconnects:0\0/fragment@108/__overlay__/qcom,qup_hsuart@89c000:interconnects:8";
 		aggre2_noc = "/fragment@108/__overlay__/qcom,qup_hsuart@89c000:interconnects:32";
@@ -20938,7 +20938,7 @@
 			};
 		};
 
-		fragment@160 {
+		fragment@159 {
 
 			__overlay__ {
 
@@ -21021,7 +21021,7 @@
 			};
 		};
 
-		fragment@162 {
+		fragment@161 {
 
 			__overlay__ {
 
@@ -21104,7 +21104,7 @@
 			};
 		};
 
-		fragment@164 {
+		fragment@163 {
 
 			__overlay__ {
 
@@ -21115,7 +21115,7 @@
 			};
 		};
 
-		fragment@176 {
+		fragment@175 {
 
 			__overlay__ {
 
@@ -21125,7 +21125,7 @@
 			};
 		};
 
-		fragment@178 {
+		fragment@177 {
 
 			__overlay__ {
 
@@ -21255,46 +21255,7 @@
 	};
 
 	fragment@157 {
-		phandle = <0x27e>;
-		target = <0xffffffff>;
-
-		__overlay__ {
-
-			qcom,hw-fence {
-				phandle = <0x27d>;
-				qcom,hw-fence-client-type-ife0-extra = <0x14 0x1c 0x01 0x01>;
-				qcom,hw-fence-client-type-ife0 = <0x01 0x01 0x80 0x01>;
-				qcom,hw-fence-client-type-vpu = <0x01 0x02 0x320 0x00>;
-				qcom,hw-fence-client-type-ipe = <0x01 0x02 0x320 0x00>;
-				qcom,hw-fence-client-type-dpu = <0x06 0x02 0x80 0x01>;
-				qcom,hw-fence-ipc-ver = <0x20003>;
-				qcom,qtime-reg = <0xc221000 0x1000>;
-				qcom,ipcc-reg = <0x400000 0x200000>;
-				qcom,hw-fence-queue-entries = <0x320>;
-				qcom,hw-fence-table-entries = <0x2000>;
-				status = "ok";
-				compatible = "qcom,msm-hw-fence";
-
-				hw_fence@0 {
-					peer-name = <0x03>;
-					gunyah-label = <0x06>;
-					qcom,master;
-					compatible = "qcom,msm-hw-fence-db";
-				};
-
-				hw_fence@1 {
-					shared-buffer = <0xffffffff>;
-					peer-name = <0x03>;
-					gunyah-label = <0x05>;
-					qcom,master;
-					compatible = "qcom,msm-hw-fence-mem";
-				};
-			};
-		};
-	};
-
-	fragment@158 {
-		phandle = <0x365>;
+		phandle = <0x363>;
 		target = <0xffffffff>;
 
 		__overlay__ {
@@ -21302,7 +21263,7 @@
 			quat_mi2s_sck {
 
 				quat_mi2s_sck_sleep {
-					phandle = <0x2a9>;
+					phandle = <0x2a7>;
 
 					mux {
 						function = "func2";
@@ -21318,7 +21279,7 @@
 				};
 
 				quat_mi2s_sck_active {
-					phandle = <0x2a3>;
+					phandle = <0x2a1>;
 
 					mux {
 						function = "func2";
@@ -21337,7 +21298,7 @@
 			quat_mi2s_ws {
 
 				quat_mi2s_ws_sleep {
-					phandle = <0x2aa>;
+					phandle = <0x2a8>;
 
 					mux {
 						function = "func2";
@@ -21353,7 +21314,7 @@
 				};
 
 				quat_mi2s_ws_active {
-					phandle = <0x2a4>;
+					phandle = <0x2a2>;
 
 					mux {
 						function = "func2";
@@ -21372,7 +21333,7 @@
 			quat_mi2s_sd0 {
 
 				quat_mi2s_sd0_sleep {
-					phandle = <0x2ab>;
+					phandle = <0x2a9>;
 
 					mux {
 						function = "func2";
@@ -21388,7 +21349,7 @@
 				};
 
 				quat_mi2s_sd0_active {
-					phandle = <0x2a5>;
+					phandle = <0x2a3>;
 
 					mux {
 						function = "func2";
@@ -21407,7 +21368,7 @@
 			quat_mi2s_sd1 {
 
 				quat_mi2s_sd1_sleep {
-					phandle = <0x2ac>;
+					phandle = <0x2aa>;
 
 					mux {
 						function = "func2";
@@ -21423,7 +21384,7 @@
 				};
 
 				quat_mi2s_sd1_active {
-					phandle = <0x2a6>;
+					phandle = <0x2a4>;
 
 					mux {
 						function = "func2";
@@ -21442,7 +21403,7 @@
 			quat_mi2s_sd2 {
 
 				quat_mi2s_sd2_sleep {
-					phandle = <0x2ad>;
+					phandle = <0x2ab>;
 
 					mux {
 						function = "func2";
@@ -21458,7 +21419,7 @@
 				};
 
 				quat_mi2s_sd2_active {
-					phandle = <0x2a7>;
+					phandle = <0x2a5>;
 
 					mux {
 						function = "func2";
@@ -21477,7 +21438,7 @@
 			quat_mi2s_sd3 {
 
 				quat_mi2s_sd3_sleep {
-					phandle = <0x2ae>;
+					phandle = <0x2ac>;
 
 					mux {
 						function = "func3";
@@ -21493,7 +21454,7 @@
 				};
 
 				quat_mi2s_sd3_active {
-					phandle = <0x2a8>;
+					phandle = <0x2a6>;
 
 					mux {
 						function = "func3";
@@ -21512,7 +21473,7 @@
 			lpi_i2s1_sck {
 
 				lpi_i2s1_sck_sleep {
-					phandle = <0x2b3>;
+					phandle = <0x2b1>;
 
 					mux {
 						function = "func2";
@@ -21528,7 +21489,7 @@
 				};
 
 				lpi_i2s1_sck_active {
-					phandle = <0x2af>;
+					phandle = <0x2ad>;
 
 					mux {
 						function = "func2";
@@ -21547,7 +21508,7 @@
 			lpi_i2s1_ws {
 
 				lpi_i2s1_ws_sleep {
-					phandle = <0x2b4>;
+					phandle = <0x2b2>;
 
 					mux {
 						function = "func2";
@@ -21563,7 +21524,7 @@
 				};
 
 				lpi_i2s1_ws_active {
-					phandle = <0x2b0>;
+					phandle = <0x2ae>;
 
 					mux {
 						function = "func2";
@@ -21582,7 +21543,7 @@
 			lpi_i2s1_sd0 {
 
 				lpi_i2s1_sd0_sleep {
-					phandle = <0x2b5>;
+					phandle = <0x2b3>;
 
 					mux {
 						function = "func2";
@@ -21598,7 +21559,7 @@
 				};
 
 				lpi_i2s1_sd0_active {
-					phandle = <0x2b1>;
+					phandle = <0x2af>;
 
 					mux {
 						function = "func2";
@@ -21617,7 +21578,7 @@
 			lpi_i2s1_sd1 {
 
 				lpi_i2s1_sd1_sleep {
-					phandle = <0x2b6>;
+					phandle = <0x2b4>;
 
 					mux {
 						function = "func2";
@@ -21633,7 +21594,7 @@
 				};
 
 				lpi_i2s1_sd1_active {
-					phandle = <0x2b2>;
+					phandle = <0x2b0>;
 
 					mux {
 						function = "func2";
@@ -21652,7 +21613,7 @@
 			lpi_i2s2_sck {
 
 				lpi_i2s2_sck_sleep {
-					phandle = <0x2bb>;
+					phandle = <0x2b9>;
 
 					mux {
 						function = "func1";
@@ -21668,7 +21629,7 @@
 				};
 
 				lpi_i2s2_sck_active {
-					phandle = <0x2b7>;
+					phandle = <0x2b5>;
 
 					mux {
 						function = "func1";
@@ -21687,7 +21648,7 @@
 			lpi_i2s2_ws {
 
 				lpi_i2s2_ws_sleep {
-					phandle = <0x2bc>;
+					phandle = <0x2ba>;
 
 					mux {
 						function = "func1";
@@ -21703,7 +21664,7 @@
 				};
 
 				lpi_i2s2_ws_active {
-					phandle = <0x2b8>;
+					phandle = <0x2b6>;
 
 					mux {
 						function = "func1";
@@ -21722,7 +21683,7 @@
 			lpi_i2s2_sd0 {
 
 				lpi_i2s2_sd0_sleep {
-					phandle = <0x2bd>;
+					phandle = <0x2bb>;
 
 					mux {
 						function = "func1";
@@ -21738,7 +21699,7 @@
 				};
 
 				lpi_i2s2_sd0_active {
-					phandle = <0x2b9>;
+					phandle = <0x2b7>;
 
 					mux {
 						function = "func1";
@@ -21757,7 +21718,7 @@
 			lpi_i2s2_sd1 {
 
 				lpi_i2s2_sd1_sleep {
-					phandle = <0x2be>;
+					phandle = <0x2bc>;
 
 					mux {
 						function = "func1";
@@ -21773,7 +21734,7 @@
 				};
 
 				lpi_i2s2_sd1_active {
-					phandle = <0x2ba>;
+					phandle = <0x2b8>;
 
 					mux {
 						function = "func1";
@@ -21792,7 +21753,7 @@
 			lpi_i2s3_sck {
 
 				lpi_i2s3_sck_sleep {
-					phandle = <0x2c3>;
+					phandle = <0x2c1>;
 
 					mux {
 						function = "func2";
@@ -21808,7 +21769,7 @@
 				};
 
 				lpi_i2s3_sck_active {
-					phandle = <0x2bf>;
+					phandle = <0x2bd>;
 
 					mux {
 						function = "func2";
@@ -21827,7 +21788,7 @@
 			lpi_i2s3_ws {
 
 				lpi_i2s3_ws_sleep {
-					phandle = <0x2c4>;
+					phandle = <0x2c2>;
 
 					mux {
 						function = "func2";
@@ -21843,7 +21804,7 @@
 				};
 
 				lpi_i2s3_ws_active {
-					phandle = <0x2c0>;
+					phandle = <0x2be>;
 
 					mux {
 						function = "func2";
@@ -21862,7 +21823,7 @@
 			lpi_i2s3_sd0 {
 
 				lpi_i2s3_sd0_sleep {
-					phandle = <0x2c5>;
+					phandle = <0x2c3>;
 
 					mux {
 						function = "func2";
@@ -21878,7 +21839,7 @@
 				};
 
 				lpi_i2s3_sd0_active {
-					phandle = <0x2c1>;
+					phandle = <0x2bf>;
 
 					mux {
 						function = "func2";
@@ -21897,7 +21858,7 @@
 			lpi_i2s3_sd1 {
 
 				lpi_i2s3_sd1_sleep {
-					phandle = <0x2c6>;
+					phandle = <0x2c4>;
 
 					mux {
 						function = "func2";
@@ -21913,7 +21874,7 @@
 				};
 
 				lpi_i2s3_sd1_active {
-					phandle = <0x2c2>;
+					phandle = <0x2c0>;
 
 					mux {
 						function = "func2";
@@ -21932,7 +21893,7 @@
 			lpi_i2s4_sck {
 
 				lpi_i2s4_sck_sleep {
-					phandle = <0x29f>;
+					phandle = <0x29d>;
 
 					mux {
 						function = "func1";
@@ -21948,7 +21909,7 @@
 				};
 
 				lpi_i2s4_sck_active {
-					phandle = <0x29b>;
+					phandle = <0x299>;
 
 					mux {
 						function = "func1";
@@ -21967,7 +21928,7 @@
 			lpi_i2s4_ws {
 
 				lpi_i2s4_ws_sleep {
-					phandle = <0x2a0>;
+					phandle = <0x29e>;
 
 					mux {
 						function = "func1";
@@ -21983,7 +21944,7 @@
 				};
 
 				lpi_i2s4_ws_active {
-					phandle = <0x29c>;
+					phandle = <0x29a>;
 
 					mux {
 						function = "func1";
@@ -22002,7 +21963,7 @@
 			lpi_i2s4_sd0 {
 
 				lpi_i2s4_sd0_sleep {
-					phandle = <0x2a1>;
+					phandle = <0x29f>;
 
 					mux {
 						function = "func1";
@@ -22018,7 +21979,7 @@
 				};
 
 				lpi_i2s4_sd0_active {
-					phandle = <0x29d>;
+					phandle = <0x29b>;
 
 					mux {
 						function = "func1";
@@ -22037,7 +21998,7 @@
 			lpi_i2s4_sd1 {
 
 				lpi_i2s4_sd1_sleep {
-					phandle = <0x2a2>;
+					phandle = <0x2a0>;
 
 					mux {
 						function = "func1";
@@ -22053,7 +22014,7 @@
 				};
 
 				lpi_i2s4_sd1_active {
-					phandle = <0x29e>;
+					phandle = <0x29c>;
 
 					mux {
 						function = "func1";
@@ -22072,7 +22033,7 @@
 			quat_tdm_sck {
 
 				quat_tdm_sck_sleep {
-					phandle = <0x2f3>;
+					phandle = <0x2f1>;
 
 					mux {
 						function = "func2";
@@ -22088,7 +22049,7 @@
 				};
 
 				quat_tdm_sck_active {
-					phandle = <0x2f4>;
+					phandle = <0x2f2>;
 
 					mux {
 						function = "func2";
@@ -22107,7 +22068,7 @@
 			quat_tdm_ws {
 
 				quat_tdm_ws_sleep {
-					phandle = <0x2f5>;
+					phandle = <0x2f3>;
 
 					mux {
 						function = "func2";
@@ -22123,7 +22084,7 @@
 				};
 
 				quat_tdm_ws_active {
-					phandle = <0x2f6>;
+					phandle = <0x2f4>;
 
 					mux {
 						function = "func2";
@@ -22142,7 +22103,7 @@
 			quat_tdm_sd0 {
 
 				quat_tdm_sd0_sleep {
-					phandle = <0x2f7>;
+					phandle = <0x2f5>;
 
 					mux {
 						function = "func2";
@@ -22158,7 +22119,7 @@
 				};
 
 				quat_tdm_sd0_active {
-					phandle = <0x2f8>;
+					phandle = <0x2f6>;
 
 					mux {
 						function = "func2";
@@ -22177,7 +22138,7 @@
 			quat_tdm_sd1 {
 
 				quat_tdm_sd1_sleep {
-					phandle = <0x2f9>;
+					phandle = <0x2f7>;
 
 					mux {
 						function = "func2";
@@ -22193,7 +22154,7 @@
 				};
 
 				quat_tdm_sd1_active {
-					phandle = <0x2fa>;
+					phandle = <0x2f8>;
 
 					mux {
 						function = "func2";
@@ -22212,7 +22173,7 @@
 			quat_tdm_sd2 {
 
 				quat_tdm_sd2_sleep {
-					phandle = <0x2fb>;
+					phandle = <0x2f9>;
 
 					mux {
 						function = "func2";
@@ -22228,7 +22189,7 @@
 				};
 
 				quat_tdm_sd2_active {
-					phandle = <0x2fc>;
+					phandle = <0x2fa>;
 
 					mux {
 						function = "func2";
@@ -22247,7 +22208,7 @@
 			quat_tdm_sd3 {
 
 				quat_tdm_sd3_sleep {
-					phandle = <0x2fd>;
+					phandle = <0x2fb>;
 
 					mux {
 						function = "func3";
@@ -22263,7 +22224,7 @@
 				};
 
 				quat_tdm_sd3_active {
-					phandle = <0x2fe>;
+					phandle = <0x2fc>;
 
 					mux {
 						function = "func3";
@@ -22282,7 +22243,7 @@
 			lpi_tdm1_sck {
 
 				lpi_tdm1_sck_sleep {
-					phandle = <0x2ff>;
+					phandle = <0x2fd>;
 
 					mux {
 						function = "func2";
@@ -22298,7 +22259,7 @@
 				};
 
 				lpi_tdm1_sck_active {
-					phandle = <0x300>;
+					phandle = <0x2fe>;
 
 					mux {
 						function = "func2";
@@ -22317,7 +22278,7 @@
 			lpi_tdm1_ws {
 
 				lpi_tdm1_ws_sleep {
-					phandle = <0x301>;
+					phandle = <0x2ff>;
 
 					mux {
 						function = "func2";
@@ -22333,7 +22294,7 @@
 				};
 
 				lpi_tdm1_ws_active {
-					phandle = <0x302>;
+					phandle = <0x300>;
 
 					mux {
 						function = "func2";
@@ -22352,7 +22313,7 @@
 			lpi_tdm1_sd0 {
 
 				lpi_tdm1_sd0_sleep {
-					phandle = <0x303>;
+					phandle = <0x301>;
 
 					mux {
 						function = "func2";
@@ -22368,7 +22329,7 @@
 				};
 
 				lpi_tdm1_sd0_active {
-					phandle = <0x304>;
+					phandle = <0x302>;
 
 					mux {
 						function = "func2";
@@ -22387,7 +22348,7 @@
 			lpi_tdm1_sd1 {
 
 				lpi_tdm1_sd1_sleep {
-					phandle = <0x305>;
+					phandle = <0x303>;
 
 					mux {
 						function = "func2";
@@ -22403,7 +22364,7 @@
 				};
 
 				lpi_tdm1_sd1_active {
-					phandle = <0x306>;
+					phandle = <0x304>;
 
 					mux {
 						function = "func2";
@@ -22422,7 +22383,7 @@
 			lpi_tdm2_sck {
 
 				lpi_tdm2_sck_sleep {
-					phandle = <0x307>;
+					phandle = <0x305>;
 
 					mux {
 						function = "func1";
@@ -22438,7 +22399,7 @@
 				};
 
 				lpi_tdm2_sck_active {
-					phandle = <0x308>;
+					phandle = <0x306>;
 
 					mux {
 						function = "func1";
@@ -22457,7 +22418,7 @@
 			lpi_tdm2_ws {
 
 				lpi_tdm2_ws_sleep {
-					phandle = <0x309>;
+					phandle = <0x307>;
 
 					mux {
 						function = "func1";
@@ -22473,7 +22434,7 @@
 				};
 
 				lpi_tdm2_ws_active {
-					phandle = <0x30a>;
+					phandle = <0x308>;
 
 					mux {
 						function = "func1";
@@ -22492,7 +22453,7 @@
 			lpi_tdm2_sd0 {
 
 				lpi_tdm2_sd0_sleep {
-					phandle = <0x30b>;
+					phandle = <0x309>;
 
 					mux {
 						function = "func1";
@@ -22508,7 +22469,7 @@
 				};
 
 				lpi_tdm2_sd0_active {
-					phandle = <0x30c>;
+					phandle = <0x30a>;
 
 					mux {
 						function = "func1";
@@ -22527,7 +22488,7 @@
 			lpi_tdm2_sd1 {
 
 				lpi_tdm2_sd1_sleep {
-					phandle = <0x30d>;
+					phandle = <0x30b>;
 
 					mux {
 						function = "func1";
@@ -22543,7 +22504,7 @@
 				};
 
 				lpi_tdm2_sd1_active {
-					phandle = <0x30e>;
+					phandle = <0x30c>;
 
 					mux {
 						function = "func1";
@@ -22562,7 +22523,7 @@
 			lpi_tdm3_sck {
 
 				lpi_tdm3_sck_sleep {
-					phandle = <0x30f>;
+					phandle = <0x30d>;
 
 					mux {
 						function = "func2";
@@ -22578,7 +22539,7 @@
 				};
 
 				lpi_tdm3_sck_active {
-					phandle = <0x310>;
+					phandle = <0x30e>;
 
 					mux {
 						function = "func2";
@@ -22597,7 +22558,7 @@
 			lpi_tdm3_ws {
 
 				lpi_tdm3_ws_sleep {
-					phandle = <0x311>;
+					phandle = <0x30f>;
 
 					mux {
 						function = "func2";
@@ -22613,7 +22574,7 @@
 				};
 
 				lpi_tdm3_ws_active {
-					phandle = <0x312>;
+					phandle = <0x310>;
 
 					mux {
 						function = "func2";
@@ -22632,7 +22593,7 @@
 			lpi_tdm3_sd0 {
 
 				lpi_tdm3_sd0_sleep {
-					phandle = <0x313>;
+					phandle = <0x311>;
 
 					mux {
 						function = "func2";
@@ -22648,7 +22609,7 @@
 				};
 
 				lpi_tdm3_sd0_active {
-					phandle = <0x314>;
+					phandle = <0x312>;
 
 					mux {
 						function = "func2";
@@ -22667,7 +22628,7 @@
 			lpi_tdm3_sd1 {
 
 				lpi_tdm3_sd1_sleep {
-					phandle = <0x315>;
+					phandle = <0x313>;
 
 					mux {
 						function = "func2";
@@ -22683,7 +22644,7 @@
 				};
 
 				lpi_tdm3_sd1_active {
-					phandle = <0x316>;
+					phandle = <0x314>;
 
 					mux {
 						function = "func2";
@@ -22702,7 +22663,7 @@
 			lpi_tdm4_sck {
 
 				lpi_tdm4_sck_sleep {
-					phandle = <0x317>;
+					phandle = <0x315>;
 
 					mux {
 						function = "func1";
@@ -22718,7 +22679,7 @@
 				};
 
 				lpi_tdm4_sck_active {
-					phandle = <0x318>;
+					phandle = <0x316>;
 
 					mux {
 						function = "func1";
@@ -22737,7 +22698,7 @@
 			lpi_tdm4_ws {
 
 				lpi_tdm4_ws_sleep {
-					phandle = <0x319>;
+					phandle = <0x317>;
 
 					mux {
 						function = "func1";
@@ -22753,7 +22714,7 @@
 				};
 
 				lpi_tdm4_ws_active {
-					phandle = <0x31a>;
+					phandle = <0x318>;
 
 					mux {
 						function = "func1";
@@ -22772,7 +22733,7 @@
 			lpi_tdm4_sd0 {
 
 				lpi_tdm4_sd0_sleep {
-					phandle = <0x31b>;
+					phandle = <0x319>;
 
 					mux {
 						function = "func1";
@@ -22788,7 +22749,7 @@
 				};
 
 				lpi_tdm4_sd0_active {
-					phandle = <0x31c>;
+					phandle = <0x31a>;
 
 					mux {
 						function = "func1";
@@ -22807,7 +22768,7 @@
 			lpi_tdm4_sd1 {
 
 				lpi_tdm4_sd1_sleep {
-					phandle = <0x31d>;
+					phandle = <0x31b>;
 
 					mux {
 						function = "func1";
@@ -22823,7 +22784,7 @@
 				};
 
 				lpi_tdm4_sd1_active {
-					phandle = <0x31e>;
+					phandle = <0x31c>;
 
 					mux {
 						function = "func1";
@@ -22842,7 +22803,7 @@
 			quat_aux_sck {
 
 				quat_aux_sck_sleep {
-					phandle = <0x31f>;
+					phandle = <0x31d>;
 
 					mux {
 						function = "func2";
@@ -22858,7 +22819,7 @@
 				};
 
 				quat_aux_sck_active {
-					phandle = <0x320>;
+					phandle = <0x31e>;
 
 					mux {
 						function = "func2";
@@ -22877,7 +22838,7 @@
 			quat_aux_ws {
 
 				quat_aux_ws_sleep {
-					phandle = <0x321>;
+					phandle = <0x31f>;
 
 					mux {
 						function = "func2";
@@ -22893,7 +22854,7 @@
 				};
 
 				quat_aux_ws_active {
-					phandle = <0x322>;
+					phandle = <0x320>;
 
 					mux {
 						function = "func2";
@@ -22912,7 +22873,7 @@
 			quat_aux_sd0 {
 
 				quat_aux_sd0_sleep {
-					phandle = <0x323>;
+					phandle = <0x321>;
 
 					mux {
 						function = "func2";
@@ -22928,7 +22889,7 @@
 				};
 
 				quat_aux_sd0_active {
-					phandle = <0x324>;
+					phandle = <0x322>;
 
 					mux {
 						function = "func2";
@@ -22947,7 +22908,7 @@
 			quat_aux_sd1 {
 
 				quat_aux_sd1_sleep {
-					phandle = <0x325>;
+					phandle = <0x323>;
 
 					mux {
 						function = "func2";
@@ -22963,7 +22924,7 @@
 				};
 
 				quat_aux_sd1_active {
-					phandle = <0x326>;
+					phandle = <0x324>;
 
 					mux {
 						function = "func2";
@@ -22982,7 +22943,7 @@
 			quat_aux_sd2 {
 
 				quat_aux_sd2_sleep {
-					phandle = <0x327>;
+					phandle = <0x325>;
 
 					mux {
 						function = "func2";
@@ -22998,7 +22959,7 @@
 				};
 
 				quat_aux_sd2_active {
-					phandle = <0x328>;
+					phandle = <0x326>;
 
 					mux {
 						function = "func2";
@@ -23017,7 +22978,7 @@
 			quat_aux_sd3 {
 
 				quat_aux_sd3_sleep {
-					phandle = <0x329>;
+					phandle = <0x327>;
 
 					mux {
 						function = "func3";
@@ -23033,7 +22994,7 @@
 				};
 
 				quat_aux_sd3_active {
-					phandle = <0x32a>;
+					phandle = <0x328>;
 
 					mux {
 						function = "func3";
@@ -23052,7 +23013,7 @@
 			lpi_aux1_sck {
 
 				lpi_aux1_sck_sleep {
-					phandle = <0x32b>;
+					phandle = <0x329>;
 
 					mux {
 						function = "func2";
@@ -23068,7 +23029,7 @@
 				};
 
 				lpi_aux1_sck_active {
-					phandle = <0x32c>;
+					phandle = <0x32a>;
 
 					mux {
 						function = "func2";
@@ -23087,7 +23048,7 @@
 			lpi_aux1_ws {
 
 				lpi_aux1_ws_sleep {
-					phandle = <0x32d>;
+					phandle = <0x32b>;
 
 					mux {
 						function = "func2";
@@ -23103,7 +23064,7 @@
 				};
 
 				lpi_aux1_ws_active {
-					phandle = <0x32e>;
+					phandle = <0x32c>;
 
 					mux {
 						function = "func2";
@@ -23122,7 +23083,7 @@
 			lpi_aux1_sd0 {
 
 				lpi_aux1_sd0_sleep {
-					phandle = <0x32f>;
+					phandle = <0x32d>;
 
 					mux {
 						function = "func2";
@@ -23138,7 +23099,7 @@
 				};
 
 				lpi_aux1_sd0_active {
-					phandle = <0x330>;
+					phandle = <0x32e>;
 
 					mux {
 						function = "func2";
@@ -23157,7 +23118,7 @@
 			lpi_aux1_sd1 {
 
 				lpi_aux1_sd1_sleep {
-					phandle = <0x331>;
+					phandle = <0x32f>;
 
 					mux {
 						function = "func2";
@@ -23173,7 +23134,7 @@
 				};
 
 				lpi_aux1_sd1_active {
-					phandle = <0x332>;
+					phandle = <0x330>;
 
 					mux {
 						function = "func2";
@@ -23192,7 +23153,7 @@
 			lpi_aux2_sck {
 
 				lpi_aux2_sck_sleep {
-					phandle = <0x333>;
+					phandle = <0x331>;
 
 					mux {
 						function = "func1";
@@ -23208,7 +23169,7 @@
 				};
 
 				lpi_aux2_sck_active {
-					phandle = <0x334>;
+					phandle = <0x332>;
 
 					mux {
 						function = "func1";
@@ -23227,7 +23188,7 @@
 			lpi_aux2_ws {
 
 				lpi_aux2_ws_sleep {
-					phandle = <0x335>;
+					phandle = <0x333>;
 
 					mux {
 						function = "func1";
@@ -23243,7 +23204,7 @@
 				};
 
 				lpi_aux2_ws_active {
-					phandle = <0x336>;
+					phandle = <0x334>;
 
 					mux {
 						function = "func1";
@@ -23262,7 +23223,7 @@
 			lpi_aux2_sd0 {
 
 				lpi_aux2_sd0_sleep {
-					phandle = <0x337>;
+					phandle = <0x335>;
 
 					mux {
 						function = "func1";
@@ -23278,7 +23239,7 @@
 				};
 
 				lpi_aux2_sd0_active {
-					phandle = <0x338>;
+					phandle = <0x336>;
 
 					mux {
 						function = "func1";
@@ -23297,7 +23258,7 @@
 			lpi_aux2_sd1 {
 
 				lpi_aux2_sd1_sleep {
-					phandle = <0x339>;
+					phandle = <0x337>;
 
 					mux {
 						function = "func1";
@@ -23313,7 +23274,7 @@
 				};
 
 				lpi_aux2_sd1_active {
-					phandle = <0x33a>;
+					phandle = <0x338>;
 
 					mux {
 						function = "func1";
@@ -23332,7 +23293,7 @@
 			lpi_aux3_sck {
 
 				lpi_aux3_sck_sleep {
-					phandle = <0x33b>;
+					phandle = <0x339>;
 
 					mux {
 						function = "func2";
@@ -23348,7 +23309,7 @@
 				};
 
 				lpi_aux3_sck_active {
-					phandle = <0x33c>;
+					phandle = <0x33a>;
 
 					mux {
 						function = "func2";
@@ -23367,7 +23328,7 @@
 			lpi_aux3_ws {
 
 				lpi_aux3_ws_sleep {
-					phandle = <0x33d>;
+					phandle = <0x33b>;
 
 					mux {
 						function = "func2";
@@ -23383,7 +23344,7 @@
 				};
 
 				lpi_aux3_ws_active {
-					phandle = <0x33e>;
+					phandle = <0x33c>;
 
 					mux {
 						function = "func2";
@@ -23402,7 +23363,7 @@
 			lpi_aux3_sd0 {
 
 				lpi_aux3_sd0_sleep {
-					phandle = <0x33f>;
+					phandle = <0x33d>;
 
 					mux {
 						function = "func2";
@@ -23418,7 +23379,7 @@
 				};
 
 				lpi_aux3_sd0_active {
-					phandle = <0x340>;
+					phandle = <0x33e>;
 
 					mux {
 						function = "func2";
@@ -23437,7 +23398,7 @@
 			lpi_aux3_sd1 {
 
 				lpi_aux3_sd1_sleep {
-					phandle = <0x341>;
+					phandle = <0x33f>;
 
 					mux {
 						function = "func2";
@@ -23453,7 +23414,7 @@
 				};
 
 				lpi_aux3_sd1_active {
-					phandle = <0x342>;
+					phandle = <0x340>;
 
 					mux {
 						function = "func2";
@@ -23472,7 +23433,7 @@
 			lpi_aux4_sck {
 
 				lpi_aux4_sck_sleep {
-					phandle = <0x343>;
+					phandle = <0x341>;
 
 					mux {
 						function = "func1";
@@ -23488,7 +23449,7 @@
 				};
 
 				lpi_aux4_sck_active {
-					phandle = <0x344>;
+					phandle = <0x342>;
 
 					mux {
 						function = "func1";
@@ -23507,7 +23468,7 @@
 			lpi_aux4_ws {
 
 				lpi_aux4_ws_sleep {
-					phandle = <0x345>;
+					phandle = <0x343>;
 
 					mux {
 						function = "func1";
@@ -23523,7 +23484,7 @@
 				};
 
 				lpi_aux4_ws_active {
-					phandle = <0x346>;
+					phandle = <0x344>;
 
 					mux {
 						function = "func1";
@@ -23542,7 +23503,7 @@
 			lpi_aux4_sd0 {
 
 				lpi_aux4_sd0_sleep {
-					phandle = <0x347>;
+					phandle = <0x345>;
 
 					mux {
 						function = "func1";
@@ -23558,7 +23519,7 @@
 				};
 
 				lpi_aux4_sd0_active {
-					phandle = <0x348>;
+					phandle = <0x346>;
 
 					mux {
 						function = "func1";
@@ -23577,7 +23538,7 @@
 			lpi_aux4_sd1 {
 
 				lpi_aux4_sd1_sleep {
-					phandle = <0x349>;
+					phandle = <0x347>;
 
 					mux {
 						function = "func1";
@@ -23593,7 +23554,7 @@
 				};
 
 				lpi_aux4_sd1_active {
-					phandle = <0x34a>;
+					phandle = <0x348>;
 
 					mux {
 						function = "func1";
@@ -23612,7 +23573,7 @@
 			spkr_02_sd_n {
 
 				spkr_02_sd_n_sleep {
-					phandle = <0x2ee>;
+					phandle = <0x2ec>;
 
 					mux {
 						function = "gpio";
@@ -23628,7 +23589,7 @@
 				};
 
 				spkr_02_sd_n_active {
-					phandle = <0x2ed>;
+					phandle = <0x2eb>;
 
 					mux {
 						function = "gpio";
@@ -23647,7 +23608,7 @@
 			wsa_swr_clk_pin {
 
 				wsa_swr_clk_sleep {
-					phandle = <0x2c9>;
+					phandle = <0x2c7>;
 
 					mux {
 						function = "func2";
@@ -23663,7 +23624,7 @@
 				};
 
 				wsa_swr_clk_active {
-					phandle = <0x2c7>;
+					phandle = <0x2c5>;
 
 					mux {
 						function = "func2";
@@ -23682,7 +23643,7 @@
 			wsa_swr_data_pin {
 
 				wsa_swr_data_sleep {
-					phandle = <0x2ca>;
+					phandle = <0x2c8>;
 
 					mux {
 						function = "func2";
@@ -23698,7 +23659,7 @@
 				};
 
 				wsa_swr_data_active {
-					phandle = <0x2c8>;
+					phandle = <0x2c6>;
 
 					mux {
 						function = "func2";
@@ -23717,7 +23678,7 @@
 			wsa2_swr_clk_pin {
 
 				wsa2_swr_clk_sleep {
-					phandle = <0x2cd>;
+					phandle = <0x2cb>;
 
 					mux {
 						function = "func2";
@@ -23733,7 +23694,7 @@
 				};
 
 				wsa2_swr_clk_active {
-					phandle = <0x2cb>;
+					phandle = <0x2c9>;
 
 					mux {
 						function = "func2";
@@ -23752,7 +23713,7 @@
 			wsa2_swr_data_pin {
 
 				wsa2_swr_data_sleep {
-					phandle = <0x2ce>;
+					phandle = <0x2cc>;
 
 					mux {
 						function = "func2";
@@ -23768,7 +23729,7 @@
 				};
 
 				wsa2_swr_data_active {
-					phandle = <0x2cc>;
+					phandle = <0x2ca>;
 
 					mux {
 						function = "func2";
@@ -23785,7 +23746,7 @@
 			};
 
 			tx_swr_clk_sleep {
-				phandle = <0x2d9>;
+				phandle = <0x2d7>;
 
 				mux {
 					bias-pull-down;
@@ -23801,7 +23762,7 @@
 			};
 
 			tx_swr_clk_active {
-				phandle = <0x2d5>;
+				phandle = <0x2d3>;
 
 				mux {
 					function = "func1";
@@ -23817,7 +23778,7 @@
 			};
 
 			tx_swr_data0_sleep {
-				phandle = <0x2da>;
+				phandle = <0x2d8>;
 
 				mux {
 					function = "func1";
@@ -23833,7 +23794,7 @@
 			};
 
 			tx_swr_data0_active {
-				phandle = <0x2d6>;
+				phandle = <0x2d4>;
 
 				mux {
 					function = "func1";
@@ -23849,7 +23810,7 @@
 			};
 
 			tx_swr_data1_sleep {
-				phandle = <0x2db>;
+				phandle = <0x2d9>;
 
 				mux {
 					function = "func1";
@@ -23865,7 +23826,7 @@
 			};
 
 			tx_swr_data1_active {
-				phandle = <0x2d7>;
+				phandle = <0x2d5>;
 
 				mux {
 					function = "func1";
@@ -23881,7 +23842,7 @@
 			};
 
 			tx_swr_data2_sleep {
-				phandle = <0x2dc>;
+				phandle = <0x2da>;
 
 				mux {
 					function = "func1";
@@ -23897,7 +23858,7 @@
 			};
 
 			tx_swr_data2_active {
-				phandle = <0x2d8>;
+				phandle = <0x2d6>;
 
 				mux {
 					function = "func1";
@@ -23913,7 +23874,7 @@
 			};
 
 			rx_swr_clk_sleep {
-				phandle = <0x2d2>;
+				phandle = <0x2d0>;
 
 				mux {
 					function = "func1";
@@ -23929,7 +23890,7 @@
 			};
 
 			rx_swr_clk_active {
-				phandle = <0x2cf>;
+				phandle = <0x2cd>;
 
 				mux {
 					function = "func1";
@@ -23945,7 +23906,7 @@
 			};
 
 			rx_swr_data_sleep {
-				phandle = <0x2d3>;
+				phandle = <0x2d1>;
 
 				mux {
 					function = "func1";
@@ -23961,7 +23922,7 @@
 			};
 
 			rx_swr_data_active {
-				phandle = <0x2d0>;
+				phandle = <0x2ce>;
 
 				mux {
 					function = "func1";
@@ -23977,7 +23938,7 @@
 			};
 
 			rx_swr_data1_sleep {
-				phandle = <0x2d4>;
+				phandle = <0x2d2>;
 
 				mux {
 					function = "func1";
@@ -23993,7 +23954,7 @@
 			};
 
 			rx_swr_data1_active {
-				phandle = <0x2d1>;
+				phandle = <0x2cf>;
 
 				mux {
 					function = "func1";
@@ -24009,7 +23970,7 @@
 			};
 
 			dmic01_clk_active {
-				phandle = <0x2dd>;
+				phandle = <0x2db>;
 
 				mux {
 					function = "func1";
@@ -24024,7 +23985,7 @@
 			};
 
 			dmic01_clk_sleep {
-				phandle = <0x2df>;
+				phandle = <0x2dd>;
 
 				mux {
 					function = "func1";
@@ -24040,7 +24001,7 @@
 			};
 
 			dmic01_data_active {
-				phandle = <0x2de>;
+				phandle = <0x2dc>;
 
 				mux {
 					function = "func1";
@@ -24055,7 +24016,7 @@
 			};
 
 			dmic01_data_sleep {
-				phandle = <0x2e0>;
+				phandle = <0x2de>;
 
 				mux {
 					function = "func1";
@@ -24071,7 +24032,7 @@
 			};
 
 			dmic23_clk_active {
-				phandle = <0x2e1>;
+				phandle = <0x2df>;
 
 				mux {
 					function = "func1";
@@ -24086,7 +24047,7 @@
 			};
 
 			dmic23_clk_sleep {
-				phandle = <0x2e3>;
+				phandle = <0x2e1>;
 
 				mux {
 					function = "func1";
@@ -24102,7 +24063,7 @@
 			};
 
 			dmic23_data_active {
-				phandle = <0x2e2>;
+				phandle = <0x2e0>;
 
 				mux {
 					function = "func1";
@@ -24117,7 +24078,7 @@
 			};
 
 			dmic23_data_sleep {
-				phandle = <0x2e4>;
+				phandle = <0x2e2>;
 
 				mux {
 					function = "func1";
@@ -24133,7 +24094,7 @@
 			};
 
 			dmic45_clk_active {
-				phandle = <0x2e5>;
+				phandle = <0x2e3>;
 
 				mux {
 					function = "func1";
@@ -24148,7 +24109,7 @@
 			};
 
 			dmic45_clk_sleep {
-				phandle = <0x2e7>;
+				phandle = <0x2e5>;
 
 				mux {
 					function = "func1";
@@ -24164,7 +24125,7 @@
 			};
 
 			dmic45_data_active {
-				phandle = <0x2e6>;
+				phandle = <0x2e4>;
 
 				mux {
 					function = "func1";
@@ -24179,7 +24140,7 @@
 			};
 
 			dmic45_data_sleep {
-				phandle = <0x2e8>;
+				phandle = <0x2e6>;
 
 				mux {
 					function = "func1";
@@ -24195,7 +24156,7 @@
 			};
 
 			dmic67_clk_active {
-				phandle = <0x2e9>;
+				phandle = <0x2e7>;
 
 				mux {
 					function = "func1";
@@ -24210,7 +24171,7 @@
 			};
 
 			dmic67_clk_sleep {
-				phandle = <0x2eb>;
+				phandle = <0x2e9>;
 
 				mux {
 					function = "func1";
@@ -24226,7 +24187,7 @@
 			};
 
 			dmic67_data_active {
-				phandle = <0x2ea>;
+				phandle = <0x2e8>;
 
 				mux {
 					function = "func1";
@@ -24241,7 +24202,7 @@
 			};
 
 			dmic67_data_sleep {
-				phandle = <0x2ec>;
+				phandle = <0x2ea>;
 
 				mux {
 					function = "func1";
@@ -24258,8 +24219,8 @@
 		};
 	};
 
-	fragment@160 {
-		phandle = <0x366>;
+	fragment@159 {
+		phandle = <0x364>;
 		target = <0xffffffff>;
 
 		__overlay__ {
@@ -24269,7 +24230,7 @@
 			qcom,num-macros = <0x04>;
 
 			lpass-cdc-clk-rsc-mngr {
-				clocks = <0x27f 0x00 0x280 0x00 0x281 0x00 0x282 0x00 0x283 0x00 0x284 0x00 0x285 0x00 0x286 0x00>;
+				clocks = <0x27d 0x00 0x27e 0x00 0x27f 0x00 0x280 0x00 0x281 0x00 0x282 0x00 0x283 0x00 0x284 0x00>;
 				clock-names = "tx_core_clk\0rx_core_clk\0wsa_core_clk\0wsa2_core_clk\0rx_tx_core_clk\0wsa_tx_core_clk\0wsa2_tx_core_clk\0va_core_clk";
 				qcom,va_mclk_mode_muxsel = <0x6e28000>;
 				qcom,wsa_mclk_mode_muxsel = <0x6bea100>;
@@ -24279,7 +24240,7 @@
 			};
 
 			va-macro@6D44000 {
-				phandle = <0x34b>;
+				phandle = <0x349>;
 				qcom,va-vdd-micb-current = <0x5dc>;
 				qcom,va-vdd-micb-voltage = <0x1b7740 0x1b7740>;
 				va-vdd-micb = <0xffffffff>;
@@ -24297,7 +24258,7 @@
 				compatible = "qcom,lpass-cdc-va-macro";
 
 				va_swr_master {
-					phandle = <0x34c>;
+					phandle = <0x34a>;
 					status = "disabled";
 					qcom,is-always-on = <0x01>;
 					qcom,swr-mstr-irq-wakeup-capable = <0x01>;
@@ -24318,15 +24279,15 @@
 					compatible = "qcom,swr-mstr";
 
 					wcd939x-tx-slave {
-						phandle = <0x291>;
+						phandle = <0x28f>;
 						reg = <0x0e 0x1170223>;
 						compatible = "qcom,wcd939x-slave";
 					};
 
 					dmic_swr@58350223 {
-						phandle = <0x34d>;
+						phandle = <0x34b>;
 						status = "disabled";
-						qcom,wcd-handle = <0x287>;
+						qcom,wcd-handle = <0x285>;
 						qcom,swr-dmic-supply = <0x03>;
 						qcom,codec-name = "swr-dmic.04";
 						sound-name-prefix = "SWR_MIC3";
@@ -24335,9 +24296,9 @@
 					};
 
 					dmic_swr@58350222 {
-						phandle = <0x34e>;
+						phandle = <0x34c>;
 						status = "disabled";
-						qcom,wcd-handle = <0x287>;
+						qcom,wcd-handle = <0x285>;
 						qcom,swr-dmic-supply = <0x01>;
 						qcom,codec-name = "swr-dmic.03";
 						sound-name-prefix = "SWR_MIC2";
@@ -24346,9 +24307,9 @@
 					};
 
 					dmic_swr@58350221 {
-						phandle = <0x34f>;
+						phandle = <0x34d>;
 						status = "disabled";
-						qcom,wcd-handle = <0x287>;
+						qcom,wcd-handle = <0x285>;
 						qcom,swr-dmic-supply = <0x01>;
 						qcom,codec-name = "swr-dmic.02";
 						sound-name-prefix = "SWR_MIC1";
@@ -24357,9 +24318,9 @@
 					};
 
 					dmic_swr@58350220 {
-						phandle = <0x350>;
+						phandle = <0x34e>;
 						status = "disabled";
-						qcom,wcd-handle = <0x287>;
+						qcom,wcd-handle = <0x285>;
 						qcom,swr-dmic-supply = <0x03>;
 						qcom,codec-name = "swr-dmic.01";
 						sound-name-prefix = "SWR_MIC0";
@@ -24370,7 +24331,7 @@
 			};
 
 			tx-macro@6AE0000 {
-				phandle = <0x351>;
+				phandle = <0x34f>;
 				qcom,is-used-swr-gpio = <0x00>;
 				qcom,tx-dmic-sample-rate = <0x249f00>;
 				qcom,default-clk-id = <0x00>;
@@ -24379,9 +24340,9 @@
 			};
 
 			rx-macro@6AC0000 {
-				phandle = <0x352>;
+				phandle = <0x350>;
 				qcom,is-used-swr-gpio = <0x00>;
-				clocks = <0x288 0x00>;
+				clocks = <0x286 0x00>;
 				clock-names = "rx_mclk2_2x_clk";
 				qcom,default-clk-id = <0x05>;
 				qcom,rx-bcl-pmic-params = [00 03 48];
@@ -24391,7 +24352,7 @@
 				compatible = "qcom,lpass-cdc-rx-macro";
 
 				rx_swr_master {
-					phandle = <0x353>;
+					phandle = <0x351>;
 					status = "disabled";
 					qcom,swr-clock-stop-mode0 = <0x01>;
 					qcom,swr-num-dev = <0x02>;
@@ -24409,7 +24370,7 @@
 					compatible = "qcom,swr-mstr";
 
 					swr_haptics@f0170220 {
-						phandle = <0x354>;
+						phandle = <0x352>;
 						qcom,rx_swr_ch_map = <0x00 0x01 0x01 0x00 0x16>;
 						swr-slave-supply = <0x149>;
 						reg = <0x02 0xf0170220>;
@@ -24417,7 +24378,7 @@
 					};
 
 					wcd939x-rx-slave {
-						phandle = <0x290>;
+						phandle = <0x28e>;
 						reg = <0x0e 0x1170224>;
 						compatible = "qcom,wcd939x-slave";
 					};
@@ -24425,7 +24386,7 @@
 			};
 
 			wsa-macro@6B00000 {
-				phandle = <0x28b>;
+				phandle = <0x289>;
 				status = "disabled";
 				#cooling-cells = <0x02>;
 				qcom,noise-gate-mode = <0x02>;
@@ -24435,13 +24396,13 @@
 				qcom,wsa-system-gains = <0x00 0x09 0x00 0x09>;
 				qcom,wsa-rloads = <0x02 0x02>;
 				qcom,wsa-bat-cfgs = <0x01 0x01>;
-				qcom,wsa-swr-gpios = <0x289>;
+				qcom,wsa-swr-gpios = <0x287>;
 				wsa_data_fs_ctl_reg = <0x6b6f000>;
 				reg = <0x6b00000 0x00>;
 				compatible = "qcom,lpass-cdc-wsa-macro";
 
 				wsa_swr_master {
-					phandle = <0x355>;
+					phandle = <0x353>;
 					status = "disabled";
 					qcom,dynamic-port-map-supported = <0x00>;
 					qcom,swr-num-dev = <0x02>;
@@ -24460,7 +24421,7 @@
 					compatible = "qcom,swr-mstr";
 
 					wsa884x@02170220 {
-						phandle = <0x356>;
+						phandle = <0x354>;
 						status = "disabled";
 						sound-name-prefix = "SpkrLeft";
 						qcom,cdc-static-supplies = "cdc-vdd-1p8";
@@ -24469,15 +24430,15 @@
 						qcom,cdc-vdd-1p8-voltage = <0x1b7740 0x1b7740>;
 						cdc-vdd-1p8-supply = <0xffffffff>;
 						qcom,swr-wsa-port-params = <0x01 0x00 0x03 0x00 0x05 0x00 0x00 0x00 0x06 0x00 0x00 0x00 0x01 0x00 0x03 0x00 0x05 0x00 0x00 0x00 0x06 0x00 0x00 0x00 0x01 0x00 0x03 0x00 0x05 0x00 0x00 0x00 0x06 0x00 0x00 0x00 0x01 0x00 0x03 0x00 0x05 0x00 0x00 0x00 0x06 0x00 0x00 0x00>;
-						qcom,wsa-macro-handle = <0x28b>;
+						qcom,wsa-macro-handle = <0x289>;
 						qcom,lpass-cdc-handle = <0xffffffff>;
-						qcom,spkr-sd-n-node = <0x28a>;
+						qcom,spkr-sd-n-node = <0x288>;
 						reg = <0x04 0x2170220>;
 						compatible = "qcom,wsa884x";
 					};
 
 					wsa884x@02170221 {
-						phandle = <0x357>;
+						phandle = <0x355>;
 						status = "disabled";
 						sound-name-prefix = "SpkrRight";
 						qcom,cdc-static-supplies = "cdc-vdd-1p8";
@@ -24486,9 +24447,9 @@
 						qcom,cdc-vdd-1p8-voltage = <0x1b7740 0x1b7740>;
 						cdc-vdd-1p8-supply = <0xffffffff>;
 						qcom,swr-wsa-port-params = <0x02 0x00 0x04 0x00 0x15 0x00 0x09 0x00 0x0d 0x00 0x19 0x00 0x02 0x00 0x04 0x00 0x15 0x00 0x09 0x00 0x0d 0x00 0x19 0x00 0x02 0x00 0x04 0x00 0x15 0x00 0x09 0x00 0x0d 0x00 0x19 0x00 0x02 0x00 0x04 0x00 0x15 0x00 0x09 0x00 0x0d 0x00 0x19 0x00>;
-						qcom,wsa-macro-handle = <0x28b>;
+						qcom,wsa-macro-handle = <0x289>;
 						qcom,lpass-cdc-handle = <0xffffffff>;
-						qcom,spkr-sd-n-node = <0x28c>;
+						qcom,spkr-sd-n-node = <0x28a>;
 						reg = <0x04 0x2170221>;
 						compatible = "qcom,wsa884x";
 					};
@@ -24496,7 +24457,7 @@
 			};
 
 			wsa2-macro@6AA0000 {
-				phandle = <0x28e>;
+				phandle = <0x28c>;
 				status = "disabled";
 				#cooling-cells = <0x02>;
 				qcom,noise-gate-mode = <0x02>;
@@ -24506,13 +24467,13 @@
 				qcom,wsa-system-gains = <0x00 0x09 0x00 0x09>;
 				qcom,wsa-rloads = <0x02 0x02>;
 				qcom,wsa-bat-cfgs = <0x01 0x01>;
-				qcom,wsa2-swr-gpios = <0x28d>;
+				qcom,wsa2-swr-gpios = <0x28b>;
 				wsa_data_fs_ctl_reg = <0x6b6f000>;
 				reg = <0x6aa0000 0x00>;
 				compatible = "qcom,lpass-cdc-wsa2-macro";
 
 				wsa2_swr_master {
-					phandle = <0x358>;
+					phandle = <0x356>;
 					status = "disabled";
 					qcom,dynamic-port-map-supported = <0x00>;
 					qcom,swr-num-dev = <0x02>;
@@ -24531,7 +24492,7 @@
 					compatible = "qcom,swr-mstr";
 
 					wsa884x@02170220 {
-						phandle = <0x359>;
+						phandle = <0x357>;
 						status = "disabled";
 						sound-name-prefix = "Spkr2Left";
 						qcom,cdc-static-supplies = "cdc-vdd-1p8";
@@ -24540,15 +24501,15 @@
 						qcom,cdc-vdd-1p8-voltage = <0x1b7740 0x1b7740>;
 						cdc-vdd-1p8-supply = <0xffffffff>;
 						qcom,swr-wsa-port-params = <0x01 0x00 0x03 0x00 0x05 0x00 0x00 0x00 0x06 0x00 0x00 0x00 0x01 0x00 0x03 0x00 0x05 0x00 0x00 0x00 0x06 0x00 0x00 0x00 0x01 0x00 0x03 0x00 0x05 0x00 0x00 0x00 0x06 0x00 0x00 0x00 0x01 0x00 0x03 0x00 0x05 0x00 0x00 0x00 0x06 0x00 0x00 0x00>;
-						qcom,wsa-macro-handle = <0x28e>;
+						qcom,wsa-macro-handle = <0x28c>;
 						qcom,lpass-cdc-handle = <0xffffffff>;
-						qcom,spkr-sd-n-node = <0x28a>;
+						qcom,spkr-sd-n-node = <0x288>;
 						reg = <0x04 0x2170220>;
 						compatible = "qcom,wsa884x_2";
 					};
 
 					wsa884x@02170221 {
-						phandle = <0x35a>;
+						phandle = <0x358>;
 						status = "disabled";
 						sound-name-prefix = "Spkr2Right";
 						qcom,cdc-static-supplies = "cdc-vdd-1p8";
@@ -24557,9 +24518,9 @@
 						qcom,cdc-vdd-1p8-voltage = <0x1b7740 0x1b7740>;
 						cdc-vdd-1p8-supply = <0xffffffff>;
 						qcom,swr-wsa-port-params = <0x02 0x00 0x04 0x00 0x15 0x00 0x09 0x00 0x0d 0x00 0x19 0x00 0x02 0x00 0x04 0x00 0x15 0x00 0x09 0x00 0x0d 0x00 0x19 0x00 0x02 0x00 0x04 0x00 0x15 0x00 0x09 0x00 0x0d 0x00 0x19 0x00 0x02 0x00 0x04 0x00 0x15 0x00 0x09 0x00 0x0d 0x00 0x19 0x00>;
-						qcom,wsa-macro-handle = <0x28e>;
+						qcom,wsa-macro-handle = <0x28c>;
 						qcom,lpass-cdc-handle = <0xffffffff>;
-						qcom,spkr-sd-n-node = <0x28c>;
+						qcom,spkr-sd-n-node = <0x28a>;
 						reg = <0x04 0x2170221>;
 						compatible = "qcom,wsa884x_2";
 					};
@@ -24567,7 +24528,7 @@
 			};
 
 			wcd939x-codec {
-				phandle = <0x287>;
+				phandle = <0x285>;
 				status = "disabled";
 				qcom,cdc-on-demand-supplies = "cdc-vdd-buck\0cdc-vdd-px";
 				qcom,cdc-static-supplies = "cdc-vdd-rx\0cdc-vdd-tx\0cdc-vdd-mic-bias";
@@ -24595,9 +24556,9 @@
 				qcom,cdc-vdd-rx-current = <0x7530>;
 				qcom,cdc-vdd-rx-voltage = <0x1b7740 0x1b7740>;
 				cdc-vdd-rx-supply = <0xffffffff>;
-				qcom,tx-slave = <0x291>;
-				qcom,rx-slave = <0x290>;
-				qcom,wcd-rst-gpio-node = <0x28f>;
+				qcom,tx-slave = <0x28f>;
+				qcom,rx-slave = <0x28e>;
+				qcom,wcd-rst-gpio-node = <0x28d>;
 				qcom,swr-tx-port-params = <0x00 0x01 0x00 0x02 0x01 0x00 0x01 0x00 0x00 0x01 0x01 0x00 0x01 0x00 0x01 0x00 0x00 0x01 0x02 0x00 0x01 0x00 0x02 0x00 0x01 0x00 0x01 0x00 0x01 0x00 0x01 0x00>;
 				qcom,tx_swr_ch_map = <0x00 0x1e 0x01 0x00 0x2e 0x00 0x1f 0x02 0x00 0x2f 0x01 0x20 0x01 0x00 0x30 0x01 0x21 0x02 0x00 0x31 0x02 0x22 0x01 0x00 0x32 0x02 0x23 0x02 0x00 0x33 0x02 0x1d 0x04 0x00 0x34 0x02 0x24 0x04 0x00 0x34 0x02 0x25 0x08 0x00 0x35 0x03 0x26 0x01 0x00 0x36 0x03 0x27 0x02 0x00 0x37 0x03 0x28 0x04 0x00 0x38 0x03 0x29 0x08 0x00 0x39>;
 				qcom,rx_swr_ch_map = <0x00 0x0e 0x01 0x00 0x0e 0x00 0x0f 0x02 0x00 0x0f 0x01 0x12 0x01 0x00 0x12 0x02 0x10 0x01 0x00 0x10 0x02 0x11 0x02 0x00 0x11 0x03 0x13 0x01 0x00 0x13 0x04 0x14 0x01 0x00 0x14 0x04 0x15 0x02 0x00 0x15 0x05 0x3b 0x01 0x00 0x3b 0x05 0x3c 0x02 0x00 0x3c>;
@@ -24607,22 +24568,22 @@
 		};
 	};
 
-	fragment@162 {
-		phandle = <0x367>;
+	fragment@161 {
+		phandle = <0x365>;
 		target = <0xffffffff>;
 
 		__overlay__ {
 
 			sound {
-				phandle = <0x35b>;
+				phandle = <0x359>;
 				cirrus-codec-dai-name = "cs35l43-pcm\0cs35l43-pcm";
 				cirrus-codec-name = "cs35l43.18-0040\0cs35l43.18-0041";
 				cirrus-amp-conf = <0x32>;
 				wcd939x-i2c-handle;
-				qcom,pri-mi2s-gpios = <0x296>;
+				qcom,pri-mi2s-gpios = <0x294>;
 				qcom,wcd-disabled = <0x01>;
 				qcom,tdm-audio-intf = <0x01>;
-				qcom,sec-mi2s-gpios = <0x295>;
+				qcom,sec-mi2s-gpios = <0x293>;
 				qcom,upd_ear_pa_reg_addr;
 				qcom,upd_lpass_reg_addr;
 				qcom,upd_backends_used = [00];
@@ -24630,9 +24591,9 @@
 				qcom,wsa-max-devs = <0x00>;
 				asoc-codec-names = "msm-stub-codec.1\0lpass-cdc";
 				asoc-codec = <0xffffffff 0xffffffff>;
-				qcom,cdc-dmic45-gpios = <0x294>;
-				qcom,cdc-dmic23-gpios = <0x293>;
-				qcom,cdc-dmic01-gpios = <0x292>;
+				qcom,cdc-dmic45-gpios = <0x292>;
+				qcom,cdc-dmic23-gpios = <0x291>;
+				qcom,cdc-dmic01-gpios = <0x290>;
 				qcom,msm-mbhc-gnd-swh = <0x00>;
 				qcom,msm-mbhc-hphl-swh = <0x00>;
 				qcom,msm-mbhc-usbc-audio-supported = <0x00>;
@@ -24649,17 +24610,17 @@
 			};
 
 			pri_mi2s_pinctrl {
-				phandle = <0x296>;
+				phandle = <0x294>;
 				#gpio-cells = <0x00>;
 				pinctrl-1 = <0xffffffff 0xffffffff 0xffffffff 0xffffffff>;
-				pinctrl-0 = <0x297 0x298 0x299 0x29a>;
+				pinctrl-0 = <0x295 0x296 0x297 0x298>;
 				pinctrl-names = "aud_active\0aud_sleep";
 				compatible = "qcom,msm-cdc-pinctrl";
 				status = "okay";
 			};
 
 			fm_i2s1_pinctrl {
-				phandle = <0x35c>;
+				phandle = <0x35a>;
 				status = "disabled";
 				#gpio-cells = <0x00>;
 				pinctrl-1 = <0xffffffff 0xffffffff 0xffffffff>;
@@ -24669,103 +24630,103 @@
 			};
 
 			tert_mi2s_pinctrl {
-				phandle = <0x35d>;
+				phandle = <0x35b>;
 				#gpio-cells = <0x00>;
 				qcom,tlmm-pins = <0xb9 0xbb>;
 				qcom,lpi-gpios;
-				pinctrl-1 = <0x29f 0x2a0 0x2a1 0x2a2>;
-				pinctrl-0 = <0x29b 0x29c 0x29d 0x29e>;
+				pinctrl-1 = <0x29d 0x29e 0x29f 0x2a0>;
+				pinctrl-0 = <0x299 0x29a 0x29b 0x29c>;
 				pinctrl-names = "aud_active\0aud_sleep";
 				compatible = "qcom,msm-cdc-pinctrl";
 				status = "disabled";
 			};
 
 			quat_mi2s_pinctrl {
-				phandle = <0x35e>;
+				phandle = <0x35c>;
 				#gpio-cells = <0x00>;
 				qcom,tlmm-pins = <0xa6 0xa9>;
 				qcom,lpi-gpios;
-				pinctrl-1 = <0x2a9 0x2aa 0x2ab 0x2ac 0x2ad 0x2ae>;
-				pinctrl-0 = <0x2a3 0x2a4 0x2a5 0x2a6 0x2a7 0x2a8>;
+				pinctrl-1 = <0x2a7 0x2a8 0x2a9 0x2aa 0x2ab 0x2ac>;
+				pinctrl-0 = <0x2a1 0x2a2 0x2a3 0x2a4 0x2a5 0x2a6>;
 				pinctrl-names = "aud_active\0aud_sleep";
 				compatible = "qcom,msm-cdc-pinctrl";
 				status = "disabled";
 			};
 
 			quin_mi2s_pinctrl {
-				phandle = <0x35f>;
+				phandle = <0x35d>;
 				#gpio-cells = <0x00>;
 				qcom,tlmm-pins = <0xab 0xac 0xae>;
 				qcom,lpi-gpios;
-				pinctrl-1 = <0x2b3 0x2b4 0x2b5 0x2b6>;
-				pinctrl-0 = <0x2af 0x2b0 0x2b1 0x2b2>;
+				pinctrl-1 = <0x2b1 0x2b2 0x2b3 0x2b4>;
+				pinctrl-0 = <0x2ad 0x2ae 0x2af 0x2b0>;
 				pinctrl-names = "aud_active\0aud_sleep";
 				compatible = "qcom,msm-cdc-pinctrl";
 				status = "disabled";
 			};
 
 			sen_mi2s_pinctrl {
-				phandle = <0x360>;
+				phandle = <0x35e>;
 				#gpio-cells = <0x00>;
 				qcom,tlmm-pins = <0xb0 0xb5>;
 				qcom,lpi-gpios;
-				pinctrl-1 = <0x2bb 0x2bc 0x2bd 0x2be>;
-				pinctrl-0 = <0x2b7 0x2b8 0x2b9 0x2ba>;
+				pinctrl-1 = <0x2b9 0x2ba 0x2bb 0x2bc>;
+				pinctrl-0 = <0x2b5 0x2b6 0x2b7 0x2b8>;
 				pinctrl-names = "aud_active\0aud_sleep";
 				compatible = "qcom,msm-cdc-pinctrl";
 				status = "disabled";
 			};
 
 			sep_mi2s_pinctrl {
-				phandle = <0x361>;
+				phandle = <0x35f>;
 				#gpio-cells = <0x00>;
 				qcom,tlmm-pins = <0xb1 0xb6>;
 				qcom,lpi-gpios;
-				pinctrl-1 = <0x2c3 0x2c4 0x2c5 0x2c6>;
-				pinctrl-0 = <0x2bf 0x2c0 0x2c1 0x2c2>;
+				pinctrl-1 = <0x2c1 0x2c2 0x2c3 0x2c4>;
+				pinctrl-0 = <0x2bd 0x2be 0x2bf 0x2c0>;
 				pinctrl-names = "aud_active\0aud_sleep";
 				compatible = "qcom,msm-cdc-pinctrl";
 				status = "disabled";
 			};
 
 			wsa_swr_clk_data_pinctrl {
-				phandle = <0x289>;
+				phandle = <0x287>;
 				status = "disabled";
 				#gpio-cells = <0x00>;
 				qcom,tlmm-pins = <0xb0>;
 				qcom,lpi-gpios;
-				pinctrl-1 = <0x2c9 0x2ca>;
-				pinctrl-0 = <0x2c7 0x2c8>;
+				pinctrl-1 = <0x2c7 0x2c8>;
+				pinctrl-0 = <0x2c5 0x2c6>;
 				pinctrl-names = "aud_active\0aud_sleep";
 				compatible = "qcom,msm-cdc-pinctrl";
 			};
 
 			wsa2_swr_clk_data_pinctrl {
-				phandle = <0x28d>;
+				phandle = <0x28b>;
 				status = "disabled";
 				#gpio-cells = <0x00>;
 				qcom,tlmm-pins = <0xb5>;
 				qcom,lpi-gpios;
-				pinctrl-1 = <0x2cd 0x2ce>;
-				pinctrl-0 = <0x2cb 0x2cc>;
+				pinctrl-1 = <0x2cb 0x2cc>;
+				pinctrl-0 = <0x2c9 0x2ca>;
 				pinctrl-names = "aud_active\0aud_sleep";
 				compatible = "qcom,msm-cdc-pinctrl";
 			};
 
 			rx_swr_clk_data_pinctrl {
-				phandle = <0x362>;
+				phandle = <0x360>;
 				status = "disabled";
 				#gpio-cells = <0x00>;
 				qcom,tlmm-pins = <0xa9>;
 				qcom,lpi-gpios;
-				pinctrl-1 = <0x2d2 0x2d3 0x2d4>;
-				pinctrl-0 = <0x2cf 0x2d0 0x2d1>;
+				pinctrl-1 = <0x2d0 0x2d1 0x2d2>;
+				pinctrl-0 = <0x2cd 0x2ce 0x2cf>;
 				pinctrl-names = "aud_active\0aud_sleep";
 				compatible = "qcom,msm-cdc-pinctrl";
 			};
 
 			tx_swr_clk_data_pinctrl {
-				phandle = <0x363>;
+				phandle = <0x361>;
 				status = "disabled";
 				#gpio-cells = <0x00>;
 				qcom,tlmm-pins = <0xa6>;
@@ -24773,77 +24734,77 @@
 				qcom,chip-wakeup-maskbit = <0x07>;
 				qcom,chip-wakeup-reg = <0xf1a6008>;
 				qcom,lpi-gpios;
-				pinctrl-1 = <0x2d9 0x2da 0x2db 0x2dc>;
-				pinctrl-0 = <0x2d5 0x2d6 0x2d7 0x2d8>;
+				pinctrl-1 = <0x2d7 0x2d8 0x2d9 0x2da>;
+				pinctrl-0 = <0x2d3 0x2d4 0x2d5 0x2d6>;
 				pinctrl-names = "aud_active\0aud_sleep";
 				compatible = "qcom,msm-cdc-pinctrl";
 			};
 
 			cdc_dmic01_pinctrl {
-				phandle = <0x292>;
+				phandle = <0x290>;
 				#gpio-cells = <0x00>;
 				qcom,tlmm-pins = <0xab 0xac>;
 				qcom,lpi-gpios;
-				pinctrl-1 = <0x2df 0x2e0>;
-				pinctrl-0 = <0x2dd 0x2de>;
+				pinctrl-1 = <0x2dd 0x2de>;
+				pinctrl-0 = <0x2db 0x2dc>;
 				pinctrl-names = "aud_active\0aud_sleep";
 				compatible = "qcom,msm-cdc-pinctrl";
 			};
 
 			cdc_dmic23_pinctrl {
-				phandle = <0x293>;
+				phandle = <0x291>;
 				#gpio-cells = <0x00>;
 				qcom,tlmm-pins = <0xae>;
 				qcom,lpi-gpios;
-				pinctrl-1 = <0x2e3 0x2e4>;
-				pinctrl-0 = <0x2e1 0x2e2>;
+				pinctrl-1 = <0x2e1 0x2e2>;
+				pinctrl-0 = <0x2df 0x2e0>;
 				pinctrl-names = "aud_active\0aud_sleep";
 				compatible = "qcom,msm-cdc-pinctrl";
 			};
 
 			cdc_dmic45_pinctrl {
-				phandle = <0x294>;
+				phandle = <0x292>;
 				#gpio-cells = <0x00>;
 				qcom,tlmm-pins = <0xb1>;
 				qcom,lpi-gpios;
-				pinctrl-1 = <0x2e7 0x2e8>;
-				pinctrl-0 = <0x2e5 0x2e6>;
+				pinctrl-1 = <0x2e5 0x2e6>;
+				pinctrl-0 = <0x2e3 0x2e4>;
 				pinctrl-names = "aud_active\0aud_sleep";
 				compatible = "qcom,msm-cdc-pinctrl";
 			};
 
 			cdc_dmic67_pinctrl {
-				phandle = <0x364>;
+				phandle = <0x362>;
 				status = "disabled";
 				#gpio-cells = <0x00>;
 				qcom,tlmm-pins = <0xb6>;
 				qcom,lpi-gpios;
-				pinctrl-1 = <0x2eb 0x2ec>;
-				pinctrl-0 = <0x2e9 0x2ea>;
+				pinctrl-1 = <0x2e9 0x2ea>;
+				pinctrl-0 = <0x2e7 0x2e8>;
 				pinctrl-names = "aud_active\0aud_sleep";
 				compatible = "qcom,msm-cdc-pinctrl";
 			};
 		};
 	};
 
-	fragment@164 {
-		phandle = <0x368>;
+	fragment@163 {
+		phandle = <0x366>;
 		target = <0xffffffff>;
 
 		__overlay__ {
 
 			wsa_spkr_en1_pinctrl {
-				phandle = <0x28a>;
+				phandle = <0x288>;
 				status = "disabled";
 				qcom,lpi-gpios;
-				pinctrl-1 = <0x2ee>;
-				pinctrl-0 = <0x2ed>;
+				pinctrl-1 = <0x2ec>;
+				pinctrl-0 = <0x2eb>;
 				pinctrl-names = "aud_active\0aud_sleep";
 				compatible = "qcom,msm-cdc-pinctrl";
 			};
 
 			wsa_spkr_en2_pinctrl {
-				phandle = <0x28c>;
+				phandle = <0x28a>;
 				status = "disabled";
 				qcom,lpi-gpios;
 				pinctrl-1 = <0xffffffff>;
@@ -24853,7 +24814,7 @@
 			};
 
 			msm_cdc_pinctrl@32 {
-				phandle = <0x28f>;
+				phandle = <0x28d>;
 				status = "disabled";
 				pinctrl-1 = <0xffffffff>;
 				pinctrl-0 = <0xffffffff>;
@@ -24862,7 +24823,7 @@
 			};
 
 			va_core_clk {
-				phandle = <0x286>;
+				phandle = <0x284>;
 				#clock-cells = <0x01>;
 				qcom,codec-lpass-clk-id = <0x307>;
 				qcom,codec-lpass-ext-clk-freq = <0x124f800>;
@@ -24871,7 +24832,7 @@
 			};
 
 			wsa_core_clk {
-				phandle = <0x281>;
+				phandle = <0x27f>;
 				#clock-cells = <0x01>;
 				qcom,codec-lpass-clk-id = <0x309>;
 				qcom,codec-lpass-ext-clk-freq = <0x124f800>;
@@ -24880,7 +24841,7 @@
 			};
 
 			wsa2_core_clk {
-				phandle = <0x282>;
+				phandle = <0x280>;
 				#clock-cells = <0x01>;
 				qcom,codec-lpass-clk-id = <0x310>;
 				qcom,codec-lpass-ext-clk-freq = <0x124f800>;
@@ -24889,7 +24850,7 @@
 			};
 
 			rx_core_clk {
-				phandle = <0x280>;
+				phandle = <0x27e>;
 				#clock-cells = <0x01>;
 				qcom,codec-lpass-clk-id = <0x30e>;
 				qcom,codec-lpass-ext-clk-freq = <0x1588800>;
@@ -24898,7 +24859,7 @@
 			};
 
 			rx_core_tx_clk {
-				phandle = <0x283>;
+				phandle = <0x281>;
 				#clock-cells = <0x01>;
 				qcom,codec-lpass-clk-id = <0x312>;
 				qcom,codec-lpass-ext-clk-freq = <0x124f800>;
@@ -24907,7 +24868,7 @@
 			};
 
 			tx_core_clk {
-				phandle = <0x27f>;
+				phandle = <0x27d>;
 				#clock-cells = <0x01>;
 				qcom,codec-lpass-clk-id = <0x30c>;
 				qcom,codec-lpass-ext-clk-freq = <0x124f800>;
@@ -24916,7 +24877,7 @@
 			};
 
 			wsa_core_tx_clk {
-				phandle = <0x284>;
+				phandle = <0x282>;
 				#clock-cells = <0x01>;
 				qcom,codec-lpass-clk-id = <0x314>;
 				qcom,codec-lpass-ext-clk-freq = <0x124f800>;
@@ -24925,7 +24886,7 @@
 			};
 
 			wsa2_core_tx_clk {
-				phandle = <0x285>;
+				phandle = <0x283>;
 				#clock-cells = <0x01>;
 				qcom,codec-lpass-clk-id = <0x316>;
 				qcom,codec-lpass-ext-clk-freq = <0x124f800>;
@@ -24934,7 +24895,7 @@
 			};
 
 			rx_mclk2_2x_clk {
-				phandle = <0x288>;
+				phandle = <0x286>;
 				#clock-cells = <0x01>;
 				qcom,codec-lpass-clk-id = <0x318>;
 				qcom,codec-lpass-ext-clk-freq = <0x124f800>;
@@ -24944,14 +24905,14 @@
 		};
 	};
 
-	fragment@166 {
-		phandle = <0x369>;
+	fragment@165 {
+		phandle = <0x367>;
 		target = <0xffffffff>;
 
 		__overlay__ {
 
 			cs35l43_gpio_default {
-				phandle = <0x2f2>;
+				phandle = <0x2f0>;
 
 				mux {
 					function = "gpio";
@@ -24966,7 +24927,7 @@
 			};
 
 			tdm0_clk_active {
-				phandle = <0x297>;
+				phandle = <0x295>;
 
 				mux {
 					function = "i2s0_sck";
@@ -24982,7 +24943,7 @@
 			};
 
 			tdm0_ws_active {
-				phandle = <0x298>;
+				phandle = <0x296>;
 
 				mux {
 					function = "i2s0_ws";
@@ -24998,7 +24959,7 @@
 			};
 
 			tdm0_din_active {
-				phandle = <0x299>;
+				phandle = <0x297>;
 
 				mux {
 					function = "i2s0_data0";
@@ -25013,7 +24974,7 @@
 			};
 
 			tdm0_dout_active {
-				phandle = <0x29a>;
+				phandle = <0x298>;
 
 				mux {
 					function = "i2s0_data1";
@@ -25029,8 +24990,8 @@
 		};
 	};
 
-	fragment@168 {
-		phandle = <0x36a>;
+	fragment@167 {
+		phandle = <0x368>;
 		target = <0xffffffff>;
 
 		__overlay__ {
@@ -25038,8 +24999,8 @@
 		};
 	};
 
-	fragment@170 {
-		phandle = <0x36b>;
+	fragment@169 {
+		phandle = <0x369>;
 		target = <0xffffffff>;
 
 		__overlay__ {
@@ -25047,14 +25008,14 @@
 		};
 	};
 
-	fragment@172 {
-		phandle = <0x36c>;
+	fragment@171 {
+		phandle = <0x36a>;
 		target = <0xffffffff>;
 
 		__overlay__ {
 
 			sec_mi2s_pinctrl {
-				phandle = <0x295>;
+				phandle = <0x293>;
 				#gpio-cells = <0x00>;
 				pinctrl-1 = <0xffffffff 0xffffffff 0xffffffff>;
 				pinctrl-0 = <0xffffffff 0xffffffff 0xffffffff>;
@@ -25064,8 +25025,8 @@
 		};
 	};
 
-	fragment@174 {
-		phandle = <0x36d>;
+	fragment@173 {
+		phandle = <0x36b>;
 		target = <0xffffffff>;
 
 		__overlay__ {
@@ -25076,8 +25037,8 @@
 		};
 	};
 
-	fragment@176 {
-		phandle = <0x36e>;
+	fragment@175 {
+		phandle = <0x36c>;
 		target = <0xffffffff>;
 
 		__overlay__ {
@@ -25095,7 +25056,7 @@
 			};
 
 			dummy_vreg {
-				phandle = <0x2f1>;
+				phandle = <0x2ef>;
 				regulator-always-on;
 				regulator-name = "dummy_vreg";
 				status = "ok";
@@ -25103,15 +25064,15 @@
 			};
 
 			cirrus_amps {
-				cirrus,amps = <0x2ef 0x2f0>;
+				cirrus,amps = <0x2ed 0x2ee>;
 				cirrus,num-amps = <0x02>;
 				compatible = "cirrus-amp";
 			};
 		};
 	};
 
-	fragment@178 {
-		phandle = <0x36f>;
+	fragment@177 {
+		phandle = <0x36d>;
 		target = <0xffffffff>;
 
 		__overlay__ {
@@ -25119,8 +25080,8 @@
 			qcom,clk-freq-out = <0xf4240>;
 
 			cs35l43-right@40 {
-				phandle = <0x2f0>;
-				pinctrl-0 = <0x2f2>;
+				phandle = <0x2ee>;
+				pinctrl-0 = <0x2f0>;
 				pinctrl-names = "default";
 				cirrus,hw-noise-gate-threshold = <0x06>;
 				cirrus,hw-noise-gate-delay = <0x04>;
@@ -25142,8 +25103,8 @@
 				cirrus,asp-sdout-hiz = <0x03>;
 				cirrus,gpio2-src-sel = <0x02>;
 				cirrus,dsp-part-name = "cs35l43-bot";
-				VP-supply = <0x2f1>;
-				VA-supply = <0x2f1>;
+				VP-supply = <0x2ef>;
+				VA-supply = <0x2ef>;
 				reset-gpios = <0xffffffff 0x7d 0x00>;
 				interrupts = <0x63 0x00>;
 				interrupt-parent = <0xffffffff>;
@@ -25153,7 +25114,7 @@
 			};
 
 			cs35l43-left@41 {
-				phandle = <0x2ef>;
+				phandle = <0x2ed>;
 				cirrus,low-pwr-mode-standby;
 				cirrus,hw-noise-gate-threshold = <0x06>;
 				cirrus,hw-noise-gate-delay = <0x04>;
@@ -25175,14 +25136,53 @@
 				cirrus,asp-sdout-hiz = <0x03>;
 				cirrus,gpio2-src-sel = <0x02>;
 				cirrus,dsp-part-name = "cs35l43-rcv";
-				VP-supply = <0x2f1>;
-				VA-supply = <0x2f1>;
+				VP-supply = <0x2ef>;
+				VA-supply = <0x2ef>;
 				reset-gpios = <0xffffffff 0x0e 0x00>;
 				interrupts = <0x63 0x00>;
 				interrupt-parent = <0xffffffff>;
 				reg = <0x41>;
 				compatible = "cirrus,cs35l43";
 				#sound-dai-cells = <0x01>;
+			};
+		};
+	};
+
+	fragment@178 {
+		phandle = <0x36f>;
+		target = <0xffffffff>;
+
+		__overlay__ {
+
+			qcom,hw-fence {
+				phandle = <0x36e>;
+				qcom,hw-fence-client-type-ife0-extra = <0x14 0x1c 0x01 0x01>;
+				qcom,hw-fence-client-type-ife0 = <0x01 0x01 0x80 0x01>;
+				qcom,hw-fence-client-type-vpu = <0x01 0x02 0x320 0x00>;
+				qcom,hw-fence-client-type-ipe = <0x01 0x02 0x320 0x00>;
+				qcom,hw-fence-client-type-dpu = <0x06 0x02 0x80 0x01>;
+				qcom,hw-fence-ipc-ver = <0x20003>;
+				qcom,qtime-reg = <0xc221000 0x1000>;
+				qcom,ipcc-reg = <0x400000 0x200000>;
+				qcom,hw-fence-queue-entries = <0x320>;
+				qcom,hw-fence-table-entries = <0x2000>;
+				status = "ok";
+				compatible = "qcom,msm-hw-fence";
+
+				hw_fence@0 {
+					peer-name = <0x03>;
+					gunyah-label = <0x06>;
+					qcom,master;
+					compatible = "qcom,msm-hw-fence-db";
+				};
+
+				hw_fence@1 {
+					shared-buffer = <0xffffffff>;
+					peer-name = <0x03>;
+					gunyah-label = <0x05>;
+					qcom,master;
+					compatible = "qcom,msm-hw-fence-mem";
+				};
 			};
 		};
 	};
