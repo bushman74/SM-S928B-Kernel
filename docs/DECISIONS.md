@@ -854,3 +854,48 @@ degenerate `---ab` zero times. Config parity was unaffected: still 48 symbols, a
 DroidGuard, a support tool — sees "not a Samsung build" with the old string and "the firmware's build"
 with the new one. That does not make an integrity verdict pass by itself, but it removes a reason to
 look twice.
+
+---
+
+## 2026-11-22 — Drop `S928BXXU6EZJB`: firmware name ≠ kernel revision, and the tree follows the kernel
+
+**What arrived:** Samsung's source for firmware **`S928BXXU6EZJB`** (One UI 9 / Android 17 follow-up),
+delivered as an **unchanged base** plus one update archive. The base `Kernel.tar.gz` is byte-identical
+to the one imported on 2026-11-11 (`67efbdab…`), so every change lives in the update.
+
+**The naming, resolved from the files instead of the download page:**
+- the update archive is `S928BXXS6EZJ1_kernel.tar.gz`, and its README says "unzip and update the kernel
+  source of **S928BXXS6EZJ1**";
+- the folder around it lists ten builds — five SKUs (`BXX`, `0ZH`, `NKS`, `U1U`, `USQ`) against `S6EZJ1`,
+  `U6EZJB` and `U6EZJD`;
+- the kernel's own identity inside agrees: `BUILD_NUMBER:=S928BXXS6EZJ1` (was `…U6EZIF`),
+  `SEC_QUICKBUILD_ID:=117578131`, `CL_SYNC:=34343818` unchanged.
+
+So `U6EZJB` / `U6EZJD` are firmware builds that **reuse the same kernel**; the source revision is
+`S6EZJ1`. This is the "secondary update" shape the owner described: the OS moved on, the kernel did
+not, and the package is named after the kernel. The rule for next time: **the archive's own name (and
+the identity file inside it) is the truth about what this tree contains; the firmware bundle name is
+the truth about what the phone runs.**
+
+**Decided:**
+- the pristine tree for this drop is tagged **`osrc/S928BXXU6EZJB`** — the firmware bundle the owner
+  actually has — because `osrc/S928BXXS6EZJ1` is already taken by the *earlier* revision of the
+  same-named overlay (that one changed five source files and did not touch the identity);
+- the tag message and `FACTS` §0.1 spell out the two names, so the collision cannot be mistaken for a
+  duplicate import;
+- the superseded generated artefact of the previous drop
+  (`…-mtp-overlay-0x4fdaf0372aad5a16.dts`) is **kept**: nothing references either file by name, and
+  Samsung's "unzip and update" implies copy-over, not delete. Faithfulness beats tidiness when the two
+  disagree;
+- the release-string fallback in `setlocalversion` follows the new `BUILD_NUMBER`, so the kernel this
+  tree builds reports `6.1.162-android14-11-34343818-abS928BXXS6EZJ1` — the identity of the firmware's
+  own kernel for the same source revision.
+
+**Not changed by this drop:** no Kconfig, defconfig or Makefile is in the overlay, so the kernel stays
+`6.1.162`, the config baseline from `S928BXXU6EZIF` remains valid, and both parity gates are
+unaffected. The protection series replays untouched — the overlay does not go near `gki_defconfig`.
+
+**Verified:** the tree diff against the previous `vanilla` is exactly the eight files above; the two
+`rtmutex` files in the overlay are byte-identical to what we already had (so the previous overlay's
+locking fix is confirmed still current); `setlocalversion` was re-tested against the degenerate and
+correct inputs after the fallback bump. Not flashed.

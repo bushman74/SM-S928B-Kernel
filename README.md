@@ -54,7 +54,7 @@ before flashing.** There is no warranty; see [Disclaimer](#disclaimer).
 | Model | SM-S928B (international) · codename **e3q** |
 | SoC | Qualcomm SM8650 / Snapdragon 8 Gen 3 (`pineapple`) |
 | Kernel | Linux **6.1.162**, GKI 2.0, KMI `android14-6.1` |
-| Source base | Samsung OSRC drop `S928BXXS6EZJ1` = the `S928BXXU6EZIF` base archive + Samsung's `S6EZJ1` overlay (tagged `osrc/S928BXXS6EZJ1`) |
+| Source base | Samsung OSRC for firmware `S928BXXU6EZJB` = the `S928BXXU6EZIF` base archive + Samsung's `S6EZJ1` kernel update (tagged `osrc/S928BXXU6EZJB`; see `docs/FACTS.md` §0.1 for why the firmware and the kernel revision carry different names) |
 | Toolchain | Clang `r487747c` (the compiler Samsung's scripts specify), `--lto=none` to match stock module ABI |
 
 The full, cited version of these facts — build strings, partition layout, config symbols, module
@@ -140,7 +140,7 @@ Each document owns one lane; start with the one that matches your question.
 
 ```
 vanilla   Import-only. One commit per Samsung OSRC drop, tagged by firmware build string
-          (current: osrc/S928BXXS6EZJ1). Pristine — nothing else ever lands here.
+          (current: osrc/S928BXXU6EZJB). Pristine — nothing else ever lands here.
 main      vanilla + our patch series. This is what CI builds.
 task/*    Short-lived branches, opened as pull requests into main and merged when done.
 ```

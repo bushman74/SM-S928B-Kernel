@@ -41,6 +41,40 @@ Evidence convention: paths below are relative to the extracted kernel root
 | Zip contents | base: `Kernel.tar.gz` (641,912,477 B), `Platform.tar.gz` (42,479,022 B), `README_Kernel.txt` (3,636 B), `README_Platform.txt` (2,148 B). overlay: five source files (two under `kernel/locking`, three devicetrees) under `Kernel/kernel_platform/` |
 | Extracted kernel tree size | `3,277,944,341` bytes (3.05 GiB) — sum of the imported files, i.e. `Kernel.tar.gz` unpacked **minus** `kernel_platform/gcc/` and the dangling `bazel-*` symlinks |
 
+### The 2026-11-22 drop (firmware `S928BXXU6EZJB`) — and what its names actually mean
+
+Samsung shipped the source for the next firmware in the same two-part shape, and the names in it do
+**not** match the firmware number. Read out of the files rather than from the download page:
+
+| | |
+|---|---|
+| Delivered as | a folder `S928BXXU6EZJB/` holding the **unchanged base** plus one update |
+| Base `Kernel.tar.gz` | sha256 `67efbdab…91bd818` — **byte-identical** to the base imported on 2026-11-11 |
+| Update archive | `S928BXXS6EZJ1_kernel.tar.gz`, 417,796 B, sha256 `7eadbf23…01df32` |
+| Update's own README | *"Download and unzip the kernel source of S928BXXU6EZIF. Unzip and update the kernel source of S928BXXS6EZJ1."* |
+| Folder around the update | names **ten** builds: `S928BXXS6EZJ1`, `S9280ZHS6EZJ1`, `S928NKSS6EZJ1`, `S928U1UES6EZJ1`, `S928USQS6EZJ1`, `S928BXXU6EZJB`, `S928NKSU6EZJB`, `S9280ZHU6EZJD`, `S928U1UEU6EZJD`, `S928USQU6EZJD` |
+| Kernel identity in the update | `sec_env.mk` / `build.config.sec_env`: `BUILD_NUMBER:=S928BXXS6EZJ1` (was `…U6EZIF`), `SEC_QUICKBUILD_ID:=117578131` (was `116948308`), `CL_SYNC:=34343818` **unchanged** |
+| Repo tag for the pristine tree | **`osrc/S928BXXU6EZJB`** (the firmware bundle the owner has); `osrc/S928BXXS6EZJ1` keeps the earlier revision of the same-named overlay |
+
+**The rule this settles:** the source package is named after the **kernel revision**
+(`S928BXXS6EZJ1`), not after the firmware (`U6EZJB`, `U6EZJD`). Five model/region SKUs re-use the same
+kernel, which is why one overlay carries ten build strings. Whenever a bundle is named after the
+firmware and the archive inside is named after the kernel, the *archive* is the truth for what this
+tree contains, and the firmware bundle is what the device runs.
+
+**Overlay contents:** ten files, of which two are byte-identical to what we already had
+(`kernel/locking/rtmutex.c`, `rtmutex_api.c`) and eight take effect — three identity files, three
+devicetrees (`pineapple-v2`, `pineapplep-v2` including a new `qcom,mmrm-test` node, and the e3q
+model dts), one new generated overlay artefact
+(`…-mtp-overlay--0x35417d6b5ad5c1ca.dts`), and `cam_generated_h` whose only change is a build
+timestamp. No Kconfig, defconfig or Makefile is touched, so the config baseline in
+`docs/baseline/` stays valid — the kernel version remains `6.1.162`.
+
+**One artefact deliberately kept:** the previous drop's own generated overlay file
+(`…-mtp-overlay-0x4fdaf0372aad5a16.dts`) remains in the tree. Nothing references either file by name
+(checked tree-wide), Samsung's instruction is "unzip and update" — a copy-over delta that deletes
+nothing — and dropping it would make the import less faithful, not more.
+
 ## 0.2 Tree layout
 
 | Field | Value |
@@ -53,7 +87,9 @@ Evidence convention: paths below are relative to the extracted kernel root
 | Defconfig path(s) matching e3q/pineapple | **GKI Image config (holds Samsung security + module config):** `kernel_platform/common/arch/arm64/configs/gki_defconfig`. **SoC/vendor:** `kernel_platform/msm-kernel/arch/arm64/configs/gki_defconfig`, `.../vendor/pineapple_GKI.config`. **Samsung OEM defconfigs:** `.../oem/pineapple_sec_defconfig` (user), `pineapple_sec_eng_defconfig`, `pineapple_sec_userdebug_defconfig`. **Model wiring:** `msm-kernel/lego.bzl`. There is **no standalone `e3q_defconfig`** — model differentiation is via lego on top of the pineapple/sec configs. *(blocking — resolved)* |
 | VERSION / PATCHLEVEL / SUBLEVEL | **6 / 1 / 162** — was 6.1.145 on the previous drop (`kernel_platform/common/Makefile:2-4`; `msm-kernel/Makefile:2-4`; NAME "Curry Ramen") *(blocking — resolved)* |
 | `CONFIG_LOCALVERSION` value | **Unset** in `gki_defconfig` (no `CONFIG_LOCALVERSION` line) — the suffix comes from `scripts/setlocalversion`, see the release-string row below. |
-| Kernel release string (`uname -r`) | **`6.1.162-android14-11-34343818-abS928BXXU6EZIF`** — identical to the firmware's own kernel, which is the point. Samsung composes it as `-${android_release}-${kmi_generation}${CONFIG_LOCALVERSION}-${SEC_LOCALVERSION}` with `SEC_LOCALVERSION := $(CL_SYNC)-ab$(BUILD_NUMBER)` (`common/Makefile:292`), fed from `scripts/sec_env.mk` (`CL_SYNC:=34343818`, `BUILD_NUMBER:=S928BXXU6EZIF`). Our build does not run `prepare_vendor.sh`, so those arrive empty and the string degenerated to `6.1.162-android14-11---ab`; `scripts/setlocalversion` is patched (our commit `6d1f0d66f`) to rebuild the suffix from the tree's own `sec_env.mk`. Cosmetic: `same_magic()` skips the release token when CRCs are present. |
+| Kernel release string (`uname -r`) | **`6.1.162-android14-11-34343818-abS928BXXS6EZJ1`** — identical to the firmware's own kernel for this source
+revision, which is the point. (The previous drop's `sec_env.mk` said `BUILD_NUMBER:=…U6EZIF`, so its build
+reported `…abS928BXXU6EZIF`; only the value in the tree changes, the mechanism is the same.) Samsung composes it as `-${android_release}-${kmi_generation}${CONFIG_LOCALVERSION}-${SEC_LOCALVERSION}` with `SEC_LOCALVERSION := $(CL_SYNC)-ab$(BUILD_NUMBER)` (`common/Makefile:292`), fed from `scripts/sec_env.mk` (`CL_SYNC:=34343818`, `BUILD_NUMBER:=S928BXXU6EZIF`). Our build does not run `prepare_vendor.sh`, so those arrive empty and the string degenerated to `6.1.162-android14-11---ab`; `scripts/setlocalversion` is patched (our commit `6d1f0d66f`) to rebuild the suffix from the tree's own `sec_env.mk`. Cosmetic: `same_magic()` skips the release token when CRCs are present. |
 | Vendored toolchain under `prebuilts/`? | **NO** — there is no `kernel_platform/prebuilts/` directory. `gcc/` holds only host x86_64 GCC + lcov; **no clang is shipped**. Toolchain must be fetched (see §0.5). |
 
 ### Samsung's shipped build instructions (verbatim)

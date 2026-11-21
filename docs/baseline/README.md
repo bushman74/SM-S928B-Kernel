@@ -69,6 +69,10 @@ actually compiled into the signed image, with no userspace or device state invol
 came from identifies itself as `6.1.162-android14-11-34343818-abS928BXXU6EZIF`, which is why
 `BASELINE_KVER` in the parity script is `6.1.162`.
 
+**Still current after the 2026-11-22 drop.** That overlay contains no Kconfig, defconfig or Makefile, so the
+kernel stays 6.1.162 and this baseline remains the right reference for it — the drift the REVIEW mode
+warned about has not returned.
+
 **The result it produced** (2026-11-12): our built config differs from this one by **48 symbols, all
 in the protection family, and we add none** — see `docs/DECISIONS.md` 2026-11-12.
 
