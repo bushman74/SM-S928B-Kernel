@@ -899,3 +899,47 @@ unaffected. The protection series replays untouched — the overlay does not go 
 `rtmutex` files in the overlay are byte-identical to what we already had (so the previous overlay's
 locking fix is confirmed still current); `setlocalversion` was re-tested against the degenerate and
 correct inputs after the fallback bump. Not flashed.
+
+---
+
+## 2026-11-28 — Drop `S928BXXS6EZK1`: identity now covers `uname -v` as well as `uname -r`
+
+**What arrived:** Samsung's source for `S928BXXS6EZK1` — again the unchanged base plus one update
+(`S928BXXS6EZK1_kernel.tar.gz`, 793,204 B, `cc40b0a5…`), and again a security round rather than
+devicetree churn: KVM/pKVM (four files), HID (five drivers + the shared header), `exit.c`,
+`signal.c`, `posix-cpu-timers.c`, Bluetooth `rfcomm`/`sco`, `ipa_nat.c`, `adreno_gen7_hwsched_hfi.c`.
+40 files in the overlay, two of them identical to what we already had, 38 effective. No Kconfig,
+defconfig or Makefile — the kernel stays `6.1.162`, so the config baseline and the protection series
+are untouched. Tag: `osrc/S928BXXS6EZK1`.
+
+**The new thing this drop forced into the open: `uname -v`.** The owner's check includes the build
+stamp — `#1 SMP PREEMPT Mon Nov  9 00:05:06 UTC 2026` — and ours said
+`#1 SMP PREEMPT Sat Nov 21 22:13:42 UTC 2026`: the moment CI compiled. The workflow had been pinning
+`KBUILD_BUILD_TIMESTAMP: Thu Jan  1 00:00:00 UTC 1970` "for reproducibility" since Phase 2, and the
+artifact proved that value never reached the build — Kleaf's hermetic make action does not inherit
+it. Two consequences, both acted on:
+
+1. The stamp is now set where the kernel itself composes it (`init/Makefile`:
+   `build-timestamp = $(or $(KBUILD_BUILD_TIMESTAMP), $(build-timestamp-auto))`), by giving
+   `build-timestamp-auto` the vendor's value for this drop. The `$(or …)` keeps an environment
+   override authoritative if a build path ever forwards one, and the value is marked as per-drop
+   data so the next import updates it deliberately rather than inheriting a stale date.
+2. The workflow's three `KBUILD_BUILD_*` lines are gone. Keeping them advertised a reproducibility
+   that did not exist — the artifact was the counter-evidence — and they cost a debugging round for
+   anyone reading the CI config.
+
+`scripts/build.sh` now gates **both** halves of the identity the same way: release string (from the
+committed `sec_env.mk`) and build stamp (from the committed `init/Makefile`), each read through
+`git show HEAD:` because the build rewrites files in the working tree, each compared against what the
+banner in the produced `Image` actually says, each failing the job rather than skipping when it
+cannot parse its expectation. The stamp gate was run against the previous artifact first: it fails
+it. A gate that cannot fail on the known-bad input is not a gate.
+
+**On the value itself:** `Mon Nov  9 00:05:06 UTC 2026` is the owner's reading of Samsung's kernel for
+this firmware. The drop's own camera stamp says `Fri Nov 27 02:16:33 UTC 2026`, which is the vendor's
+*userspace/module* build time — consistent with a kernel cut earlier and modules rebuilt later. Worth
+naming because the two numbers look contradictory until you know which artifact each belongs to.
+
+**Would change our mind:** if the device's stock kernel for this firmware reports a different stamp
+than the owner quoted, the constant is wrong and should be taken from `uname -v` on stock, not from
+the interface showing the firmware build date.

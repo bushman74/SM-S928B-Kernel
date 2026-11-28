@@ -75,6 +75,28 @@ timestamp. No Kconfig, defconfig or Makefile is touched, so the config baseline 
 (checked tree-wide), Samsung's instruction is "unzip and update" — a copy-over delta that deletes
 nothing — and dropping it would make the import less faithful, not more.
 
+### The 2026-11-28 drop (`S928BXXS6EZK1`) — a security round, not devicetree churn
+
+| | |
+|---|---|
+| Delivered as | folder `S928BXXS6EZK1/`: the **unchanged base** plus one update |
+| Base `Kernel.tar.gz` | sha256 `67efbdab…91bd818` — still byte-identical to the 2026-11-11 base |
+| Update archive | `S928BXXS6EZK1_kernel.tar.gz`, 793,204 B, sha256 `cc40b0a542572f9e292d66a87fe0aa1d7370a2bbab57396f0d6bf8c75fd5eda8` |
+| Update's README | *"Download and unzip the kernel source of S928BXXU6EZIF. Unzip and update the kernel source of S928BXXS6EZK1."* |
+| Folder builds | `S928BXXS6EZK1`, `S9280ZHS6EZK1`, `S928NKSS6EZK1`, `S928USQS6EZK1` — four SKUs, one kernel |
+| Kernel identity | `BUILD_NUMBER:=S928BXXS6EZK1`, `SEC_QUICKBUILD_ID:=117881716`, `CL_SYNC:=34343818` (unchanged) |
+| Repo tag | **`osrc/S928BXXS6EZK1`** |
+
+**Contents:** 40 files, two of them byte-identical to what we already had (`kernel/locking/rtmutex*`),
+leaving 38 effective changes. The shape is an LTS security round — KVM/pKVM (four files under
+`arch/arm64/kvm/hyp/`), HID (`hid-core`, `hid-logitech-dj`, `i2c-hid-core`, `uhid`, `usbhid`, plus
+`include/linux/hid.h`), `kernel/exit.c`, `kernel/signal.c`, `kernel/time/posix-cpu-timers.c`,
+`net/bluetooth/rfcomm/sock.c`, `net/bluetooth/sco.c`, `dataipa/…/ipa_nat.c`,
+`graphics-kernel/adreno_gen7_hwsched_hfi.c` — plus the devicetrees, the three identity files, a new
+generated overlay artefact (`…-mtp-overlay-pineapple-audio-e3q-r00-pineapple-eva-0x5d963d60ee12bb5c.dts`)
+and `cam_generated_h` (build stamp only: `Fri Nov 27 02:16:33 UTC 2026`, host `21DN4913`). No Kconfig,
+defconfig or Makefile — the kernel stays `6.1.162` and the config baseline stays valid.
+
 ## 0.2 Tree layout
 
 | Field | Value |
@@ -87,7 +109,12 @@ nothing — and dropping it would make the import less faithful, not more.
 | Defconfig path(s) matching e3q/pineapple | **GKI Image config (holds Samsung security + module config):** `kernel_platform/common/arch/arm64/configs/gki_defconfig`. **SoC/vendor:** `kernel_platform/msm-kernel/arch/arm64/configs/gki_defconfig`, `.../vendor/pineapple_GKI.config`. **Samsung OEM defconfigs:** `.../oem/pineapple_sec_defconfig` (user), `pineapple_sec_eng_defconfig`, `pineapple_sec_userdebug_defconfig`. **Model wiring:** `msm-kernel/lego.bzl`. There is **no standalone `e3q_defconfig`** — model differentiation is via lego on top of the pineapple/sec configs. *(blocking — resolved)* |
 | VERSION / PATCHLEVEL / SUBLEVEL | **6 / 1 / 162** — was 6.1.145 on the previous drop (`kernel_platform/common/Makefile:2-4`; `msm-kernel/Makefile:2-4`; NAME "Curry Ramen") *(blocking — resolved)* |
 | `CONFIG_LOCALVERSION` value | **Unset** in `gki_defconfig` (no `CONFIG_LOCALVERSION` line) — the suffix comes from `scripts/setlocalversion`, see the release-string row below. |
-| Kernel release string (`uname -r`) | **`6.1.162-android14-11-34343818-abS928BXXS6EZJ1`** — identical to the firmware's own kernel for this source
+| Kernel release string (`uname -r`) | **`6.1.162-android14-11-34343818-abS928BXXS6EZK1`** — identical to the firmware's own kernel for this source
+| Kernel build stamp (`uname -v`) | **`#1 SMP PREEMPT Mon Nov  9 00:05:06 UTC 2026`** — Samsung's own build time for this
+  source. Ours used to show the moment CI compiled (`Sat Nov 21 22:13:42 UTC 2026` on run `44954776910`),
+  because `KBUILD_BUILD_TIMESTAMP` does not survive Kleaf's hermetic action. The value is now set at the
+  intended seam, `init/Makefile`'s `build-timestamp-auto`; `$(or $(KBUILD_BUILD_TIMESTAMP), …)` still lets
+  an environment override win. `scripts/build.sh` gates it, as it does the release string. |
 revision, which is the point. (The previous drop's `sec_env.mk` said `BUILD_NUMBER:=…U6EZIF`, so its build
 reported `…abS928BXXU6EZIF`; only the value in the tree changes, the mechanism is the same.) Samsung composes it as `-${android_release}-${kmi_generation}${CONFIG_LOCALVERSION}-${SEC_LOCALVERSION}` with `SEC_LOCALVERSION := $(CL_SYNC)-ab$(BUILD_NUMBER)` (`common/Makefile:292`), fed from `scripts/sec_env.mk` (`CL_SYNC:=34343818`, `BUILD_NUMBER:=S928BXXU6EZIF`). Our build does not run `prepare_vendor.sh`, so those arrive empty and the string degenerated to `6.1.162-android14-11---ab`; `scripts/setlocalversion` is patched (our commit `6d1f0d66f`) to rebuild the suffix from the tree's own `sec_env.mk`. Cosmetic: `same_magic()` skips the release token when CRCs are present. |
 | Vendored toolchain under `prebuilts/`? | **NO** — there is no `kernel_platform/prebuilts/` directory. `gcc/` holds only host x86_64 GCC + lcov; **no clang is shipped**. Toolchain must be fetched (see §0.5). |
