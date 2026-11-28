@@ -29,7 +29,15 @@ preempt-flag-$(CONFIG_PREEMPT_DYNAMIC)	:= PREEMPT_DYNAMIC
 preempt-flag-$(CONFIG_PREEMPT_RT)	:= PREEMPT_RT
 
 build-version = $(or $(KBUILD_BUILD_VERSION), $(build-version-auto))
-build-timestamp = $(or $(KBUILD_BUILD_TIMESTAMP), $(build-timestamp-auto))
+# e3q: report the timestamp of Samsung's kernel, not the time of our build.
+#
+# Without this, `uname -v` shows when this tree was compiled — a different value on every build,
+# and not what the firmware's own kernel reports. KBUILD_BUILD_TIMESTAMP is not usable as the
+# override: Kleaf does not forward it into the action (the field ignored it and kept counting
+# from `date`), so the value is set here instead. It is per-drop data — Samsung's build time for
+# the firmware this source belongs to — and scripts/build.sh fails the job if the produced
+# banner disagrees, so a stale value cannot ship quietly.
+build-timestamp = Mon Nov  9 00:05:06 UTC 2026
 
 # Maximum length of UTS_VERSION is 64 chars
 filechk_uts_version = \
@@ -53,14 +61,7 @@ CFLAGS_version.o := -include $(obj)/utsversion-tmp.h
 #
 
 include/generated/utsversion.h: build-version-auto = $(shell $(srctree)/$(src)/build-version)
-# e3q: report the timestamp of Samsung's kernel, not the time of our build.
-#
-# Kleaf does not forward KBUILD_BUILD_TIMESTAMP into the make action, so this field fell back to
-# `LC_ALL=C date` and `uname -v` showed when CI compiled. `build-timestamp` is `$(or
-# $(KBUILD_BUILD_TIMESTAMP), $(build-timestamp-auto))`, so setting the auto value here keeps the
-# environment variable authoritative if a build path ever forwards it, and gives a stable, vendor-
-# matching string otherwise. Per-drop data: update it together with the OSRC import.
-include/generated/utsversion.h: build-timestamp-auto = Mon Nov  9 00:05:06 UTC 2026
+include/generated/utsversion.h: build-timestamp-auto = $(shell LC_ALL=C date)
 include/generated/utsversion.h: FORCE
 	$(call filechk,uts_version)
 
