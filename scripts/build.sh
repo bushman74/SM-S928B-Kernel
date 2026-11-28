@@ -135,7 +135,7 @@ echo "    release string carries the vendor suffix '${_want_suffix}'"
 #     init/Makefile because Kleaf does not forward KBUILD_BUILD_TIMESTAMP into the make action, so
 #     read the committed file through git and compare what the banner actually says.
 _ts_mk_rel="kernel_platform/common/init/Makefile"
-_want_ts="$(git -C "$ROOT" show "HEAD:$_ts_mk_rel" 2>/dev/null | sed -n 's/^include\/generated\/utsversion\.h: build-timestamp-auto = //p' | head -1)"
+_want_ts="$(git -C "$ROOT" show "HEAD:$_ts_mk_rel" 2>/dev/null | sed -n 's/^build-timestamp = //p' | head -1)"
 _banner_ts="$(grep -ao '#1 SMP PREEMPT [A-Z][a-z][a-z] [A-Z][a-z][a-z] [ 0-9][0-9] [0-9][0-9]:[0-9][0-9]:[0-9][0-9] UTC [0-9][0-9][0-9][0-9]' "$_img" 2>/dev/null | head -1 || true)"
 echo "==> Kernel build stamp: ${_banner_ts:-<not found>}"
 if [[ -z "$_want_ts" ]]; then
