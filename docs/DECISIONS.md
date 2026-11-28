@@ -919,11 +919,13 @@ stamp — `#1 SMP PREEMPT Mon Nov  9 00:05:06 UTC 2026` — and ours said
 artifact proved that value never reached the build — Kleaf's hermetic make action does not inherit
 it. Two consequences, both acted on:
 
-1. The stamp is now set where the kernel itself composes it (`init/Makefile`:
-   `build-timestamp = $(or $(KBUILD_BUILD_TIMESTAMP), $(build-timestamp-auto))`), by giving
-   `build-timestamp-auto` the vendor's value for this drop. The `$(or …)` keeps an environment
-   override authoritative if a build path ever forwards one, and the value is marked as per-drop
-   data so the next import updates it deliberately rather than inheriting a stale date.
+1. The stamp is now set on `init/Makefile`'s `build-timestamp` line — bluntly, over the vendor's own
+   `$(or $(KBUILD_BUILD_TIMESTAMP), $(build-timestamp-auto))` expression, because that expression has
+   two expansion paths (the temporary header that builds `version.o`, and the final
+   `include/generated/utsversion.h` that builds `linux_banner`) and setting `build-timestamp-auto`
+   affected only one of them: a CI run proved it by leaving the banner unchanged. Setting the single
+   line that both paths read removes the ambiguity. The value is marked as per-drop data so the next
+   import updates it deliberately rather than inheriting a stale date.
 2. The workflow's three `KBUILD_BUILD_*` lines are gone. Keeping them advertised a reproducibility
    that did not exist — the artifact was the counter-evidence — and they cost a debugging round for
    anyone reading the CI config.

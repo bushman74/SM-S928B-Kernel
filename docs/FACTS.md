@@ -113,8 +113,10 @@ defconfig or Makefile — the kernel stays `6.1.162` and the config baseline sta
 | Kernel build stamp (`uname -v`) | **`#1 SMP PREEMPT Mon Nov  9 00:05:06 UTC 2026`** — Samsung's own build time for this
   source. Ours used to show the moment CI compiled (`Sat Nov 21 22:13:42 UTC 2026` on run `44954776910`),
   because `KBUILD_BUILD_TIMESTAMP` does not survive Kleaf's hermetic action. The value is now set at the
-  intended seam, `init/Makefile`'s `build-timestamp-auto`; `$(or $(KBUILD_BUILD_TIMESTAMP), …)` still lets
-  an environment override win. `scripts/build.sh` gates it, as it does the release string. |
+  value is set on `init/Makefile`'s `build-timestamp` line — the one line both expansion paths read
+  (the temporary header used for `version.o` and the final `include/generated/utsversion.h` used for
+  `linux_banner`). An earlier attempt set `build-timestamp-auto` instead and changed nothing, which is
+  how that seam was ruled out. `scripts/build.sh` gates the result against this same line. |
 revision, which is the point. (The previous drop's `sec_env.mk` said `BUILD_NUMBER:=…U6EZIF`, so its build
 reported `…abS928BXXU6EZIF`; only the value in the tree changes, the mechanism is the same.) Samsung composes it as `-${android_release}-${kmi_generation}${CONFIG_LOCALVERSION}-${SEC_LOCALVERSION}` with `SEC_LOCALVERSION := $(CL_SYNC)-ab$(BUILD_NUMBER)` (`common/Makefile:292`), fed from `scripts/sec_env.mk` (`CL_SYNC:=34343818`, `BUILD_NUMBER:=S928BXXU6EZIF`). Our build does not run `prepare_vendor.sh`, so those arrive empty and the string degenerated to `6.1.162-android14-11---ab`; `scripts/setlocalversion` is patched (our commit `6d1f0d66f`) to rebuild the suffix from the tree's own `sec_env.mk`. Cosmetic: `same_magic()` skips the release token when CRCs are present. |
 | Vendored toolchain under `prebuilts/`? | **NO** — there is no `kernel_platform/prebuilts/` directory. `gcc/` holds only host x86_64 GCC + lcov; **no clang is shipped**. Toolchain must be fetched (see §0.5). |
