@@ -221,7 +221,7 @@ e3q_vendor_suffix() {
 		# banner against sec_env.mk on every CI run, so a stale fallback fails loudly there
 		# instead of silently mislabelling the build.
 		_cl="34343818"
-		_bn="S928BXXS6EZJ1"
+		_bn="S928BXXS6EZK1"
 	fi
 	if test -n "$_bn"; then
 		_prefix=$(printf '%s' "$1" | sed -e 's/-*ab$//' -e 's/-*$//')
