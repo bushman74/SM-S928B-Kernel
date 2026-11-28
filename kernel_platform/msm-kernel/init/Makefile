@@ -53,7 +53,14 @@ CFLAGS_version.o := -include $(obj)/utsversion-tmp.h
 #
 
 include/generated/utsversion.h: build-version-auto = $(shell $(srctree)/$(src)/build-version)
-include/generated/utsversion.h: build-timestamp-auto = $(shell LC_ALL=C date)
+# e3q: report the timestamp of Samsung's kernel, not the time of our build.
+#
+# Kleaf does not forward KBUILD_BUILD_TIMESTAMP into the make action, so this field fell back to
+# `LC_ALL=C date` and `uname -v` showed when CI compiled. `build-timestamp` is `$(or
+# $(KBUILD_BUILD_TIMESTAMP), $(build-timestamp-auto))`, so setting the auto value here keeps the
+# environment variable authoritative if a build path ever forwards it, and gives a stable, vendor-
+# matching string otherwise. Per-drop data: update it together with the OSRC import.
+include/generated/utsversion.h: build-timestamp-auto = Mon Nov  9 00:05:06 UTC 2026
 include/generated/utsversion.h: FORCE
 	$(call filechk,uts_version)
 
