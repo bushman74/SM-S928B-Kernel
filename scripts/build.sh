@@ -10,7 +10,8 @@
 #
 # Env (set by .github/workflows/build.yml):
 #   LTO_MODE   none|thin|full  (default none — stock e3q is built LTO_NONE; see docs/FACTS.md §0.5)
-#   KBUILD_BUILD_TIMESTAMP/USER/HOST  reproducibility, honored by kbuild if exported
+#   (KBUILD_BUILD_TIMESTAMP/USER/HOST are deliberately NOT relied on: Kleaf's hermetic make action
+#    does not inherit them. The kernel's identity strings come from the tree and are gated below.)
 #
 # STATUS: first version. It cannot be run in the dev sandbox (no disk/time for a full
 # Kleaf build); the CI run is its verification. If the dist layout differs from what is
@@ -129,6 +130,24 @@ if [[ "$_banner" != *"$_want_suffix"* ]]; then
   exit 1
 fi
 echo "    release string carries the vendor suffix '${_want_suffix}'"
+
+# --- The second half of the identity: `uname -v`. Same reasoning as above — the value lives in
+#     init/Makefile because Kleaf does not forward KBUILD_BUILD_TIMESTAMP into the make action, so
+#     read the committed file through git and compare what the banner actually says.
+_ts_mk_rel="kernel_platform/common/init/Makefile"
+_want_ts="$(git -C "$ROOT" show "HEAD:$_ts_mk_rel" 2>/dev/null | sed -n 's/^include\/generated\/utsversion\.h: build-timestamp-auto = //p' | head -1)"
+_banner_ts="$(grep -ao '#1 SMP PREEMPT [A-Z][a-z][a-z] [A-Z][a-z][a-z] [ 0-9][0-9] [0-9][0-9]:[0-9][0-9]:[0-9][0-9] UTC [0-9][0-9][0-9][0-9]' "$_img" 2>/dev/null | head -1 || true)"
+echo "==> Kernel build stamp: ${_banner_ts:-<not found>}"
+if [[ -z "$_want_ts" ]]; then
+  echo "ERROR: cannot read build-timestamp-auto out of the committed $_ts_mk_rel — the gate would be blind." >&2
+  exit 1
+fi
+if [[ "$_banner_ts" != *"$_want_ts"* ]]; then
+  echo "ERROR: the built kernel reports '${_banner_ts}', which does not carry '${_want_ts}' (from" >&2
+  echo "       $_ts_mk_rel). Check the e3q hunk in init/Makefile is still present." >&2
+  exit 1
+fi
+echo "    build stamp carries the vendor time '${_want_ts}'"
 if (( _nmods < 100 )); then
   echo "WARN: only $_nmods modules staged (pineapple gki normally builds ~300+). Possible partial build or config regression — check the log before trusting this artifact." >&2
 fi

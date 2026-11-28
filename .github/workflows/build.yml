@@ -140,12 +140,12 @@ jobs:
       - name: Build
         env:
           LTO_MODE: ${{ inputs.lto }}
-          # Phase 2 requires two clean builds to match. Without these pinned, the
-          # timestamp/user/host baked into the image differ on every run and the
-          # comparison is meaningless.
-          KBUILD_BUILD_TIMESTAMP: "Thu Jan  1 00:00:00 UTC 1970"
-          KBUILD_BUILD_USER: builder
-          KBUILD_BUILD_HOST: e3q
+          # KBUILD_BUILD_TIMESTAMP / _USER / _HOST used to be pinned here for reproducibility, but
+          # Kleaf's hermetic make action does not inherit them — the artifact of run 44954776910
+          # carried the real compile time while this block claimed 1970. The reproducible, vendor-
+          # matching identity now comes from the tree itself: scripts/setlocalversion (release
+          # string, from scripts/sec_env.mk) and init/Makefile (build stamp), both of which
+          # scripts/build.sh gates on.
         run: ./scripts/build.sh
 
       - name: Package
