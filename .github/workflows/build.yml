@@ -15,6 +15,11 @@ on:
         default: none
         type: choice
         options: [none, thin, full]
+      jobs:
+        description: "Concurrent Bazel actions (blank = Bazel's default). Set 1 to serialise the LTO links."
+        required: false
+        default: ""
+        type: string
       clean:
         description: "Ignore ccache and build from scratch"
         required: false
@@ -140,6 +145,7 @@ jobs:
       - name: Build
         env:
           LTO_MODE: ${{ inputs.lto }}
+          BAZEL_JOBS: ${{ inputs.jobs }}
           # Used only to push the samples below. `contents: write` is already granted for the
           # release step, and the runner is disposable.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -28,6 +28,13 @@ CLANG_ID="r487747c"
   || { echo "ERROR: clang prebuilt missing — run scripts/setup-toolchain.sh first." >&2; exit 1; }
 
 LTO="${LTO_MODE:-none}"   # stock e3q builds LTO_NONE (FACTS §0.5); match it for ABI
+# Optional: cap concurrent Bazel actions. Full LTO links are ~7 GB each, and Bazel happily runs the
+# GKI and vendor links at the same time — on a 16 GB runner that is what killed run 47541677722
+# (7.4 GB + 2.8 GB + 3.6 GB of JVM, 2 GB free). `--jobs=1` serialises them; the cost is wall time,
+# which this project explicitly does not mind. Unknown flags reach Bazel because
+# build_with_bazel.py parses with parse_known_args and forwards the rest.
+JOBS_ARGS=()
+[ -n "${BAZEL_JOBS:-}" ] && JOBS_ARGS+=("--jobs=${BAZEL_JOBS}")
 OUT_DIR="$ROOT/out/kbuild"
 DIST_DIR="$ROOT/out/dist"
 mkdir -p "$OUT_DIR" "$DIST_DIR"
@@ -45,13 +52,14 @@ _ver="$(sed -nE 's/^VERSION = //p; s/^PATCHLEVEL = //p; s/^SUBLEVEL = //p' "$KP/
 _avail_gb="$(df -BG --output=avail "$ROOT" 2>/dev/null | tail -1 | tr -dc '0-9')"
 [[ -z "$_avail_gb" || "$_avail_gb" -ge 25 ]] \
   || { echo "ERROR: only ${_avail_gb} GB free on $ROOT; a Kleaf build needs ~25+ GB. Free disk first." >&2; exit 1; }
-echo "    kernel=$_ver  sysroot=ok  free=${_avail_gb:-?}GB  LTO=$LTO"
+echo "    kernel=$_ver  sysroot=ok  free=${_avail_gb:-?}GB  LTO=$LTO  jobs=${BAZEL_JOBS:-default}"
 
 echo "==> Building pineapple/gki  (LTO=$LTO)"
 cd "$KP"
 # --skip abl: don't build the bootloader (ABL) dist target — it's firmware-coupled and we
 # don't repack it. This matches Samsung's own prepare_vendor.sh invocation.
 ./build_with_bazel.py -t pineapple gki --skip abl --lto="$LTO" --out_dir "$OUT_DIR" \
+  "${JOBS_ARGS[@]}" \
   2>&1 | tee "$ROOT/out/build.log"
 
 SRC="$OUT_DIR/dist"
