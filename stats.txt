@@ -72,3 +72,5 @@
     heavy: pahole 6314MB; java 1112MB; provjobd3178438 121MB; 
 2026-12-05T19:25:04Z mem_total=15983MB mem_avail=13511MB swap_used=2466MB root_avail=102GB load=9.82 7.83 8.47
     heavy: java 1112MB; provjobd3178438 120MB; xz 92MB; 
+2026-12-05T19:26:06Z mem_total=15983MB mem_avail=13423MB swap_used=2465MB root_avail=102GB load=10.34 8.37 8.62
+    heavy: java 1113MB; provjobd3178438 121MB; Runner.Worker 82MB; 
