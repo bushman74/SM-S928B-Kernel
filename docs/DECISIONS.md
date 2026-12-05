@@ -957,7 +957,7 @@ normal `lto=none` build leaves 29 GB free there). Neither produced a kernel.
 | run | commit | ended after | what is left as evidence |
 |---|---|---|---|
 | `47434727983` | `922b686c4` | 1h40m9s | annotation *"The hosted runner lost communication with the server"*; job log never uploaded (`BlobNotFound`); no artifacts |
-| `47452215469` | `a50a5400c` | 1h33m+, never finished | Build step `completed/failure`; the owner read **exit code 143 (SIGTERM)** at progress 877/899 in the live log, line 1054; the job then hung inside the `Post Restore prebuilts` post step, so the log blob was never produced either |
+| `47452215469` | `a50a5400c` | 2h11m3s, failed | Build step `completed/failure`; the owner read **exit code 143 (SIGTERM)** at progress 877/899 in the live log, line 1054; the job then sat in the `Post Restore prebuilts` post step until the platform ended it at 2h19m58s — with the **same annotation as attempt 1**: *"The hosted runner lost communication with the server"*. Job log never uploaded (`BlobNotFound`); no artifacts |
 
 **What this does prove.** The tree compiles under full LTO for all but the last couple of percent of
 its actions. `--lto=full` is accepted, Kleaf enables `CONFIG_LTO_CLANG_FULL`, and the localised
@@ -966,11 +966,19 @@ configuration error — it is the tail, which is exactly where full LTO concentr
 monolithic `vmlinux` link (whole kernel in one process, with `CONFIG_DEBUG_INFO` DWARF4 + BTF for 542
 modules) and the steps after it.
 
-**What this does not prove.** *Why* it died. Exit 143 is SIGTERM, not the 137 an OOM kill produces,
-so the immediate cause was a termination request — a platform teardown after a lost heartbeat, which
-is what attempt 1's annotation says in words. Whether memory exhaustion starved the agent, or the disk
-filled, or the VM was reclaimed, is **unknown**: the sampler added in `a50a5400c` never got its data
-out, because the job never reached a terminal state.
+Both runs therefore end in the *same* way — the runner stops answering and the platform reports a lost
+heartbeat — at the same late stage, on two different commits, one of them with the sampler running.
+
+**What this does not prove.** *Why* the VM stops answering. Exit 143 is SIGTERM, not the 137 an OOM kill
+produces, so the immediate cause was a termination request after the heartbeat was already gone; the
+underlying starvation (memory thrash, disk, or a reclaimed VM) is still **unmeasured**. The sampler
+added in `a50a5400c` never got its data out, because a lost runner does not upload its log.
+
+**Hardware reality check, 2026-12-05.** The owner's laptop has **16 GB of RAM** — the same as the
+`ubuntu-latest` runner. So "build it locally instead" is not an available workaround: there is no
+machine in this project with materially more memory than the one that has now failed twice
+identically. Full LTO of this tree consequently has **no known host** today, and the deciding
+constraint is memory, not patience.
 
 **Consequence for the repo.** `--lto=full` cannot become the default until a run completes. And even a
 completed build would have failed the config gate afterwards: `scripts/check-config-parity.sh`
