@@ -33,6 +33,17 @@
 #   scripts/check-config-parity.sh <config> <baseline>
 #   <config> may be a plain .config, a config.gz, or /proc/config.gz (gz auto-detected).
 #
+# LTO — read this before adding LTO symbols to ALLOW_RE.
+#
+# The committed baseline is Samsung's kernel, and Samsung builds it with LTO off (CONFIG_LTO_NONE=y),
+# so any build we make with --lto=thin|full legitimately differs from it in the same handful of
+# symbols. That is a DECLARED divergence, not a protection divergence, and it is handled separately
+# from ALLOW_RE: set LTO_MODE (none|thin|full, default none) and the gate will
+#   (a) accept exactly the symbols that mode implies, tagged "declared" in the report, and
+#   (b) FAIL if the config does not actually implement the requested mode — so "asked for LTO, got
+#       none" cannot pass, which is the failure a permanent LTO whitelist would hide.
+# Do not widen ALLOW_RE for LTO: that would make both directions pass and the gate blind.
+#
 # Exit 0 = STRICT pass, or REVIEW with the differences reported. Exit 1 = a protection is
 # still on, or (STRICT only) a non-allowlisted symbol diverged.
 
@@ -59,6 +70,17 @@ PROTECTIONS="UH RKP KDP SECURITY_DEFEX PROCA FIVE MODULE_SIG_PROTECT"
 #   INTEGRITY_ASYMMETRIC_KEYS / INTEGRITY_TRUSTED_KEYRING / SIGNATURE
 #                        generic capabilities FIVE `select`s — collaterally off when FIVE is off
 ALLOW_RE='^CONFIG_(UH|RKP|KDP|PROCA|FIVE|GAF|SECURITY_DEFEX|DEFEX|MODULE_SIG_PROTECT|INTEGRITY_ASYMMETRIC_KEYS|INTEGRITY_TRUSTED_KEYRING|INTEGRITY_SIGNATURE|SIGNATURE)([_=]|$)'
+
+# LTO mode the caller asked the build for (scripts/build.sh passes LTO_MODE through; the CI input
+# has the same name). Anything other than none makes the LTO symbol family a declared difference.
+LTO_MODE="${LTO_MODE:-none}"
+case "$LTO_MODE" in
+  none|thin|full) ;;
+  *) echo "ERROR: LTO_MODE must be none|thin|full, got '$LTO_MODE'" >&2; exit 2 ;;
+esac
+# Symbols that only LTO flips. FRAME_WARN is in here because Kleaf pins it to 0 for --lto=none and
+# leaves the arch default (2048) otherwise, so it moves with the mode whether we like it or not.
+LTO_ALLOW_RE='^CONFIG_(LTO|LTO_CLANG|LTO_NONE|LTO_CLANG_THIN|LTO_CLANG_FULL|THINLTO|FRAME_WARN)([=_)]|$)'
 
 [ -r "$BASE" ] || { echo "ERROR: baseline not found: $BASE"; exit 2; }
 
@@ -105,15 +127,47 @@ for _p in $PROTECTIONS; do
   fi
 done
 
-# Gate 2 — is every difference explainable by the allowlist?
+# Gate 1b — did the build do what it was asked? A config that silently ignored --lto=full must not
+# pass merely because LTO symbols are tolerated below.
+ltobad=0
+_has() { grep -qx "CONFIG_$1=y" "$TMP/cur"; }
+case "$LTO_MODE" in
+  none)
+    if ! _has LTO_NONE || _has LTO_CLANG; then
+      echo "  ✗ LTO MODE MISMATCH: requested none, but the config is not LTO_NONE"
+      ltobad=1
+    fi ;;
+  thin|full)
+    _want="LTO_CLANG_THIN"; [ "$LTO_MODE" = full ] && _want="LTO_CLANG_FULL"
+    if ! _has LTO_CLANG || ! _has "$_want" || _has LTO_NONE; then
+      echo "  ✗ LTO MODE MISMATCH: requested $LTO_MODE (needs CONFIG_LTO_CLANG=y and CONFIG_${_want}=y)"
+      ltobad=1
+    fi ;;
+esac
+
+# Gate 2 — is every difference explainable by the allowlist, or declared by the LTO mode?
 bad=0
 while IFS= read -r sym; do
   [ -z "$sym" ] && continue
-  if ! printf '%s\n' "$sym" | grep -qE "$ALLOW_RE"; then
-    echo "  ✗ NOT a protection symbol: $sym differs from stock"
-    bad=1
+  if printf '%s\n' "$sym" | grep -qE "$ALLOW_RE"; then
+    continue
   fi
+  if [ "$LTO_MODE" != "none" ] && printf '%s\n' "$sym" | grep -qE "$LTO_ALLOW_RE"; then
+    echo "  · declared (LTO=$LTO_MODE): $sym differs from stock"
+    continue
+  fi
+  echo "  ✗ NOT a protection symbol: $sym differs from stock"
+  bad=1
 done < "$TMP/diffsyms"
+
+if [ "$ltobad" -ne 0 ]; then
+  echo ""
+  echo "FAIL: this config does not implement the LTO mode it was asked for ('$LTO_MODE')."
+  echo "      Requested in scripts/build.sh via LTO_MODE / the workflow's lto input; applied by"
+  echo "      Kleaf's --lto flag (kernel_config.bzl _config_lto). A mismatch means the flag never"
+  echo "      reached the build, so the kernel is not the kernel that was requested."
+  exit 1
+fi
 
 if [ "$onfail" -ne 0 ]; then
   echo ""
@@ -124,7 +178,8 @@ if [ "$onfail" -ne 0 ]; then
 fi
 
 if [ "$bad" -eq 0 ]; then
-  echo "PASS: every difference from stock is an allowlisted protection symbol ($ndiff total)."
+  echo "PASS: every difference from stock is an allowlisted protection symbol ($ndiff total)$(
+    [ "$LTO_MODE" != none ] && echo ", plus the LTO symbols declared by --lto=$LTO_MODE")."
   exit 0
 fi
 

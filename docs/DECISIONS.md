@@ -1094,9 +1094,23 @@ gh api repos/OWNER/REPO/contents/stats.txt -H 'Accept: application/vnd.github.ra
 git push origin --delete ci-stats/<run id>
 ```
 
-**Still pending, and not done here:** the LTO-aware config gate. A `--lto=full` build that succeeds
-would still be failed by `scripts/check-config-parity.sh`, because the config then differs from
-Samsung's `LTO_NONE` baseline in three symbols (`LTO_NONE`, `LTO_CLANG_FULL`, `FRAME_WARN`) that the
-allowlist does not cover. The fix is to pass the requested LTO mode into the gate and accept exactly
-the differences that mode implies — so that "asked for LTO, got LTO" passes and "asked for LTO, got
-none" fails, rather than whitelisting LTO symbols forever.
+**The LTO-aware config gate — done, 2026-12-05.** A `--lto=full` build that succeeded
+would have been failed by `scripts/check-config-parity.sh`, because the config then differs from
+Samsung's `LTO_NONE` baseline in symbols the protection allowlist does not cover. The gate now takes
+the mode the caller asked for (`LTO_MODE`, passed through by `scripts/build.sh`, default `none`), does
+two things with it, and no longer needs a permanent LTO whitelist:
+
+* **accepts** exactly the LTO family (`LTO`, `LTO_CLANG`, `LTO_CLANG_THIN`, `LTO_CLANG_FULL`,
+  `THINLTO`, `LTO_NONE`, and `FRAME_WARN`, which Kleaf pins to 0 only for `--lto=none`) — and prints
+  each one as `declared (LTO=<mode>)`, so a reader sees what was tolerated and why;
+* **fails** when the built config does not actually implement the requested mode, in either direction.
+  That is the property a whitelist would destroy: "asked for full, got none" must not pass.
+
+Verified by running the gate against real and synthesised configs: (A) the real `lto=none` build with
+no mode set still passes with the same 48 protection-only differences — no regression; (B) that same
+config asked for `full` fails; (C) a synthesised full-LTO config asked for `full` passes with 5
+declared symbols (53 total); (D) it fails when asked for `none`; (F) a synthesised thin config passes
+as `thin` with 6 declared (54 total); (G/H) full-as-thin and thin-as-full both fail; (E) an invalid
+mode (`all`) exits 2 instead of being treated as `none`.
+
+A later CI run may still die of memory — that is untouched — but it can no longer die of paperwork.

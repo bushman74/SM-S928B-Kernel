@@ -174,7 +174,7 @@ if [[ -f "$_ikc" ]]; then
     #     differs from stock ONLY by the allowlisted protection family — nothing else got
     #     dropped or flipped by a Kconfig ripple. This is the universal regression gate. ---
     echo "==> Whole-config parity vs stock baseline:"
-    if ! bash "$ROOT/scripts/check-config-parity.sh" "$_builtcfg"; then
+    if ! LTO_MODE="$LTO" bash "$ROOT/scripts/check-config-parity.sh" "$_builtcfg"; then
       echo "ERROR: built kernel diverges from stock outside the protection allowlist (see above)." >&2
       echo "       A non-protection CONFIG changed — do not trust this artifact until explained." >&2
       exit 1
