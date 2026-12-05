@@ -70,3 +70,5 @@
     heavy: ld.lld 2369MB; java 566MB; provjobd3178438 117MB; 
 2026-12-05T19:24:02Z mem_total=15983MB mem_avail=7760MB swap_used=2468MB root_avail=102GB load=5.47 6.97 8.27
     heavy: pahole 6314MB; java 1112MB; provjobd3178438 121MB; 
+2026-12-05T19:25:04Z mem_total=15983MB mem_avail=13511MB swap_used=2466MB root_avail=102GB load=9.82 7.83 8.47
+    heavy: java 1112MB; provjobd3178438 120MB; xz 92MB; 
