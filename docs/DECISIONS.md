@@ -1000,3 +1000,63 @@ kept. (3) Stay on `lto=none`, which is what Samsung ships.
 Recorded as inference, not measurement: how much RAM a full-LTO link of this tree actually needs has
 never been measured, because the build has never got far enough to be measured. Anyone asserting a
 number is guessing.
+
+---
+
+## 2026-12-05 — Sensitive-data sweep: what was cleaned, and what cannot be
+
+The owner asked for every record of the leaked device identifiers (network name, hardware addresses,
+LAN address) to be removed "wherever it is". This is the account of what was checked, what was
+changed, and what is beyond reach. No values are written here, by design.
+
+**Verified clean — the repo and everything GitHub serves from it**
+
+| Surface | Result |
+|---|---|
+| Every historical version of every file we author (334 blob versions across all refs: `docs/`, `scripts/`, `tools/`, `.github/`, top-level MDs) | no MAC-shaped string, no IPv4 address (public or private), no IMEI-shaped string, no e-mail, no `BSSID=<addr>`; the only occurrences of the word are the redaction rule itself and the sentences that state a value is deliberately omitted |
+| All 25 retained workflow run logs | no MAC, no private IPv4, no `ssid=`/`BSSID=`, no IMEI. The apparent "e-mail" hits are false positives from systemd unit names (`getty@tty1.service`) and tool URLs |
+| Commit messages, all refs | clean |
+| Refs: 38 × `refs/pull/*/head`, 0 × `refs/pull/*/merge` | every PR head is contained in current `main`/`vanilla`, so no ref preserves the rewritten history |
+| Tags | one tag sits outside current history (`osrc/S928BXXU5DZDP`, 2026-08-12) — a pristine vendor-source import; a search for `ssid`/`bssid` in it matches upstream kernel documentation only |
+| Release (`build-10`) body and assets | generated build text; assets are kernel images, zips and `SHA256SUMS` |
+| Repo metadata (description, homepage, topics) | empty |
+| Local clone | no unreachable commit or blob carrying device data (four unreachable trees remain from a temporary PR-ref fetch; their contents are repo-root trees from current history) |
+
+**Removed from this machine** — three scratch drafts that held the leaked sentence
+(`D:\Temp\e3q_work\blk\{decisions_new,facts07,meas}.md`) and my copy of the device-dump tree
+(`D:\Temp\e3q_work\kd\`). After deletion, zero files under `D:\Temp` match the leaked text's
+fingerprint.
+
+**Scrubbed in place** — the owner's own dumps, with structure preserved so they remain useful
+(identifier tokens replaced by `<redacted-…>`): the 2026-11-12 dump (`logcat.txt`, `logcat.log`,
+`dmesg.txt`), a Play-Integrity dump (`logcat_all.txt`), one bugreport `dmesg.txt`, two `.tar.gz`
+dumps (`kernel_debug-20261112-015222`, `KernelSU_Next_bugreport_2026-11-12`), one `bootlog.tar.gz`,
+and ten logs inside a 2025 Telegram export. Counts by category were reported to the owner at the
+time and are deliberately not reproduced here. A rescan of `D:\User Files`, `D:\Temp` and
+`D:\Downloads` now finds no SSID-shaped token in any text file under 25 MB outside vendor source
+trees.
+
+**Out of reach — stated plainly rather than promised**
+
+1. **GitHub's unreachable git objects** from the force-push that rewrote the leaked commits. Nothing
+   references them, but only GitHub can delete them; the support ticket is what finishes that job.
+   The repo being private closes anonymous access in the meantime, which is the part that mattered.
+2. **GitHub's internal caches and generated views** — codeload archives, HTML views, any search
+   index. Not something a user can purge; support may or may not cover them.
+3. **Third-party copies made while the repo was public.** GitHub shows 0 forks and 0 watchers. An
+   archival copy at Software Heritage could not be checked — the host was unreachable from this
+   machine (`HTTP 000`), so its status is unknown, not negative. The URL to check by hand is in the
+   task record.
+4. **Logs older than the retention window**: 13 older runs have no logs at all any more, deleted by
+   GitHub's own 90-day policy — gone, but also not inspectable.
+5. **Anything already transmitted.** Ten of the scrubbed logs sat in a Telegram export from 2025,
+   which means they were sent to a chat at some point; scrubbing the local copy cannot unsend them.
+
+**Disclosure.** While verifying, one masked sample printed a fragment of the network name into this
+session's transcript (the masking covered addresses but not the SSID itself). The transcript therefore
+contains it; the repo does not. Recorded here because the owner should know exactly which copies
+exist, including the one I created.
+
+**Boundary of the sweep.** Text files up to 25 MB, excluding vendor source trees and binary/archive
+formats, on drive `D:`. Not swept: other drives, files above that size, and the interiors of further
+archives.
