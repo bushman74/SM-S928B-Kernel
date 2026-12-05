@@ -1114,3 +1114,54 @@ as `thin` with 6 declared (54 total); (G/H) full-as-thin and thin-as-full both f
 mode (`all`) exits 2 instead of being treated as `none`.
 
 A later CI run may still die of memory — that is untouched — but it can no longer die of paperwork.
+
+---
+
+## 2026-12-05 — Full LTO on the standard runner: measured, and it does not fit
+
+Run `47524903607`, commit `a3d816b43`, `--lto=full`, with the samples now leaving the runner (previous
+entry). The build died again — but this time the last minute before the silence is on record, and it
+names the process.
+
+**The runner is not what the docs say.** `MemTotal` read **7,931 MB** in all 59 samples. That is an
+8 GB machine, not the 16 GB the earlier estimate assumed, and it had no meaningful swap at the start
+(`swap_used=0MB` until the link began). The earlier entry's "16 GB" was an assumption about the
+`ubuntu-latest` size; it is wrong for this repo's runner, and everything reasoned from it was reasoning
+from a wrong number.
+
+**The link is the wall, and it is not close.** Samples around the end (the action running throughout
+was `kbuild_symtypes;lto=full;notrim;with_vmlinux @//msm-kernel:pineapple_gki`, at 877/899):
+
+| time (UTC) | `ld.lld` RSS | mem available | swap used |
+|---|---|---|---|
+| 14:25:27 | — (compiling) | 4,536 MB | 0 |
+| 14:26:29 | 2,121 MB | 4,177 MB | 1,016 MB |
+| 14:27:31 | 4,315 MB | 3,433 MB | 2,630 MB |
+| 14:28:33 | 6,215 MB | 1,419 MB | 2,297 MB |
+| 14:29:35 | 6,428 MB | **763 MB** | 2,369 MB |
+| 14:30:37 | 6,346 MB | 808 MB | 2,907 MB |
+| 14:31:39 | 6,170 MB | 992 MB | 3,070 MB |
+| 14:31:4x | — | — | `##[error]Process completed with exit code 143` / *"The runner has received a shutdown signal"* |
+
+Five minutes after `ld.lld` started, with the machine ~2.5 GB into swap and 763 MB from empty, the
+platform shut the VM down. The step exit code 143 (SIGTERM) matches the two earlier attempts; the
+difference is that we now know which process was running and how much room was left.
+
+**What this does not establish.** The true memory requirement of the link. `ld.lld`'s RSS plateaued
+near 6.4 GB rather than climbing to a peak and dying — plausibly because the plateau *is* thrashing
+against swap, not because that was enough. So the honest statement is "more than 11 GB of RAM+swap, by
+an unmeasured margin", not a number.
+
+**What it settles.** Full LTO on a standard GitHub runner is not a scheduling or patience problem; the
+machine is 8 GB and the monolithic link wants more than the machine and its swap together. No timeout
+change, cache wipe, or retry cadence alters that.
+
+**Options that remain.** (1) `--lto=thin` on CI — per-module parallel backends, no single process
+holding the whole kernel; the mode that fits this hardware by construction, and now cheap to test
+because the gates are ready. (2) Full LTO on a machine with more RAM — the owner's laptop has 16 GB,
+which is *plausible* (twice the runner, and a build has hours to spend in swap) but unproven, and the
+build would happen in WSL. (3) Stay on `lto=none` like Samsung ships.
+
+**The instrumentation paid for itself.** 59 samples were pushed off the machine; the last one landed
+eight seconds before the shutdown, so the record survived precisely the event that erased the two
+previous logs. That part of the design is now proven in production, not just in a test.
