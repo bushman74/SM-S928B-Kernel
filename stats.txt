@@ -84,3 +84,5 @@
     heavy: java 1129MB; provjobd3178438 119MB; Runner.Worker 86MB; 
 2026-12-05T19:31:14Z mem_total=15983MB mem_avail=13377MB swap_used=2444MB root_avail=105GB load=6.98 8.16 8.53
     heavy: java 1129MB; provjobd3178438 118MB; Runner.Worker 87MB; 
+2026-12-05T19:32:16Z mem_total=15983MB mem_avail=13641MB swap_used=2443MB root_avail=103GB load=4.36 7.21 8.18
+    heavy: java 1129MB; provjobd3178438 118MB; Runner.Worker 87MB; 
