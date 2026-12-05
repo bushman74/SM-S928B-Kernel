@@ -80,3 +80,5 @@
     heavy: java 1113MB; provjobd3178438 122MB; clang.real 110MB; 
 2026-12-05T19:29:11Z mem_total=15983MB mem_avail=10531MB swap_used=2450MB root_avail=105GB load=8.86 8.71 8.73
     heavy: stg 3146MB; java 1126MB; provjobd3178438 129MB; 
+2026-12-05T19:30:12Z mem_total=15983MB mem_avail=13325MB swap_used=2445MB root_avail=105GB load=8.30 8.58 8.68
+    heavy: java 1129MB; provjobd3178438 119MB; Runner.Worker 86MB; 
