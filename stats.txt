@@ -44,3 +44,5 @@
     heavy: ld.lld 7202MB; java 3807MB; Runner.Worker 196MB; 
 2026-12-05T18:14:23Z mem_total=15982MB mem_avail=3425MB swap_used=1354MB root_avail=106GB load=1.42 3.53 3.72
     heavy: ld.lld 9712MB; java 2626MB; provjobd1478035 113MB; 
+2026-12-05T18:15:25Z mem_total=15982MB mem_avail=2573MB swap_used=3071MB root_avail=106GB load=1.52 3.16 3.58
+    heavy: ld.lld 12305MB; java 882MB; provjobd1478035 103MB; 
