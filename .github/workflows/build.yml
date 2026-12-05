@@ -140,6 +140,9 @@ jobs:
       - name: Build
         env:
           LTO_MODE: ${{ inputs.lto }}
+          # Used only to push the samples below. `contents: write` is already granted for the
+          # release step, and the runner is disposable.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # KBUILD_BUILD_TIMESTAMP / _USER / _HOST used to be pinned here for reproducibility, but
           # Kleaf's hermetic make action does not inherit them — the artifact of run 44954776910
           # carried the real compile time while this block claimed 1970. The reproducible, vendor-
@@ -147,18 +150,40 @@ jobs:
           # string, from scripts/sec_env.mk) and init/Makefile (build stamp), both of which
           # scripts/build.sh gates on.
         run: |
-          # Stream memory/disk every 60 s into the job log. A heavy build can kill the runner
-          # outright — run 47434727983 (first full-LTO attempt) died at 1h40m and its log was never
-          # uploaded, so the cause was unknowable after the fact. The last sample printed is then the
-          # only evidence of what ran out, and it costs one line a minute.
+          # SAMPLES LEAVE THE RUNNER. Both full-LTO attempts killed the VM, and a dead runner never
+          # uploads its step log — so the sampler added in run 47452215469 recorded plenty and
+          # delivered nothing (BlobNotFound). Each sample is therefore committed to a scratch branch,
+          # `ci-stats/<run id>`, every 60 s while the build runs: memory, swap, free disk, load, and
+          # the three heaviest processes. When the machine dies, the last pushed sample is still on
+          # GitHub and says what was nearly gone.
+          #
+          # Read it later with:   gh api repos/OWNER/REPO/contents/stats.txt -f ref=ci-stats/<run id>
+          # Delete it with:       git push origin --delete ci-stats/<run id>
+          stats_dir="$(mktemp -d)"
+          git -C "$stats_dir" init -q -b stats
+          git -C "$stats_dir" config user.name  "e3q ci stats"
+          git -C "$stats_dir" config user.email "noreply@anthropic.com"
           (
+            set +e
+            remote="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+            branch="ci-stats/${GITHUB_RUN_ID}"
             while :; do
-              printf 'res %s mem_avail=%sMB swap_used=%sMB root_avail=%sGB out=%s\n' \
-                "$(date -u +%H:%M:%S)" \
-                "$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)" \
-                "$(awk '/SwapTotal/{t=$2} /SwapFree/{f=$2} END{print int((t-f)/1024)}' /proc/meminfo)" \
-                "$(df -BG --output=avail / | tail -1 | tr -dc '0-9')" \
-                "$(du -sBG out 2>/dev/null | cut -f1 || echo -)"
+              {
+                mem_avail="$(awk '/MemAvailable/{printf "%d",$2/1024}' /proc/meminfo)"
+                [ -n "$mem_avail" ] || mem_avail="$(awk '/MemFree/{printf "%d",$2/1024}' /proc/meminfo)"
+                printf '%s mem_total=%sMB mem_avail=%sMB swap_used=%sMB root_avail=%sGB load=%s\n' \
+                  "$(date -u +%FT%TZ)" \
+                  "$(awk '/MemTotal/{printf "%d",$2/1024}' /proc/meminfo)" \
+                  "$mem_avail" \
+                  "$(awk '/SwapTotal/{t=$2} /SwapFree/{f=$2} END{printf "%d",(t-f)/1024}' /proc/meminfo)" \
+                  "$(df -BG --output=avail / | tail -1 | tr -dc '0-9')" \
+                  "$(cut -d' ' -f1-3 /proc/loadavg)"
+                heavy="$(ps -eo rss=,comm= --sort=-rss 2>/dev/null | head -3 | awk '{printf "%s %dMB; ", $2, $1/1024}')"
+                printf '    heavy: %s\n' "${heavy:-(ps -eo unavailable here)}"
+              } | tee -a "$stats_dir/stats.txt"
+              git -C "$stats_dir" add stats.txt >/dev/null 2>&1
+              git -C "$stats_dir" commit -q -m "sample $(date -u +%H:%M:%SZ)" >/dev/null 2>&1
+              git -C "$stats_dir" push -q --force "$remote" "HEAD:refs/heads/${branch}" >/dev/null 2>&1
               sleep 60
             done
           ) &

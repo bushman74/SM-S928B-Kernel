@@ -1060,3 +1060,43 @@ exist, including the one I created.
 **Boundary of the sweep.** Text files up to 25 MB, excluding vendor source trees and binary/archive
 formats, on drive `D:`. Not swept: other drives, files above that size, and the interiors of further
 archives.
+
+---
+
+## 2026-12-05 — CI samples now leave the runner, so a dead VM still tells us why
+
+Both full-LTO attempts killed the machine before it uploaded anything, which is why neither has a log
+and why the sampler added mid-way through attempt 2 recorded data nobody will ever see. Printing to
+stdout was the wrong destination: it is only durable if the job survives to upload it.
+
+The Build step now commits a sample to a scratch branch, `ci-stats/<run id>`, every 60 s for the
+duration of the build, using the job's own token (`contents: write` was already granted for the
+release step). Each sample holds the timestamp, total and available memory, swap in use, free space on
+`/`, load average, and the three heaviest processes — the last field being the one that names the
+culprit if memory is the wall (`ld.lld` versus a thousand parallel `clang` jobs is a different problem
+with a different fix). The same lines still go to stdout, so the live log stays readable.
+
+**Verified.** The workflow parses (`yaml.safe_load`) and the step body passes `bash -n`; the sampling
+loop was exercised end to end against a local bare repository acting as the remote — two committed and
+pushed samples, file readable from the branch — which is how two bugs surfaced: an empty `mem_avail`
+field when `/proc/meminfo` has no `MemAvailable`, and a `ps -eo` error line written into the sample on
+systems whose `ps` is not GNU. Both now fall back instead of degrading the record. A real token push to
+`ci-stats/local-verify` in this repository also succeeded, and the probe branch was deleted afterwards
+(0 `ci-stats` branches remain).
+
+**Not verified.** How it behaves when the VM actually dies. That is the whole point of the change and
+can only be answered by the next run.
+
+**Reading and removing a run's samples.**
+
+```
+gh api repos/OWNER/REPO/contents/stats.txt -H 'Accept: application/vnd.github.raw' -f ref=ci-stats/<run id>
+git push origin --delete ci-stats/<run id>
+```
+
+**Still pending, and not done here:** the LTO-aware config gate. A `--lto=full` build that succeeds
+would still be failed by `scripts/check-config-parity.sh`, because the config then differs from
+Samsung's `LTO_NONE` baseline in three symbols (`LTO_NONE`, `LTO_CLANG_FULL`, `FRAME_WARN`) that the
+allowlist does not cover. The fix is to pass the requested LTO mode into the gate and accept exactly
+the differences that mode implies — so that "asked for LTO, got LTO" passes and "asked for LTO, got
+none" fails, rather than whitelisting LTO symbols forever.
