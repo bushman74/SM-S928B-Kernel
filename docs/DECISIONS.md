@@ -945,3 +945,50 @@ naming because the two numbers look contradictory until you know which artifact 
 **Would change our mind:** if the device's stock kernel for this firmware reports a different stamp
 than the owner quoted, the constant is wrong and should be taken from `uname -v` on stock, not from
 the interface showing the firmware build date.
+
+---
+
+## 2026-12-05 — Full LTO: two attempts, no artifact, and what that does and does not prove
+
+The owner asked for `--lto=full` and accepted long builds. Two dispatches were made on the standard
+`ubuntu-latest` runner (4 vCPU, 16 GB RAM, 72 GB root with 49 GB free after the free-disk step; a
+normal `lto=none` build leaves 29 GB free there). Neither produced a kernel.
+
+| run | commit | ended after | what is left as evidence |
+|---|---|---|---|
+| `47434727983` | `922b686c4` | 1h40m9s | annotation *"The hosted runner lost communication with the server"*; job log never uploaded (`BlobNotFound`); no artifacts |
+| `47452215469` | `a50a5400c` | 1h33m+, never finished | Build step `completed/failure`; the owner read **exit code 143 (SIGTERM)** at progress 877/899 in the live log, line 1054; the job then hung inside the `Post Restore prebuilts` post step, so the log blob was never produced either |
+
+**What this does prove.** The tree compiles under full LTO for all but the last couple of percent of
+its actions. `--lto=full` is accepted, Kleaf enables `CONFIG_LTO_CLANG_FULL`, and the localised
+toolchain (clang `r487747c`, itself built `+lto`) handles it. 877 of 899 actions is not an early
+configuration error — it is the tail, which is exactly where full LTO concentrates everything: the
+monolithic `vmlinux` link (whole kernel in one process, with `CONFIG_DEBUG_INFO` DWARF4 + BTF for 542
+modules) and the steps after it.
+
+**What this does not prove.** *Why* it died. Exit 143 is SIGTERM, not the 137 an OOM kill produces,
+so the immediate cause was a termination request — a platform teardown after a lost heartbeat, which
+is what attempt 1's annotation says in words. Whether memory exhaustion starved the agent, or the disk
+filled, or the VM was reclaimed, is **unknown**: the sampler added in `a50a5400c` never got its data
+out, because the job never reached a terminal state.
+
+**Consequence for the repo.** `--lto=full` cannot become the default until a run completes. And even a
+completed build would have failed the config gate afterwards: `scripts/check-config-parity.sh`
+compares the whole config against Samsung's stock baseline, which is `CONFIG_LTO_NONE=y`, and its
+allowlist covers the protection family only. LTO therefore needs a *declared divergence* in that gate
+— the LTO symbol set tied to the `lto` input, listed in the report as deliberate — not a wildcard that
+quietly widens the gate for everything else.
+
+**Separate defect found on the way.** A terminated build leaves the job hanging in the
+`actions/cache` post step: `Post Restore prebuilts` stayed `in_progress` while the remaining post
+steps stayed `pending`, so the run never reached a terminal state and its log was never uploaded. That
+is why both attempts are log-less. Post steps need a timeout, or such a run needs an explicit cancel.
+
+**Options when this is picked up again.** (1) `--lto=thin` — per-module parallel backends, the same
+inlining machinery, no monolithic link; the mode that fits this hardware by construction. (2) Full
+LTO where there is RAM for it — a local Linux/WSL build or a paid larger runner — with the sampler
+kept. (3) Stay on `lto=none`, which is what Samsung ships.
+
+Recorded as inference, not measurement: how much RAM a full-LTO link of this tree actually needs has
+never been measured, because the build has never got far enough to be measured. Anyone asserting a
+number is guessing.
