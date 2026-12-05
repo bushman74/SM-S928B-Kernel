@@ -1196,3 +1196,41 @@ GitHub's GC of the old objects; that is a decision for the owner, not for me.
 **One more caution about the same table:** its storage column says 14 GB SSD, while our runner reports a
 72 GB root. So the table is not ground truth for storage, and the fact that its RAM/CPU rows match our
 measurement is the only reason to trust them here.
+
+---
+
+## 2026-12-05 — Repository is public again; what that changes, and what it re-exposes
+
+The owner made the repository public. Consequences, checked rather than assumed.
+
+**Verified live risk — the un-GC'd objects are fetchable again.** GitHub never ran the GC that the
+support ticket asked for, and a public repository serves any object to anyone who knows its SHA. This
+was tested from outside the repository's history: fetching the pre-rewrite commit
+`030a59f0b27fbd54c8e9fca34c3d3bd2070ba2ee` (quoted in the `build-10` release notes) into an empty
+bare repository **succeeded** and produced its commit message. So the pre-rewrite history — including
+whatever commit carried the leaked identifiers — is retrievable by anyone holding a SHA from that
+period. No public page links to it; a SHA is required; and the leaked material is a network name and
+local addresses, not credentials. But the statement "the private repository closed anonymous access"
+is no longer true, and should not be relied on.
+
+Options if that is unacceptable: keep the repo private until support completes the GC, or delete and
+recreate the repository (guaranteed clean, at the cost of its PRs, releases and Actions history). The
+owner has the facts now; the choice is theirs.
+
+**Rolled back, because they only made sense for a private repository**
+
+| item | before | now |
+|---|---|---|
+| default branch | `claude/s24-ultra-kernel-build-joy4sh` (a working branch) | **`main`** — a visitor lands on the actual tree |
+| stale sample branch `ci-stats/47524903607` | left in place as evidence | **deleted** — its numbers are recorded in this log |
+| delete branch on merge | off | **on**, now that PRs are a public surface |
+
+**What public visibility changes for the build.** The standard runner is now the public-repository
+class: **4 CPU / 16 GB** instead of 2 CPU / 8 GB. The 2026-12-05 measurement entry's conclusion —
+"full LTO does not fit free CI" — therefore applies to the *private* runner only, and full LTO is
+testable again on the same job, with the sampler watching. Minutes also stop being billed.
+
+**Not rolled back, deliberately.** The redaction rule and the identifier-free documentation stay: they
+exist because the data is private, not because the repository was. The off-runner sampler stays: it is
+what made the last failure diagnosable. The `ci-stats/<run id>` branches will reappear with the next
+run and are expected to be deleted after reading.
