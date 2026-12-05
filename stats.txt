@@ -1,2 +1,4 @@
 2026-12-05T16:28:48Z mem_total=15983MB mem_avail=14851MB swap_used=0MB root_avail=109GB load=2.06 1.18 0.53
     heavy: Runner.Worker 134MB; provjobd1660869 113MB; dockerd 80MB; 
+2026-12-05T16:29:50Z mem_total=15983MB mem_avail=11359MB swap_used=0MB root_avail=109GB load=4.10 1.86 0.80
+    heavy: java 3640MB; Runner.Worker 136MB; provjobd1660869 113MB; 
