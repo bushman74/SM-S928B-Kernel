@@ -1234,3 +1234,42 @@ testable again on the same job, with the sampler watching. Minutes also stop bei
 exist because the data is private, not because the repository was. The off-runner sampler stays: it is
 what made the last failure diagnosable. The `ci-stats/<run id>` branches will reappear with the next
 run and are expected to be deleted after reading.
+
+---
+
+## 2026-12-05 — Full LTO, third attempt: serialised the links, and the link outgrew the machine
+
+Run `47549219927`, `--lto=full --jobs=1` on the 16 GB public runner. `--jobs=1` did its job: only one
+`ld.lld` ever ran, and the Bazel JVM shrank from 3.8 GB to 0.9 GB as it handed memory over. That left
+~14 GB for the link alone. The link took it and kept climbing:
+
+| time (UTC) | `ld.lld` RSS | mem available | swap used |
+|---|---|---|---|
+| 18:11:18 | 4,408 MB | 7,361 MB | 0 |
+| 18:12:20 | 7,183 MB | 4,657 MB | 0 |
+| 18:13:22 | 7,202 MB | 4,612 MB | 0 |
+| 18:14:23 | 9,712 MB | 3,425 MB | 1,354 MB |
+| 18:15:25 | **12,305 MB** | 2,573 MB | 3,071 MB |
+| 18:15:2x | — | — | `exit 143`, *"the runner has received a shutdown signal"* |
+
+**What this establishes, and why the earlier reading was wrong.** The previous run showed two links of
+7.4 GB and 2.8 GB and looked like "two links do not fit". Serialising them showed the truth: 7.4 GB was
+the *middle* of one link's growth, not its size. A single full-LTO link of this kernel reaches at least
+**12.3 GB and was still rising** when the VM was killed, with another 3 GB in swap. So the requirement is
+not "11 GB, just needs to not run twice" — it is "more than 15 GB of RAM+swap, by an unmeasured margin".
+
+**Why it is this large.** Full LTO holds the entire kernel as IR in one process, and this kernel carries
+`CONFIG_DEBUG_INFO=y` (DWARF4) plus BTF, which is a large share of that footprint. The knobs that would
+shrink it are the ones we have ruled out: dropping debug info breaks BTF and therefore BPF CO-RE;
+lowering the LTO optimisation level (`-lto-O1`) trades away the very optimisation that motivates using
+LTO at all.
+
+**Conclusion.** Full LTO does not fit a 16 GB standard runner, and there is no larger free machine: the
+owner's laptop also has 16 GB. Three attempts, three deaths at the same link, each with a bigger
+measured appetite than the last. The remaining honest options are thin LTO (per-module parallel
+backends, no single process holding the kernel — the mode this hardware was built for), a paid larger
+runner, or `lto=none` as Samsung ships.
+
+**Cost so far**, recorded because it is real: three full-LTO runs, ~3.5 hours of runner time, no artifact.
+The instrumentation made every one of them diagnosable, and this one disproved a hypothesis rather than
+merely failing again — which is what it was for.
