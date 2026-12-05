@@ -1273,3 +1273,39 @@ runner, or `lto=none` as Samsung ships.
 **Cost so far**, recorded because it is real: three full-LTO runs, ~3.5 hours of runner time, no artifact.
 The instrumentation made every one of them diagnosable, and this one disproved a hypothesis rather than
 merely failing again — which is what it was for.
+
+---
+
+## 2026-12-05 — Thin LTO: first successful LTO build of this kernel
+
+Run `47555286925`, `--lto=thin`, on the 16 GB public runner: **success in 52m59s**, all artifacts
+produced (`boot.img`, `boot.tar.md5`, AK3 zip, modules zip, `built.config`, `build.log`).
+
+**Why it fits where full LTO did not.** The samples answer it in one line: the largest `ld.lld` ever seen
+was **2,369 MB**, against **12,305 MB and still rising** for full LTO. Minimum available memory was
+7,760 MB — the machine never came close to the wall. ThinLTO links per module rather than holding the
+whole kernel as one unit, which is exactly the property the 2016 LLVM announcement attributes to it.
+
+**The gates passed, both of them.** Banner `Linux version 6.1.162-android14-11-34343818-abS928BXXS6EZK1`,
+vendor stamp `#1 SMP PREEMPT Mon Nov  9 00:05:06 UTC 2026`, and config parity in STRICT mode:
+**52 symbols differ — the 48 protection symbols plus 4 declared by `--lto=thin`**
+(`LTO`, `LTO_CLANG`, `LTO_CLANG_THIN`, `LTO_NONE`), ending in
+`PASS: … plus the LTO symbols declared by --lto=thin`. This is the first end-to-end exercise of the
+LTO-aware gate that was unit-tested earlier today, and it behaved.
+
+**One correction to that unit test's expectation.** The synthetic thin config assumed 5–6 declared
+symbols, including `FRAME_WARN` and `THINLTO`. Reality: `FRAME_WARN` stayed at 0 and `CONFIG_THINLTO`
+never differed, so only 4 symbols moved. The allowlist covers a superset — harmless — but the recorded
+expectation was wrong and the real number is now known.
+
+**Artifact check, from the image itself.** `kernel_size` is 38,332,928 B against 37,284,352 B for the
+`lto=none` build — **1,048,576 B larger (+2.8%)**, not smaller. That is consistent with
+`-fsplit-lto-unit` plus the tree's `-import-instr-limit=5` inlining budget, and it is worth stating
+plainly: thin LTO here does not shrink the kernel. The release string appears 8 times and the vendor
+stamp 4 times inside the extracted `Image`, and `built.config` carries `CONFIG_LTO=y`,
+`CONFIG_LTO_CLANG=y`, `CONFIG_LTO_CLANG_THIN=y`.
+
+**Not established.** Whether it performs better or worse than the `lto=none` kernel. No benchmark was
+run, phone-side performance measurement is noisy, and a +2.8% size delta says nothing about speed. It is
+**not flashed** either, so nothing here speaks to stability on the device — only that it compiled,
+passed every gate we have, and produced a flashable image.
