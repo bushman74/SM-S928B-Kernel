@@ -1165,3 +1165,34 @@ build would happen in WSL. (3) Stay on `lto=none` like Samsung ships.
 **The instrumentation paid for itself.** 59 samples were pushed off the machine; the last one landed
 eight seconds before the shutdown, so the record survived precisely the event that erased the two
 previous logs. That part of the design is now proven in production, not just in a test.
+
+---
+
+## 2026-12-05 (correction) — Runner size DOES depend on repository visibility
+
+In an earlier reply today I wrote that "visibility changes the bill, not the hardware". **That is false,
+and the owner was right to challenge it.** GitHub documents two different standard-runner tables
+(`github/docs`, `data/reusables/actions/supported-github-runners.md`):
+
+| `ubuntu-latest` in… | CPU | RAM |
+|---|---|---|
+| **public** repository | 4 | **16 GB** |
+| **private** repository | 2 | **8 GB** |
+
+Our own measurement agrees with the private row: `MemTotal` 7,931 MB, load average ≈6 on 2 CPUs.
+
+**How the mistake happened, because the mechanism matters more than the apology.** I read the billing
+page — which is about minutes and says nothing about hardware — and concluded hardware parity from it.
+When the hardware page failed to parse, I filled the gap with an assumption instead of reporting it as
+unverified. That is precisely the failure this project's own rules warn about, and it produced a wrong
+conclusion in `DECISIONS` and `FACTS`: "full LTO does not fit free CI" is true only for a **private**
+repository.
+
+**Corrected consequence.** On a public repository the same job gets 4 CPU and 16 GB — the same memory
+as the owner's laptop — so a full-LTO build there is a live experiment rather than a dead end. It is in
+direct conflict with the reason the repository was made private (the identifier leak), so it waits on
+GitHub's GC of the old objects; that is a decision for the owner, not for me.
+
+**One more caution about the same table:** its storage column says 14 GB SSD, while our runner reports a
+72 GB root. So the table is not ground truth for storage, and the fact that its RAM/CPU rows match our
+measurement is the only reason to trust them here.
