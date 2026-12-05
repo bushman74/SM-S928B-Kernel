@@ -146,7 +146,25 @@ jobs:
           # matching identity now comes from the tree itself: scripts/setlocalversion (release
           # string, from scripts/sec_env.mk) and init/Makefile (build stamp), both of which
           # scripts/build.sh gates on.
-        run: ./scripts/build.sh
+        run: |
+          # Stream memory/disk every 60 s into the job log. A heavy build can kill the runner
+          # outright — run 47434727983 (first full-LTO attempt) died at 1h40m and its log was never
+          # uploaded, so the cause was unknowable after the fact. The last sample printed is then the
+          # only evidence of what ran out, and it costs one line a minute.
+          (
+            while :; do
+              printf 'res %s mem_avail=%sMB swap_used=%sMB root_avail=%sGB out=%s\n' \
+                "$(date -u +%H:%M:%S)" \
+                "$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)" \
+                "$(awk '/SwapTotal/{t=$2} /SwapFree/{f=$2} END{print int((t-f)/1024)}' /proc/meminfo)" \
+                "$(df -BG --output=avail / | tail -1 | tr -dc '0-9')" \
+                "$(du -sBG out 2>/dev/null | cut -f1 || echo -)"
+              sleep 60
+            done
+          ) &
+          sampler=$!
+          trap 'kill "$sampler" 2>/dev/null || true' EXIT
+          ./scripts/build.sh
 
       - name: Package
         run: ./scripts/package.sh
