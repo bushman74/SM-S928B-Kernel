@@ -32,6 +32,10 @@ CFG="kernel_platform/common/arch/arm64/configs/gki_defconfig"
 #   FIVE              — Samsung file integrity
 #   MODULE_SIG_PROTECT— Android GKI module protection (rejects foreign-signed GKI modules)
 ALLOW_RE='^(UH|RKP|KDP|SECURITY_DEFEX|PROCA|FIVE|MODULE_SIG_PROTECT)$'
+# Declared choices — not protections, kept in a list of their own so the protection list stays exact.
+#   ZRAM_DEF_COMP_ZSTD — kernel default zram compressor changed from Samsung's lzo-rle to zstd, at the
+#                        owner's request (2026-12-05). The built-config side is in check-config-parity.sh.
+DECLARED_RE='^(ZRAM_DEF_COMP_ZSTD|ZRAM_DEF_COMP_LZORLE)$'
 
 if ! git rev-parse --verify --quiet "${BASE_REF}^{commit}" >/dev/null; then
   echo "ERROR: baseline ref '${BASE_REF}' not found. In CI, fetch it first:"
@@ -57,10 +61,15 @@ echo "Changed defconfig symbols:"; echo "$changed" | sed 's/^/  CONFIG_/'
 bad=0
 while IFS= read -r sym; do
   [ -z "$sym" ] && continue
-  if ! printf '%s\n' "$sym" | grep -qE "$ALLOW_RE"; then
-    echo "  ✗ DISALLOWED: CONFIG_$sym is not in the protection allowlist"
-    bad=1
+  if printf '%s\n' "$sym" | grep -qE "$ALLOW_RE"; then
+    continue
   fi
+  if printf '%s\n' "$sym" | grep -qE "$DECLARED_RE"; then
+    echo "  · declared (not a protection): CONFIG_$sym"
+    continue
+  fi
+  echo "  ✗ DISALLOWED: CONFIG_$sym is not in the protection allowlist"
+  bad=1
 done <<EOF
 $changed
 EOF
@@ -73,4 +82,4 @@ if [ "$bad" -ne 0 ]; then
   exit 1
 fi
 
-echo "PASS: every defconfig change is an allowlisted protection symbol."
+echo "PASS: every defconfig change is an allowlisted protection or a declared choice."

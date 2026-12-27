@@ -81,6 +81,9 @@ esac
 # Symbols that only LTO flips. FRAME_WARN is in here because Kleaf pins it to 0 for --lto=none and
 # leaves the arch default (2048) otherwise, so it moves with the mode whether we like it or not.
 LTO_ALLOW_RE='^CONFIG_(LTO|LTO_CLANG|LTO_NONE|LTO_CLANG_THIN|LTO_CLANG_FULL|THINLTO|FRAME_WARN)([=_)]|$)'
+# Declared choice, same idea but not tied to a build flag: the tree's defconfig now selects zstd as the
+# default zram compressor (owner's request, 2026-12-05), so these three move together and must.
+ZRAM_ALLOW_RE='^CONFIG_ZRAM_DEF_COMP(_ZSTD|_LZORLE)?([=)]|$)'
 
 [ -r "$BASE" ] || { echo "ERROR: baseline not found: $BASE"; exit 2; }
 
@@ -145,6 +148,15 @@ case "$LTO_MODE" in
     fi ;;
 esac
 
+# Gate 1c — when the caller states which zram default it built for, the config must carry it. Left
+# empty (manual runs, checking a dump or the stock baseline) the check is skipped: only the build that
+# asked for zstd is required to have got it.
+zrambad=0
+if [ -n "${ZRAM_DEF:-}" ] && ! grep -qx "CONFIG_ZRAM_DEF_COMP=\"${ZRAM_DEF}\"" "$TMP/cur"; then
+  echo "  ✗ ZRAM DEFAULT MISMATCH: expected CONFIG_ZRAM_DEF_COMP=\"${ZRAM_DEF}\" (gki_defconfig sets ZRAM_DEF_COMP_ZSTD)"
+  zrambad=1
+fi
+
 # Gate 2 — is every difference explainable by the allowlist, or declared by the LTO mode?
 bad=0
 while IFS= read -r sym; do
@@ -156,9 +168,21 @@ while IFS= read -r sym; do
     echo "  · declared (LTO=$LTO_MODE): $sym differs from stock"
     continue
   fi
+  if printf '%s\n' "$sym" | grep -qE "$ZRAM_ALLOW_RE"; then
+    echo "  · declared (zram=zstd): $sym differs from stock"
+    continue
+  fi
   echo "  ✗ NOT a protection symbol: $sym differs from stock"
   bad=1
 done < "$TMP/diffsyms"
+
+if [ "$zrambad" -ne 0 ]; then
+  echo ""
+  echo "FAIL: the built config does not carry the declared zram default (zstd)."
+  echo "      gki_defconfig sets CONFIG_ZRAM_DEF_COMP_ZSTD=y; if the config still says lzo-rle the"
+  echo "      defconfig edit never reached the build. See docs/DECISIONS.md 2026-12-05."
+  exit 1
+fi
 
 if [ "$ltobad" -ne 0 ]; then
   echo ""
@@ -179,7 +203,8 @@ fi
 
 if [ "$bad" -eq 0 ]; then
   echo "PASS: every difference from stock is an allowlisted protection symbol ($ndiff total)$(
-    [ "$LTO_MODE" != none ] && echo ", plus the LTO symbols declared by --lto=$LTO_MODE")."
+    [ "$LTO_MODE" != none ] && echo ", plus the LTO symbols declared by --lto=$LTO_MODE")$(
+    [ -n "${ZRAM_DEF:-}" ] && echo ", plus the 3 zram symbols of the declared default compressor ($ZRAM_DEF)")."
   exit 0
 fi
 
