@@ -1309,3 +1309,46 @@ stamp 4 times inside the extracted `Image`, and `built.config` carries `CONFIG_L
 run, phone-side performance measurement is noisy, and a +2.8% size delta says nothing about speed. It is
 **not flashed** either, so nothing here speaks to stability on the device — only that it compiled,
 passed every gate we have, and produced a flashable image.
+
+---
+
+## 2026-12-05 — zram default compressor switched to zstd (prepared, not built)
+
+The owner asked to switch zram compression from whatever it was to ZSTD, and explicitly asked for no
+build yet. What the request turned out to involve, in order:
+
+**It cannot be done at runtime.** `drivers/block/zram/zram_drv.c:2115` — `comp_algorithm_store()`
+returns `-EBUSY` when `init_done(zram)`, printing "Can't change algorithm for initialized device". The
+device initialises zram0 at boot, so by the time one can type a command it is too late. The two
+runtime-adjacent options are a boot-time script (writing `comp_algorithm` before lmkd sets `disksize`),
+which the owner rejected long ago as a matter of policy for this device, and a manual
+swapoff/reset/re-init sequence, which drops swap on a running phone. Neither is acceptable.
+
+**So it is a kernel default.** `gki_defconfig` gains `CONFIG_ZRAM_DEF_COMP_ZSTD=y`; the Kconfig choice
+(`drivers/block/zram/Kconfig:18`) then drops `ZRAM_DEF_COMP_LZORLE`, and the built config's
+`CONFIG_ZRAM_DEF_COMP` string becomes `"zstd"` instead of `"lzo-rle"`. Nothing else about zram changes:
+`CONFIG_ZRAM=m`, RAMPLUS, writeback and PERF_STAT are Samsung's, and `CONFIG_CRYPTO_ZSTD=y` +
+`CONFIG_ZSTD_COMPRESS=y` were already in the config — the algorithm was compiled in all along, it was
+just not the chosen default.
+
+**The gates had to learn it.** Both parity gates treat "differs from Samsung" as failure, and this is
+a deliberate difference that has nothing to do with protections:
+
+* `check-defconfig-parity.sh` gets a `DECLARED_RE` list kept apart from `ALLOW_RE`, so
+  `CONFIG_ZRAM_DEF_COMP_ZSTD` prints as `declared (not a protection)` instead of `DISALLOWED`.
+* `check-config-parity.sh` accepts the three symbols the choice moves
+  (`ZRAM_DEF_COMP`, `ZRAM_DEF_COMP_ZSTD`, `ZRAM_DEF_COMP_LZORLE`) as `declared (zram=zstd)`. And it
+  verifies the result — but only when the build says what it asked for: `scripts/build.sh` passes
+  `ZRAM_DEF=zstd`, and with it set the gate fails unless the config really says
+  `CONFIG_ZRAM_DEF_COMP="zstd"`. Left unset (manual runs, device dumps, the stock baseline), it neither
+  requires nor complains, so old configs remain checkable.
+
+Verified locally: the defconfig gate passes and names the added symbol as declared; the config gate
+passes a zstd config with 3 declared symbols (55 differences), fails a lzo-rle config when told
+`ZRAM_DEF=zstd`, and still passes older configs when not told. **Not built, not flashed** — as asked.
+The default changes only in the next compiled and flashed kernel.
+
+**What is still unknown:** which algorithm the phone is running *right now*. The dump never reads
+`/sys/block/zram0/comp_algorithm`, and lmkd could in principle have set one at boot; `lzo-rle` is what
+the defconfig has always said. One command answers it: `su -c 'cat /sys/block/zram0/comp_algorithm'`
+(active entry in brackets). After flashing the new kernel, the same command should show `[zstd]`.
