@@ -1013,8 +1013,8 @@ changed, and what is beyond reach. No values are written here, by design.
 
 | Surface | Result |
 |---|---|
-| Every historical version of every file we author (334 blob versions across all refs: `docs/`, `scripts/`, `tools/`, `.github/`, top-level MDs) | no MAC-shaped string, no IPv4 address (public or private), no IMEI-shaped string, no e-mail, no `BSSID=<addr>`; the only occurrences of the word are the redaction rule itself and the sentences that state a value is deliberately omitted |
-| All 25 retained workflow run logs | no MAC, no private IPv4, no `ssid=`/`BSSID=`, no IMEI. The apparent "e-mail" hits are false positives from systemd unit names (`getty@tty1.service`) and tool URLs |
+| Every historical version of every file we author (334 blob versions across all refs: `docs/`, `scripts/`, `tools/`, `.github/`, top-level MDs) | no MAC-shaped string, no IPv4 address (public or private), no IMEI-shaped string, no e-mail, no BSSID carrying an address; the only occurrences of the word are the redaction rule itself and the sentences that state a value is deliberately omitted |
+| All 25 retained workflow run logs | no MAC, no private IPv4, no network name or BSSID carrying a value, no IMEI. The apparent "e-mail" hits are false positives from systemd unit names (`getty@tty1.service`) and tool URLs |
 | Commit messages, all refs | clean |
 | Refs: 38 × `refs/pull/*/head`, 0 × `refs/pull/*/merge` | every PR head is contained in current `main`/`vanilla`, so no ref preserves the rewritten history |
 | Tags | one tag sits outside current history (`osrc/S928BXXU5DZDP`, 2026-08-12) — a pristine vendor-source import; a search for `ssid`/`bssid` in it matches upstream kernel documentation only |
@@ -1352,3 +1352,45 @@ The default changes only in the next compiled and flashed kernel.
 `/sys/block/zram0/comp_algorithm`, and lmkd could in principle have set one at boot; `lzo-rle` is what
 the defconfig has always said. One command answers it: `su -c 'cat /sys/block/zram0/comp_algorithm'`
 (active entry in brackets). After flashing the new kernel, the same command should show `[zstd]`.
+
+---
+
+## 2026-12-28 — Writing rules, a scanner for device data, and a comparison with another S24 kernel
+
+Three things landed on the owner's request.
+
+**How we write.** `docs/WRITING.md` collects the rules every explanation here follows — docs, commit
+messages, PR bodies, comments. The rules come from two recent studies the owner pointed at: Zonder
+Labs' clarity study of AI versus human writing (2026-11-09), which names three faults (hidden actors
+and actions, vague wording, empty statements with misplaced emphasis), and arXiv:2610.29162
+(2026-10-21), which measures constructions that make readers work harder: inanimate subjects with
+human verbs, rare word sequences, long dependencies, stacked nouns. The guide gives rules, six
+before/after examples from this project, and a checklist. `.github/pull_request_template.md` puts the
+same shape on PRs: what changed, why, how it was verified, and whether the kernel identity or parity
+gates are touched.
+
+**Sensitive data: the rule is now absolute and enforced.** `CLAUDE.md` rewrites the redaction section
+as a prohibition with no exceptions — no network name, BSSID, MAC, IP, carrier, phone number, IMEI,
+serial, e-mail, account ID, app list, hostname or user-name path, anywhere, in any file or message,
+including examples and quotes. Two things make it harder to forget: the section spells out the cost
+of the 2026-11-12 incident, and `scripts/check-sensitive.sh` is a mechanical check that CI now runs
+before the parity gates. The scanner reads `docs/`, `scripts/`, `tools/`, `.github/`, the top-level
+Markdown files and the last 200 commit messages, matches MAC/IP/e-mail/network-name/serial shapes,
+prints the file, line and category (never the value, so a CI log cannot repeat the leak), and fails
+the build. Verified: it passes on this tree and fails on a scratch repository where a MAC, an IPv4
+address, a network name, an e-mail and a 15-digit number were planted.
+
+**Comparison with the YuzakiKokuban S24 kernel** (read-only). `docs/COMPARISON-yuzaki-kokuban.md`
+records it in full; the short version:
+
+* They disable `UH`, `RKP`, `KDP`, `SECURITY_DEFEX`, `FIVE` and `INTEGRITY` at build time; `PROCA`
+  and `GAF` fall away through Kconfig dependencies. We disable the same protections except that we
+  leave `INTEGRITY` itself on.
+* They keep `MODULE_SIG_PROTECT` on, because they compile and ship their own modules; we must turn
+  it off because we load Samsung's stock modules against a self-signed kernel.
+* They integrate KernelSU ("BakaSU") into the kernel with manual hooks plus SUSFS and Hybrid Mount;
+  our tree has no root code at all.
+* `TRIM_UNUSED_KSYMS` is off for them and on for us; LTO is none for them, thin for us.
+
+Facts were read from their `arch/arm64/configs/defconfig`, `configs/projects.json`, `ci_core_rs/src/build.rs`
+and patch files, and from our own config files. Nothing of theirs was built or flashed.
