@@ -975,11 +975,25 @@ static const struct sectioncheck sectioncheck[] = {
 }
 };
 
-static const struct sectioncheck *section_mismatch(
-		const char *fromsec, const char *tosec)
+#define NR_SECTION_CHECKS	(sizeof(sectioncheck) / sizeof(sectioncheck[0]))
+
+/* The entries' source sections are disjoint, so at most one applies. */
+static const struct sectioncheck *section_check(const char *fromsec)
 {
 	int i;
 
+	for (i = 0; i < NR_SECTION_CHECKS; i++) {
+		if (match(fromsec, sectioncheck[i].fromsec))
+			return &sectioncheck[i];
+	}
+
+	return NULL;
+}
+
+/* Does the check forbid a relocation into the destination section? */
+static bool section_check_fails(const struct sectioncheck *check,
+				const char *tosec)
+{
 	/*
 	 * The target section could be the SHT_NUL section when we're
 	 * handling relocations to un-resolved symbols, trying to match it
@@ -987,18 +1001,78 @@ static const struct sectioncheck *section_mismatch(
 	 * architectures.
 	 */
 	if (*tosec == '\0')
+		return false;
+
+	if (check->bad_tosec[0] && match(tosec, check->bad_tosec))
+		return true;
+	if (check->good_tosec[0] && !match(tosec, check->good_tosec))
+		return true;
+
+	return false;
+}
+
+/* What a section mismatch cache entry holds. */
+enum {
+	MISMATCH_UNCACHED,
+	MISMATCH_NONE,
+	MISMATCH_FOUND,
+};
+
+static void init_mismatch_caches(struct elf_info *elf)
+{
+	elf->mismatch_caches = NOFAIL(calloc(NR_SECTION_CHECKS * elf->num_sections,
+					     sizeof(*elf->mismatch_caches)));
+}
+
+/* Use the check that applies to the source section and its cache, if any. */
+static void select_mismatch_cache(struct elf_info *elf, const char *fromsec)
+{
+	const struct sectioncheck *check = section_check(fromsec);
+	size_t row;
+
+	elf->mismatch_check = check;
+	elf->mismatch_cache = NULL;
+	if (!check)
+		return;
+
+	row = check - sectioncheck;
+	elf->mismatch_cache = &elf->mismatch_caches[row * elf->num_sections];
+}
+
+static void free_mismatch_caches(struct elf_info *elf)
+{
+	free(elf->mismatch_caches);
+	elf->mismatch_caches = NULL;
+	elf->mismatch_cache = NULL;
+	elf->mismatch_check = NULL;
+}
+
+static const struct sectioncheck *get_section_mismatch(struct elf_info *elf,
+		unsigned int to_secndx)
+{
+	const struct sectioncheck *check = elf->mismatch_check;
+	unsigned char *cached;
+
+	if (!check)
 		return NULL;
 
-	for (i = 0; i < ARRAY_SIZE(sectioncheck); i++) {
-		const struct sectioncheck *check = &sectioncheck[i];
-
-		if (match(fromsec, check->fromsec)) {
-			if (check->bad_tosec[0] && match(tosec, check->bad_tosec))
-				return check;
-			if (check->good_tosec[0] && !match(tosec, check->good_tosec))
-				return check;
-		}
+	/* Reserved indices (absolute, common) lie beyond the cache. */
+	if (to_secndx >= elf->num_sections) {
+		if (section_check_fails(check, sec_name(elf, to_secndx)))
+			return check;
+		return NULL;
 	}
+
+	cached = &elf->mismatch_cache[to_secndx];
+	if (*cached == MISMATCH_UNCACHED) {
+		if (section_check_fails(check, sec_name(elf, to_secndx)))
+			*cached = MISMATCH_FOUND;
+		else
+			*cached = MISMATCH_NONE;
+	}
+
+	if (*cached == MISMATCH_FOUND)
+		return check;
 	return NULL;
 }
 
@@ -1374,8 +1448,8 @@ static void extable_mismatch_handler(const char* modname, struct elf_info *elf,
 static void check_section_mismatch(const char *modname, struct elf_info *elf,
 				   Elf_Rela *r, Elf_Sym *sym, const char *fromsec)
 {
-	const char *tosec = sec_name(elf, get_secindex(elf, sym));
-	const struct sectioncheck *mismatch = section_mismatch(fromsec, tosec);
+	unsigned int to_secndx = get_secindex(elf, sym);
+	const struct sectioncheck *mismatch = get_section_mismatch(elf, to_secndx);
 
 	if (mismatch) {
 		if (mismatch->handler)
@@ -1515,6 +1589,8 @@ static void section_rela(const char *modname, struct elf_info *elf,
 	if (match(fromsec, section_white_list))
 		return;
 
+	select_mismatch_cache(elf, fromsec);
+
 	for (rela = start; rela < stop; rela++) {
 		r.r_offset = TO_NATIVE(rela->r_offset);
 #if KERNEL_ELFCLASS == ELFCLASS64
@@ -1564,6 +1640,8 @@ static void section_rel(const char *modname, struct elf_info *elf,
 	/* if from section (name) is know good then skip it */
 	if (match(fromsec, section_white_list))
 		return;
+
+	select_mismatch_cache(elf, fromsec);
 
 	for (rel = start; rel < stop; rel++) {
 		r.r_offset = TO_NATIVE(rel->r_offset);
@@ -1622,6 +1700,8 @@ static void check_sec_ref(const char *modname, struct elf_info *elf)
 	int i;
 	Elf_Shdr *sechdrs = elf->sechdrs;
 
+	init_mismatch_caches(elf);
+
 	/* Walk through all sections */
 	for (i = 0; i < elf->num_sections; i++) {
 		check_section(modname, elf, &elf->sechdrs[i]);
@@ -1631,6 +1711,8 @@ static void check_sec_ref(const char *modname, struct elf_info *elf)
 		else if (sechdrs[i].sh_type == SHT_REL)
 			section_rel(modname, elf, &elf->sechdrs[i]);
 	}
+
+	free_mismatch_caches(elf);
 }
 
 static char *remove_dot(char *s)
