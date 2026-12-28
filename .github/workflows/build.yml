@@ -97,6 +97,13 @@ jobs:
       # differs from the pristine Samsung 'vanilla' import ONLY by the allowlisted protection
       # symbols. A stray CONFIG edit fails here instead of shipping a surprise kernel.
       # checkout is depth-1, so fetch the vanilla tip first (blob diff needs no shared history).
+      # Fails when anything that looks like a personal or device identifier (MAC, IP, e-mail,
+      # SSID value, IMEI/serial) appears in our own files or recent commit messages. Rule and
+      # rationale: CLAUDE.md "Sensitive data: absolute prohibition". The script prints category names,
+      # never the matched value.
+      - name: Verify no sensitive identifiers in our files or commit messages
+        run: bash scripts/check-sensitive.sh
+
       - name: Verify defconfig parity — only protections changed vs vanilla
         run: |
           git fetch --no-tags --depth=1 origin vanilla

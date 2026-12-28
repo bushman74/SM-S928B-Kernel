@@ -89,24 +89,54 @@ Note: **SEANDROIDENFORCE and vbmeta/AVB are not in this list.** They are not ker
 — see the packaging rules in the skill — and correctly live as post-build steps regardless of
 source access.
 
-### Device data is redacted before it enters this repository
+### Sensitive data: absolute prohibition, no exceptions
 
-**This repository is published.** Everything read off the phone passes a filter before it is written
-into a doc, a commit message or a code comment:
+**This repository is public. Nothing that identifies a person, a device, an account or a network may
+ever be written into it — not in docs, commit messages, PR bodies, code comments, examples, test
+fixtures or issues. Not even "just this once", not even as an example, not even inside a quote.**
 
-- **Never record** an SSID, BSSID, Wi-Fi/Ethernet MAC, LAN or public IP, carrier name, phone number,
-  IMEI/serial, account e-mail, or the list of installed apps.
-- Record the *property* instead of the identifier: "Wi-Fi associated, `VALIDATED` capability, 802.11ax
-  on 5 GHz, RSSI −61" is the technical fact; the SSID and the address are the owner's private data and
-  add nothing a reader needs.
-- If a value is genuinely load-bearing, write `<redacted>` and say why. Anyone who needs the real
-  value can read it off their own device.
-- Applies to log excerpts and screenshots too, not only to `docs/`. A `kernel_debug` dump is raw
-  personal data: quote from it, never paste it.
+Never write or quote any of these:
 
-**Why this rule exists:** on 2026-11-12 an SSID and a LAN address went into `FACTS`/`MEASUREMENTS`/
-`DECISIONS` straight from a device dump, the repository was public, and the history had to be
-rewritten to remove them. The check is cheap; the rewrite is not.
+- Wi-Fi or network name (SSID), BSSID, any MAC address
+- LAN or public IP address, DHCP lease data, router address
+- carrier or operator name, phone number, IMEI, serial number, Android ID
+- e-mail address, user name, account ID, token, key, password, cookie
+- list of installed apps, device hostname, owner's location, home address
+- any absolute local path that contains a user name (write a repo-relative path instead)
+- anything copied verbatim from a device dump or a screenshot
+
+When the value is what matters, write the **property** and a placeholder:
+*"Wi-Fi associated, 802.11ax on 5 GHz, RSSI -61, SSID `<redacted>`"*. A reader who needs the real value
+reads it off their own device. A dump (`kernel_debug`, `logcat`, `dmesg`) is raw personal data: quote
+lines from it, never paste it.
+
+This applies to screenshots and pasted logs as much as to Markdown.
+
+**Enforced mechanically.** `scripts/check-sensitive.sh` scans `docs/`, `scripts/`, `.github/`, the
+top-level Markdown files and recent commit messages for MAC addresses, IP addresses, e-mail
+addresses, a network name or BSSID carrying a value, IMEI-shaped numbers, and serial or Android ID
+assignments. It runs in
+CI on every build, and must be run before every commit:
+
+```
+bash scripts/check-sensitive.sh
+```
+
+The scanner is a net, not a judge: it only catches shapes it knows. The rule above is what binds.
+When in doubt, leave the value out.
+
+**Why this is written in bold, and what it cost before:** on 2026-11-12 an SSID and a LAN address
+went from a device dump into `FACTS`, `MEASUREMENTS` and `DECISIONS` while the repository was public.
+Three commits had to be rewritten, the history force-pushed, local objects purged, the repository made
+private, and a support ticket filed. The whole incident is in `docs/DECISIONS.md` (2026-11-12).
+
+### How we write
+
+Every explanation in this repository — docs, commit messages, PR bodies, comments — follows
+`docs/WRITING.md`: the point in the first sentence, the actor in the subject, the action in the verb,
+concrete names and numbers, no filler, and every claim either sourced or marked unverified. The rules
+are derived from two 2026 studies of why AI-written text is hard to read; the file cites them and gives
+before/after examples from this project. Read it before writing a new document.
 
 ### One change per commit — quantise as finely as possible
 No omnibus commits. Every commit is the **smallest self-contained unit** that still makes
