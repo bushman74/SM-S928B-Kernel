@@ -166,7 +166,7 @@ kallsyms()
 	fi
 
 	info KSYMS ${2}
-	scripts/kallsyms ${kallsymopt} ${1} > ${2}
+	scripts/kallsyms ${kallsymopt} ${1} ${2}.bin > ${2}
 }
 
 # Perform one step in kallsyms generation, including temporary linking of
