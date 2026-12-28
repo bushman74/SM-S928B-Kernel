@@ -17,6 +17,7 @@ else — `docs/`, `scripts/`, `.github/` — is ours and is not part of the kern
 | 4 | Release-string fallback carries the vendor suffix | `scripts/setlocalversion` in `common/` and `msm-kernel/` | Kleaf rewrites `sec_env.mk` from unset variables, so the vendor suffix has to come from the code | build gate in `build.sh` checks the produced banner | built, flashed (banner reads `…abS928BXXS6EZK1`) |
 | 5 | Build stamp is Samsung's, not the compile time | `init/Makefile` in `common/` and `msm-kernel/` | `uname -v` must look like the vendor's kernel | build gate in `build.sh` checks the banner | built, flashed |
 | 6 | `build_kernel_GKI.sh` executable bit | mode only (`100755`), no content change | the vanilla import lost the bit | not a divergence in content | in tree |
+| 7 | kbuild performance backports: fixdep hash tables, `savedcmd_` rename, kallsyms token index and binary tables, modpost mismatch cache, per-object composite map, `depcheck` | both `scripts/` trees: `Kbuild.include`, `Makefile.modfinal`, `Makefile.lib`, `Makefile.build`, `Makefile`, `basic/fixdep.c`, `basic/depcheck.c`, `basic/Makefile`, `kallsyms.c`, `link-vmlinux.sh`, `mod/modpost.c`, `mod/modpost.h` | compilation speed; each commit names its upstream commit in `000exploit/msm8998_msm-4.19` | `check-source-parity.sh` ALLOWED list | in tree; not built |
 
 Nothing else in `kernel_platform/` differs from `vanilla` — `scripts/check-source-parity.sh` fails
 if that stops being true.

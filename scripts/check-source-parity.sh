@@ -21,6 +21,30 @@ fi
 
 # Files we are allowed to differ from vanilla in. Every entry needs a row in docs/DECLARED-CHANGES.md.
 ALLOWED="build_kernel_GKI.sh
+kernel_platform/common/scripts/Kbuild.include
+kernel_platform/common/scripts/Makefile.modfinal
+kernel_platform/common/scripts/Makefile.lib
+kernel_platform/common/scripts/Makefile.build
+kernel_platform/common/scripts/basic/fixdep.c
+kernel_platform/common/scripts/basic/depcheck.c
+kernel_platform/common/scripts/basic/Makefile
+kernel_platform/common/scripts/kallsyms.c
+kernel_platform/common/scripts/link-vmlinux.sh
+kernel_platform/common/scripts/mod/modpost.c
+kernel_platform/common/scripts/mod/modpost.h
+kernel_platform/common/Makefile
+kernel_platform/msm-kernel/scripts/Kbuild.include
+kernel_platform/msm-kernel/scripts/Makefile.modfinal
+kernel_platform/msm-kernel/scripts/Makefile.lib
+kernel_platform/msm-kernel/scripts/Makefile.build
+kernel_platform/msm-kernel/scripts/basic/fixdep.c
+kernel_platform/msm-kernel/scripts/basic/depcheck.c
+kernel_platform/msm-kernel/scripts/basic/Makefile
+kernel_platform/msm-kernel/scripts/kallsyms.c
+kernel_platform/msm-kernel/scripts/link-vmlinux.sh
+kernel_platform/msm-kernel/scripts/mod/modpost.c
+kernel_platform/msm-kernel/scripts/mod/modpost.h
+kernel_platform/msm-kernel/Makefile
 kernel_platform/common/arch/arm64/configs/gki_defconfig
 kernel_platform/common/init/Makefile
 kernel_platform/common/scripts/setlocalversion
