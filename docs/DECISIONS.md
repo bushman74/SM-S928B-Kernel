@@ -1394,3 +1394,32 @@ records it in full; the short version:
 
 Facts were read from their `arch/arm64/configs/defconfig`, `configs/projects.json`, `ci_core_rs/src/build.rs`
 and patch files, and from our own config files. Nothing of theirs was built or flashed.
+
+---
+
+## 2026-12-28 — Project direction: "Vanilla+" and a register for declared changes
+
+The owner changed the premise. The tree is no longer promised to differ from stock only by the
+protections: it stays Samsung's source with occasional deliberate changes ("Vanilla+"). The first two
+are already here — the zstd zram default (in tree, not built) and thin LTO (built and flashed). Two
+more are named as candidates and explicitly not started: CPU/GPU governor switching and undervolting.
+
+Three things were needed to keep that honest.
+
+**`docs/DECLARED-CHANGES.md` is now the complete list.** Six rows: the seven protections, the zstd
+default, thin LTO, the release-string fallback, the build stamp and the `build_kernel_GKI.sh`
+executable bit. The file also writes down the four steps a new change must go through — a row in the
+register, permission in the gate that would otherwise fail on it, a `DECISIONS` entry, and a build plus
+flash to back it — and records the two candidates so nobody mistakes them for work in progress.
+
+**A new gate watches source edits.** `scripts/check-source-parity.sh` compares `kernel_platform` and
+`build_kernel_GKI.sh` against the vanilla branch and fails on any changed file that is not in its
+declared list. The existing gates compare config symbols only, so a hand-edited driver would pass all
+of them. CI runs the new gate right after the defconfig parity step.
+
+**Wording fixed where it went stale.** README said the kernel was "the seven protections off,
+nothing else changed"; it now points at the register. CLAUDE.md states the direction and the rule that
+an unregistered divergence is a defect.
+
+Verified: the source gate passes on this tree and names the six declared files; the sensitive-data
+scanner passes; the workflow parses with the new step; the defconfig gate still passes.

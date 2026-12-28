@@ -37,6 +37,15 @@ off for an independent, measured reason: Samsung's own GKI modules were being re
 Wi-Fi/BT/NFC (`docs/FACTS.md` §0.3.1). If a future drop makes that impossible, it is an ABI finding,
 not a "root support" task.
 
+**Project direction (owner, 2026-12-28): Vanilla+.** The tree stays Samsung's source, but it is no
+longer promised to differ from stock only by the protections. Every intentional divergence — a
+config symbol, a build flag, a source edit — is registered in `docs/DECLARED-CHANGES.md`, permitted
+by the matching gate (`check-defconfig-parity.sh`, `check-config-parity.sh`, `check-source-parity.sh`)
+and explained with reasons in `docs/DECISIONS.md`. A divergence that is not registered is a defect and
+the gates fail on it. Adding a change means editing all four places; the register's checklist says so.
+Two ideas are noted there as undecided — CPU/GPU governor switching and undervolting; neither has been
+investigated and neither is promised.
+
 Qualcomm CLO backporting is **out of scope for now** (dropped 2026-08-11). Do not add CLO
 remotes, do not cherry-pick from CLO, do not reintroduce it without an explicit new decision
 recorded in `docs/DECISIONS.md`.

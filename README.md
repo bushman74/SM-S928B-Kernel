@@ -8,8 +8,8 @@ the actual device.
 
 > **Status — device-verified on Android 17 (2026-11-12).**
 > The tree is Samsung's Android 17 drop `S928BXXS6EZJ1` (kernel **6.1.162**, KMI unchanged at
-> `android14-6.1`). The kernel it produces — the seven Samsung/Android protections off, nothing else
-> changed — **boots on the phone, and a full on-device dump verified it** (`docs/FACTS.md` §0.8):
+> `android14-6.1`). The kernel it produces — the seven Samsung/Android protections off, plus a short declared
+> list of deliberate changes (`docs/DECLARED-CHANGES.md`) — **boots on the phone, and a full on-device dump verified it** (`docs/FACTS.md` §0.8):
 > 542 modules loaded with only the three test modules that stock also leaves out; Wi-Fi associated
 > (802.11ax, 5 GHz, valid IPv4, internet validated); cellular *in service* for both voice and data;
 > sound card with 49 PCM devices; ADSP/MSS/CDSP running; camera opened by the camera app; S-Pen,

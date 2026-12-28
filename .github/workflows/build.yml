@@ -109,6 +109,13 @@ jobs:
           git fetch --no-tags --depth=1 origin vanilla
           scripts/check-defconfig-parity.sh FETCH_HEAD
 
+      # The config gates cannot see a hand-edited driver. This one compares the kernel tree with
+      # vanilla and fails on any file not registered in docs/DECLARED-CHANGES.md.
+      - name: Verify source parity — kernel differs from vanilla only in declared files
+        run: |
+          git fetch --progress --no-tags --depth=1 origin vanilla
+          scripts/check-source-parity.sh FETCH_HEAD
+
       - name: Install build dependencies
         run: |
           sudo apt-get update -qq
