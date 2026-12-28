@@ -114,7 +114,7 @@ struct item {
 };
 
 #define HASHSZ 256
-static struct item *config_hashtab[HASHSZ];
+static struct item *config_hashtab[HASHSZ], *file_hashtab[HASHSZ];
 
 static unsigned int strhash(const char *str, unsigned int sz)
 {
@@ -283,7 +283,8 @@ static void parse_dep_file(char *m, const char *target)
 		if (is_target) {
 			/* The /next/ file is the first dependency */
 			is_first_dep = 1;
-		} else if (!is_ignored_file(m, p - m)) {
+		} else if (!is_ignored_file(m, p - m) &&
+			   !in_hashtable(m, p - m, file_hashtab)) {
 			*p = '\0';
 
 			/*
